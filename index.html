@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asmaul Husna Master - Aplikasi Hafalan & Game Interaktif 99 Nama Allah</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        emerald: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                            950: '#022c22',
+                        },
+                        gold: {
+                            300: '#fde047',
+                            400: '#facc15',
+                            500: '#eab308',
+                            600: '#ca8a04',
+                            700: '#a16207',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        arabic: ['Amiri', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- FontAwesome & Google Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Canvas Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <!-- CSS External -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="text-slate-100 antialiased min-h-screen flex flex-col pb-10">
+
+    <header class="sticky top-0 z-40 glass-panel border-b border-gold-500/20 px-4 py-3 shadow-xl">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-3">
+            <div class="flex items-center space-x-3 cursor-pointer" onclick="switchTab('lobby')">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-emerald-950 font-bold text-xl shadow-lg hover:scale-105 transition">
+                    <i class="fa-solid font-arabic">ﷲ</i>
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold text-slate-50 flex items-center gap-2 leading-none">
+                        Asmaul Husna <span class="text-[10px] bg-gold-500/20 text-gold-400 border border-gold-500/30 px-2 py-0.5 rounded-full font-mono font-bold">99 Nama</span>
+                    </h1>
+                    <p class="text-[11px] text-emerald-300/80">Aplikasi Hafalan & Game Interaktif</p>
+                </div>
+            </div>
+
+            <nav class="flex bg-emerald-950/80 p-1 rounded-xl border border-emerald-800/60 text-xs sm:text-sm">
+                <button id="tab-lobby" onclick="switchTab('lobby')" class="px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg font-semibold transition flex items-center gap-2 bg-emerald-700 text-white shadow">
+                    <i class="fa-solid fa-house text-gold-400"></i>
+                    <span>Lobby</span>
+                </button>
+                <button id="tab-mode1" onclick="switchTab('mode1')" class="px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg font-semibold transition flex items-center gap-2 text-slate-300 hover:text-white">
+                    <i class="fa-solid fa-border-all text-gold-400"></i>
+                    <span>Cari Asmaul Husna</span>
+                </button>
+                <button id="tab-mode2" onclick="switchTab('mode2')" class="px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg font-semibold transition flex items-center gap-2 text-slate-300 hover:text-white">
+                    <i class="fa-solid fa-list-ol text-amber-400"></i>
+                    <span>Urutkan 1-99</span>
+                </button>
+                <button id="tab-mode3" onclick="switchTab('mode3')" class="px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg font-semibold transition flex items-center gap-2 text-slate-300 hover:text-white">
+                    <i class="fa-solid fa-book-quran text-emerald-400"></i>
+                    <span>Tabel 99</span>
+                </button>
+            </nav>
+
+            <div class="hidden sm:flex items-center gap-2">
+                <button id="sound-btn" onclick="toggleSound()" class="p-2 rounded-lg bg-emerald-900/60 hover:bg-emerald-800 text-gold-400 border border-gold-500/20 transition" title="Suara Efek">
+                    <i class="fa-solid fa-volume-high" id="sound-icon"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-2 sm:px-4 mt-4 flex-grow w-full">
+
+        <section id="view-lobby" class="space-y-6">
+            <div class="glass-panel rounded-3xl p-6 sm:p-8 shadow-2xl relative overflow-hidden border border-gold-500/30">
+                <div class="absolute -right-10 -bottom-10 text-emerald-800/20 font-arabic text-9xl pointer-events-none select-none">
+                    الله
+                </div>
+                
+                <div class="relative z-10 max-w-2xl space-y-3">
+                    <div class="inline-flex items-center gap-2 bg-gold-500/20 text-gold-300 border border-gold-500/40 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
+                        <i class="fa-solid fa-star"></i> Media Belajar Hafalan Asmaul Husna
+                    </div>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-white leading-tight">
+                        Hafalkan 99 Nama Allah dengan Cara Asik & Interaktif
+                    </h2>
+                    <p class="text-xs sm:text-sm text-emerald-200 leading-relaxed">
+                        Pilih mode permainan interaktif di bawah untuk menguji daya ingatmu, atau jelajahi tabel 99 Asmaul Husna lengkap dengan pelafalan suara.
+                    </p>
+
+                    <div class="pt-2 flex flex-wrap gap-3 text-xs font-mono">
+                        <div class="bg-emerald-950/80 px-4 py-2 rounded-xl border border-emerald-800 text-emerald-300 flex items-center gap-2">
+                            <i class="fa-solid fa-trophy text-gold-400"></i> Best Streak Mode 2: <span id="lobby-best-streak" class="text-white font-bold">0</span>
+                        </div>
+                        <div class="bg-emerald-950/80 px-4 py-2 rounded-xl border border-emerald-800 text-emerald-300 flex items-center gap-2">
+                            <i class="fa-solid fa-check-double text-emerald-400"></i> Total Nama: <span class="text-white font-bold">99 Nama Sah</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+                <div onclick="switchTab('mode1')" class="glass-card rounded-2xl p-6 cursor-pointer flex flex-col justify-between group hover:border-gold-400 transition shadow-xl relative overflow-hidden">
+                    <div class="space-y-3">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-gold-400 to-amber-600 text-emerald-950 flex items-center justify-center text-xl font-black shadow-lg group-hover:scale-110 transition">
+                            <i class="fa-solid fa-border-all"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white group-hover:text-gold-300 transition">
+                            1. Permainan Cari Asmaul Husna
+                        </h3>
+                        <p class="text-xs text-emerald-200/90 leading-relaxed">
+                            Cari posisi nomor atau nama Asmaul Husna di dalam tabel 1-99 berdasarkan soal acak yang muncul!
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-3 border-t border-emerald-800/60 flex items-center justify-between text-xs font-semibold text-gold-400">
+                        <span>Mainkan Sekarang</span>
+                        <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition"></i>
+                    </div>
+                </div>
+
+                <div onclick="switchTab('mode2')" class="glass-card rounded-2xl p-6 cursor-pointer flex flex-col justify-between group hover:border-rose-400 transition shadow-xl relative overflow-hidden">
+                    <div class="space-y-3">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-rose-500 to-amber-600 text-white flex items-center justify-center text-xl font-black shadow-lg group-hover:scale-110 transition">
+                            <i class="fa-solid fa-list-ol"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white group-hover:text-rose-300 transition">
+                            2. Urutkan 1 - 99 (Sudden Death)
+                        </h3>
+                        <p class="text-xs text-emerald-200/90 leading-relaxed">
+                            Tantangan memasukkan nama Asmaul Husna secara tepat & berurutan dari #1 sampai #99. Salah 1 kata langsung gugur!
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-3 border-t border-emerald-800/60 flex items-center justify-between text-xs font-semibold text-rose-400">
+                        <span>Uji Hafalan Berurutan</span>
+                        <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition"></i>
+                    </div>
+                </div>
+
+                <div onclick="switchTab('mode3')" class="glass-card rounded-2xl p-6 cursor-pointer flex flex-col justify-between group hover:border-emerald-400 transition shadow-xl relative overflow-hidden">
+                    <div class="space-y-3">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-600 text-emerald-950 flex items-center justify-center text-xl font-black shadow-lg group-hover:scale-110 transition">
+                            <i class="fa-solid fa-book-quran"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white group-hover:text-emerald-300 transition">
+                            3. Tabel 99 Asmaul Husna Sah
+                        </h3>
+                        <p class="text-xs text-emerald-200/90 leading-relaxed">
+                            Daftar valid 99 nama Allah lengkap dengan Teks Arab, Transliterasi Latin, Arti, serta Audio Suara Pelafalan.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-3 border-t border-emerald-800/60 flex items-center justify-between text-xs font-semibold text-emerald-300">
+                        <span>Buka Pustaka Tabel</span>
+                        <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== MODE 1 ===================== -->
+
+        <section id="view-mode1" class="hidden space-y-4">
+            <div class="sticky top-[62px] sm:top-[72px] z-30 glass-panel rounded-2xl p-3 sm:p-5 shadow-2xl border border-gold-500/30 transition-all duration-300 backdrop-blur-xl">
+                <div class="flex flex-wrap justify-between items-center text-xs sm:text-sm mb-3 font-mono font-bold gap-2">
+                    <div class="flex items-center gap-3 bg-emerald-950/80 px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl border border-emerald-800">
+                        <span class="text-emerald-400 flex items-center gap-1.5" title="Benar">
+                            <i class="fa-solid fa-circle-check"></i> <span id="mode1-correct">0</span>
+                        </span>
+                        <span class="text-rose-400 flex items-center gap-1.5" title="Salah">
+                            <i class="fa-solid fa-circle-xmark"></i> <span id="mode1-wrong">0</span>
+                        </span>
+                    </div>
+
+                    <div class="flex items-center gap-1.5 bg-emerald-950/80 p-1 rounded-xl border border-emerald-800 text-xs font-sans">
+                        <span class="text-emerald-300 text-[11px] px-2 font-medium hidden sm:inline">Tampilan Tabel:</span>
+                        <button onclick="setGridDisplayMode('both')" id="btn-disp-both" class="px-2.5 py-1 rounded-lg bg-gold-500 text-emerald-950 font-bold shadow">
+                            Nomor & Nama
+                        </button>
+                        <button onclick="setGridDisplayMode('num')" id="btn-disp-num" class="px-2.5 py-1 rounded-lg bg-emerald-900 text-emerald-200 hover:bg-emerald-800">
+                            Nomor Saja
+                        </button>
+                        <button onclick="setGridDisplayMode('name')" id="btn-disp-name" class="px-2.5 py-1 rounded-lg bg-emerald-900 text-emerald-200 hover:bg-emerald-800">
+                            Nama Saja
+                        </button>
+                    </div>
+
+                    <div class="bg-emerald-950/80 px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl border border-gold-500/30 text-gold-400 flex items-center gap-2">
+                        <i class="fa-solid fa-stopwatch"></i>
+                        <span id="mode1-timer">00:00</span>
+                    </div>
+                </div>
+
+                <div class="flex flex-col items-center justify-center my-1 text-center">
+                    <p class="text-[11px] sm:text-xs text-emerald-300 uppercase tracking-widest font-semibold mb-1 flex items-center gap-1.5">
+                        <i class="fa-solid fa-bullseye text-gold-400"></i>
+                        <span>Cari Asmaul Husna Berikut Dalam Tabel:</span>
+                    </p>
+                    
+                    <div id="mode1-prompt-card" class="pulse-gold bg-gradient-to-br from-amber-500 via-gold-500 to-amber-600 text-emerald-950 font-extrabold px-4 py-2 sm:px-8 sm:py-3 rounded-2xl shadow-xl w-full max-w-md transform transition flex flex-col items-center justify-center">
+                        <div id="mode1-prompt-arabic" class="arabic-text text-2xl sm:text-4xl text-emerald-950 font-bold leading-none mb-1">
+                            الرَّحْمٰنُ
+                        </div>
+                        <div id="mode1-prompt-latin" class="text-lg sm:text-2xl tracking-wide font-black leading-tight">
+                            Ar-Rahman
+                        </div>
+                        <div id="mode1-prompt-meaning" class="text-[11px] sm:text-xs font-semibold opacity-90 italic">
+                            "Yang Maha Pengasih"
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-2 sm:mt-3 pt-2 border-t border-emerald-800/60 flex flex-wrap justify-between items-center gap-2 text-xs text-emerald-200">
+                    <div class="flex items-center gap-2">
+                        <button onclick="restartMode1Game()" class="px-2.5 py-1 sm:px-3 sm:py-1.5 bg-emerald-800 hover:bg-emerald-700 rounded-lg border border-emerald-600 transition flex items-center gap-1.5 text-white font-medium text-[11px] sm:text-xs">
+                            <i class="fa-solid fa-rotate-right"></i> Reset Game
+                        </button>
+                        <button onclick="giveMode1Hint()" class="px-2.5 py-1 sm:px-3 sm:py-1.5 bg-amber-600/30 hover:bg-amber-600/50 text-gold-300 rounded-lg border border-gold-500/40 transition flex items-center gap-1.5 font-medium text-[11px] sm:text-xs">
+                            <i class="fa-solid fa-lightbulb"></i> Petunjuk Area
+                        </button>
+                    </div>
+
+                    <div class="flex-1 max-w-xs flex items-center gap-2">
+                        <span class="font-mono text-[11px] sm:text-xs" id="mode1-progress-text">0 / 99</span>
+                        <div class="w-full bg-emerald-950 h-2.5 sm:h-3 rounded-full overflow-hidden border border-emerald-800">
+                            <div id="mode1-progress-bar" class="bg-gradient-to-r from-emerald-500 to-gold-400 h-full transition-all duration-300" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-panel rounded-2xl p-3 sm:p-5 shadow-2xl">
+                <div class="flex justify-between items-center mb-3 px-1">
+                    <h3 class="text-xs sm:text-sm font-bold text-gold-400 flex items-center gap-2">
+                        <i class="fa-solid fa-table-cells"></i> Tabel Urutan Asmaul Husna (1 - 99)
+                    </h3>
+                    <span class="text-[11px] text-slate-300">Klik kotak yang sesuai!</span>
+                </div>
+
+                <div id="mode1-grid" class="grid grid-cols-3 sm:grid-cols-6 md:grid-cols-9 lg:grid-cols-11 gap-1.5 sm:gap-2">
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== MODE 2 ===================== -->
+
+        <section id="view-mode2" class="hidden space-y-4">
+            <div class="glass-panel rounded-2xl p-4 sm:p-6 shadow-2xl">
+                <div class="max-w-2xl mx-auto space-y-6">
+
+                    <div class="text-center space-y-2">
+                        <div class="inline-flex items-center gap-2 bg-rose-500/20 text-rose-300 border border-rose-500/40 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider animate-pulse">
+                            <i class="fa-solid fa-skull"></i> Mode Sudden Death: Salah 1 Kata Langsung Kalah!
+                        </div>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-white">
+                            Game Mengurutkan Asmaul Husna 1 s/d 99
+                        </h2>
+                        <p class="text-xs sm:text-sm text-emerald-200">
+                            Masukkan nama Asmaul Husna satu-per-satu secara tepat dan berurutan dari nomor 1 hingga 99.
+                        </p>
+                    </div>
+
+                    <div class="bg-emerald-950/80 rounded-2xl p-6 border border-gold-500/30 text-center relative overflow-hidden shadow-inner">
+                        <div class="text-xs text-slate-400 uppercase tracking-widest font-bold">Target Nomor Berikutnya</div>
+                        <div class="text-5xl font-black text-gold-400 my-2 font-mono" id="mode2-current-num">
+                            #1
+                        </div>
+                        <div class="text-xs text-emerald-300">
+                            Streak Saat Ini: <span id="mode2-streak" class="font-bold text-white text-sm">0 / 99</span>
+                        </div>
+
+                        <div id="mode2-history" class="flex justify-center gap-1.5 mt-4 overflow-x-auto py-1">
+                        </div>
+                    </div>
+
+                    <form id="mode2-form" class="space-y-4">
+                        <div class="relative">
+                            <input 
+                                type="text" 
+                                id="mode2-input"
+                                autocomplete="off"
+                                placeholder="Ketik nama Asmaul Husna nomor ini... (contoh: Ar Rahman)"
+                                class="w-full bg-emerald-950/90 border-2 border-gold-500/50 rounded-xl pl-4 pr-28 py-3 text-base sm:text-lg font-bold text-slate-100 placeholder-emerald-700 focus:outline-none focus:border-gold-400 focus:ring-4 focus:ring-gold-500/20 shadow-inner"
+                            >
+                            <button type="submit" class="absolute right-2 top-2 bottom-2 bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-emerald-950 font-black px-4 sm:px-6 rounded-lg transition shadow-md flex items-center gap-2">
+                                <span>Kirim</span>
+                                <i class="fa-solid fa-paper-plane"></i>
+                            </button>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between items-center text-xs text-emerald-300 mb-1.5">
+                                <span class="font-semibold">Bantuan Rekomendasi Kata:</span>
+                                <span class="opacity-75 text-[11px]">Klik untuk memasukkan cepat</span>
+                            </div>
+                            <div id="mode2-suggestions" class="flex flex-wrap gap-1.5 max-h-32 overflow-y-auto p-2 bg-emerald-950/60 rounded-xl border border-emerald-800">
+                            </div>
+                        </div>
+                    </form>
+
+                    <div class="flex justify-between items-center pt-2 text-xs">
+                        <button onclick="restartMode2Game()" class="text-slate-400 hover:text-white flex items-center gap-1.5 transition">
+                            <i class="fa-solid fa-rotate-left"></i> Mulai Ulang Dari #1
+                        </button>
+                        <div class="text-slate-300">
+                            Rekor Terbaik: <span id="mode2-best-streak" class="text-gold-400 font-bold">0</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== MODE 3 ===================== -->
+
+        <section id="view-mode3" class="hidden space-y-4">
+            <div class="glass-panel rounded-2xl p-4 sm:p-6 shadow-2xl">
+                <div class="flex flex-col md:flex-row justify-between items-stretch md:items-center gap-3 mb-6">
+                    <div>
+                        <h2 class="text-xl font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-book-quran text-gold-400"></i> Tabel 99 Asmaul Husna Lengkap & Valid
+                        </h2>
+                        <p class="text-xs text-emerald-300">
+                            Daftar sah 99 Nama Allah beserta Teks Arab, Transliterasi Latin, Arti, dan Suara.
+                        </p>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <div class="relative w-full sm:w-64">
+                            <i class="fa-solid fa-magnifying-glass absolute left-3 top-3 text-emerald-400 text-sm"></i>
+                            <input 
+                                type="text" 
+                                id="mode3-search" 
+                                oninput="filterMode3Table()"
+                                placeholder="Cari nama / arti / no..." 
+                                class="w-full bg-emerald-950 border border-emerald-700 rounded-xl pl-9 pr-3 py-2 text-sm text-slate-100 placeholder-emerald-600 focus:outline-none focus:border-gold-400"
+                            >
+                        </div>
+                        <button onclick="toggleMode3View()" id="btn-mode3-view" class="bg-emerald-800 hover:bg-emerald-700 text-white px-3 py-2 rounded-xl border border-emerald-600 text-xs font-bold flex items-center gap-1.5 whitespace-nowrap">
+                            <i class="fa-solid fa-table-list"></i> Ganti Tampilan
+                        </button>
+                    </div>
+                </div>
+
+                <div id="mode3-container-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                </div>
+
+                <div id="mode3-container-table" class="hidden overflow-x-auto rounded-xl border border-emerald-800">
+                    <table class="w-full text-left text-sm text-slate-200">
+                        <thead class="bg-emerald-950 text-gold-400 uppercase text-xs font-bold border-b border-emerald-800">
+                            <tr>
+                                <th class="py-3 px-4">No</th>
+                                <th class="py-3 px-4">Arab</th>
+                                <th class="py-3 px-4">Nama Latin</th>
+                                <th class="py-3 px-4">Arti Indonesia</th>
+                                <th class="py-3 px-4 text-center">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="mode3-table-body" class="divide-y divide-emerald-900/60 bg-emerald-950/40">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <div id="game-modal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 flex items-center justify-center p-4 hidden">
+        <div class="glass-panel max-w-md w-full rounded-2xl p-6 border border-gold-500/40 text-center shadow-2xl relative animate-shake">
+            <div id="modal-icon" class="text-5xl mb-3 text-gold-400">
+                <i class="fa-solid fa-trophy"></i>
+            </div>
+            <h3 id="modal-title" class="text-2xl font-black text-white mb-2">Selamat!</h3>
+            <p id="modal-desc" class="text-sm text-emerald-200 mb-6">Kamu berhasil menyelesaikan kuis Asmaul Husna!</p>
+            
+            <div id="modal-stats" class="bg-emerald-950/80 p-4 rounded-xl border border-emerald-800 mb-6 text-sm font-mono space-y-1">
+            </div>
+
+            <div class="flex justify-center gap-3">
+                <button onclick="closeModal()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-emerald-950 font-bold shadow-lg text-sm transition transform hover:scale-105">
+                    Tutup & Main Lagi
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="detail-modal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 flex items-center justify-center p-4 hidden">
+        <div class="glass-panel max-w-md w-full rounded-2xl p-6 border border-gold-500/40 shadow-2xl relative text-center">
+            <button onclick="closeDetailModal()" class="absolute top-3 right-3 text-slate-400 hover:text-white p-2">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+
+            <div class="text-gold-400 font-mono text-xs font-bold uppercase tracking-wider mb-1" id="detail-num">No. 1</div>
+            <div class="arabic-text text-5xl font-bold text-white my-3" id="detail-arabic">الرَّحْمٰنُ</div>
+            <div class="text-2xl font-black text-gold-300" id="detail-latin">Ar-Rahman</div>
+            <div class="text-sm italic text-emerald-200 my-2" id="detail-meaning">"Yang Maha Pengasih"</div>
+
+            <div class="bg-emerald-950/80 p-4 rounded-xl border border-emerald-800/80 text-left text-xs text-slate-300 my-4 leading-relaxed">
+                <p class="font-bold text-gold-400 mb-1">Keutamaan & Makna:</p>
+                <p id="detail-desc">Allah SWT memiliki sifat Ar-Rahman, yaitu memberi kasih sayang kepada seluruh makhluk-Nya di dunia tanpa terkecuali.</p>
+            </div>
+
+            <div class="flex justify-center gap-2">
+                <button id="detail-audio-btn" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs flex items-center gap-2 transition">
+                    <i class="fa-solid fa-volume-high"></i> Dengarkan Pelafalan
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript External -->
+    <script src="script.js"></script>
+</body>
+</html>
