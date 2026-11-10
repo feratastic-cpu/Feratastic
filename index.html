@@ -1,0 +1,1739 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1220" />
+  <meta name="description" content="Simulasi kebijakan fiskal, perdagangan, kurs, utang, perbankan, dan pembangunan negara fiktif." />
+  <title>MENTERI — Financial Strategy Simulator v0.2</title>
+  <style>
+:root{--bg:#0c141d;--panel:#121f2a;--panel-2:#172633;--panel-3:#1c2d3b;--line:rgba(190,213,228,.12);--muted:#8ea2b2;--text:#eaf1f5;--green:#5bd5a3;--green-2:#2da77d;--blue:#81b7ff;--gold:#efc16a;--red:#f07d78;--shadow:0 18px 50px rgba(0,0,0,.22);--mono:'DM Mono',monospace;--sans:'Manrope',system-ui,sans-serif}
+*{box-sizing:border-box}html{background:var(--bg);scroll-behavior:smooth}body{margin:0;color:var(--text);font-family:var(--sans);font-size:13px;background:radial-gradient(ellipse at 65% -10%,rgba(69,125,133,.12),transparent 40%),var(--bg);min-height:100vh}button,input{font:inherit}button{cursor:pointer}.app-shell{min-height:100vh}.topbar{height:78px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;background:rgba(12,20,29,.94);position:sticky;top:0;z-index:10;backdrop-filter:blur(16px)}.brand-block{display:flex;align-items:center;gap:13px;min-width:270px}.brand-mark{width:32px;height:32px;border:1px solid rgba(91,213,163,.55);border-radius:9px;display:flex;align-items:flex-end;justify-content:center;gap:3px;padding:7px;background:rgba(91,213,163,.08)}.brand-mark span{display:block;width:4px;background:var(--green);border-radius:1px}.brand-mark span:nth-child(1){height:8px}.brand-mark span:nth-child(2){height:14px}.brand-mark span:nth-child(3){height:11px}.brand-name{font-weight:800;letter-spacing:.16em;font-size:15px}.brand-dot{color:var(--green)}.brand-sub{font:9px var(--mono);color:#8295a5;letter-spacing:.12em;margin-top:4px}.top-status{display:flex;align-items:center;gap:26px}.status-country{display:flex;align-items:center;gap:10px;padding-right:25px;border-right:1px solid var(--line)}.flag{width:32px;height:24px;background:linear-gradient(#df686b 0 50%,#f2eee3 50%);display:grid;place-items:center;color:#263443;font:700 8px var(--mono);border-radius:3px;box-shadow:0 2px 5px #0004}.status-country strong,.top-date strong,.top-clock strong{display:block;font-size:11px;letter-spacing:.04em}.status-country small,.top-date small,.top-clock small{display:block;font:9px var(--mono);color:var(--muted);margin-bottom:5px}.status-country small{margin-top:3px;margin-bottom:0}.top-date{min-width:105px}.top-date strong{font:12px var(--mono);letter-spacing:.08em}.top-clock{display:flex;align-items:center;gap:9px;min-width:116px}.top-clock strong{font:12px var(--mono)}.live-dot,.tiny-dot{width:7px;height:7px;border-radius:50%;display:inline-block;background:#697d8b}.live-dot.running{background:var(--green);box-shadow:0 0 0 4px #5bd5a31c;animation:pulse 1.8s infinite}.btn{border:1px solid transparent;border-radius:8px;padding:10px 14px;font-weight:800;font-size:10px;letter-spacing:.1em;transition:.18s}.btn-primary{background:var(--green);color:#082219;box-shadow:0 5px 18px rgba(45,167,125,.18)}.btn-primary:hover{background:#76e6b7;transform:translateY(-1px)}.btn-secondary{background:#233746;color:#dbe8ee;border-color:#344c5b}.btn-secondary:hover{background:#2a4151}.btn-danger{background:#432a30;color:#ffb0a8;border-color:#674047}.top-play{min-width:106px}.layout{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:calc(100vh - 78px)}.sidebar{border-right:1px solid var(--line);padding:21px 14px 16px;display:flex;flex-direction:column;background:rgba(13,23,32,.75);min-height:calc(100vh - 78px)}.profile-card{display:flex;align-items:center;gap:11px;padding:12px 10px 18px;border-bottom:1px solid var(--line);margin:0 2px 22px}.profile-avatar{width:38px;height:38px;background:linear-gradient(135deg,#24594f,#1c7c66);border:1px solid #50b696;border-radius:10px;display:grid;place-items:center;font:500 11px var(--mono);color:#c8ffeb}.profile-card small{display:block;color:var(--muted);font:8px var(--mono);letter-spacing:.08em}.profile-card strong{display:block;font-size:12px;margin-top:3px}.profile-card span{display:block;color:#78909f;font-size:10px;margin-top:2px}.nav-label{font:9px var(--mono);color:#647b8a;letter-spacing:.14em;padding:0 11px 9px}.main-nav{display:grid;gap:5px}.nav-item{position:relative;width:100%;display:flex;align-items:center;gap:12px;padding:11px 11px;border:1px solid transparent;background:transparent;color:#91a5b4;text-align:left;border-radius:8px;font-weight:600;font-size:11px}.nav-item:hover{background:#182936;color:#dbe8ef}.nav-item.active{background:linear-gradient(90deg,rgba(91,213,163,.14),rgba(91,213,163,.035));border-color:rgba(91,213,163,.17);color:#c8f5e2}.nav-item.active:before{content:"";position:absolute;left:-15px;top:9px;bottom:9px;width:3px;border-radius:0 3px 3px 0;background:var(--green)}.nav-icon{width:17px;text-align:center;font-size:16px;color:inherit}.nav-item kbd{margin-left:auto;color:#617988;font:9px var(--mono)}.sidebar-bottom{margin-top:auto}.cabinet-note{display:flex;gap:10px;padding:12px 10px;background:#152832;border:1px solid #28423f;border-radius:9px;margin:0 2px 16px}.note-icon{color:var(--gold);font-size:16px}.cabinet-note strong{font-size:10px}.cabinet-note p{color:#94a9b6;font-size:9px;line-height:1.5;margin:4px 0 0}.utility-item{font-size:10px;padding:9px 10px}.build-label{padding:15px 11px 0;color:#536b79;font:8px var(--mono);letter-spacing:.12em}.main-area{padding:27px 32px 18px;max-width:1600px;width:100%;margin:0 auto;min-width:0}.page-heading{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:22px}.eyebrow{font:9px var(--mono);letter-spacing:.16em;color:var(--green);margin-bottom:7px}.page-heading h1{font-size:23px;letter-spacing:-.04em;margin:0;font-weight:800}.page-heading p{color:var(--muted);font-size:11px;margin:7px 0 0}.heading-actions{display:flex;gap:8px}.pill{display:flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:20px;padding:7px 10px;color:#9bb0bd;font:9px var(--mono);letter-spacing:.04em}.pill-green{color:#8ce5bf;border-color:#2c6d59;background:#17352f}.tiny-dot{background:var(--green);width:6px;height:6px}.page-content{min-height:400px}.footer{display:flex;justify-content:space-between;color:#546a78;font:8px var(--mono);letter-spacing:.06em;border-top:1px solid var(--line);margin-top:25px;padding:13px 2px 0}.footer span:last-child{letter-spacing:0;text-align:right}
+/* cards and dashboard */
+.grid{display:grid;gap:13px}.kpi-grid{grid-template-columns:repeat(5,minmax(0,1fr));margin-bottom:14px}.card{background:linear-gradient(145deg,rgba(23,38,51,.97),rgba(17,31,42,.98));border:1px solid var(--line);border-radius:11px;box-shadow:0 8px 22px rgba(0,0,0,.08);min-width:0}.kpi-card{padding:14px 15px 13px;position:relative;overflow:hidden}.kpi-card:after{content:"";position:absolute;right:-22px;top:-35px;width:85px;height:85px;border-radius:50%;background:rgba(91,213,163,.035)}.kpi-label{font:9px var(--mono);color:#8297a6;letter-spacing:.1em;text-transform:uppercase}.kpi-value{font-size:22px;font-weight:800;letter-spacing:-.04em;margin:9px 0 4px;white-space:nowrap}.kpi-foot{font-size:9px;color:#8ba0ad;display:flex;align-items:center;gap:5px}.positive{color:var(--green)!important}.negative{color:var(--red)!important}.neutral{color:var(--gold)!important}.kpi-mini{height:3px;border-radius:3px;background:#273c49;margin-top:13px;overflow:hidden}.kpi-mini span{display:block;height:100%;border-radius:3px;background:var(--green)}.overview-grid{grid-template-columns:minmax(0,1.55fr) minmax(290px,.75fr);align-items:stretch}.city-card{overflow:hidden}.card-head{padding:14px 16px 12px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.card-title{font-size:11px;font-weight:800;letter-spacing:.02em}.card-sub{font:9px var(--mono);color:#8195a4;margin-top:4px}.live-tag{font:8px var(--mono);letter-spacing:.1em;color:#83e0b7;border:1px solid #2f6a56;background:#17342f;padding:5px 8px;border-radius:20px}.city-wrap{position:relative;background:#263c4a;min-height:280px}.city-wrap canvas{display:block;width:100%;height:286px;image-rendering:pixelated}.city-overlay{position:absolute;left:14px;top:13px;display:flex;gap:7px;pointer-events:none}.city-chip{font:8px var(--mono);background:#0d1a21bb;border:1px solid #ffffff22;border-radius:5px;padding:6px 8px;color:#d8e8e8;backdrop-filter:blur(5px)}.city-bottom{position:absolute;right:13px;bottom:12px;display:flex;gap:6px;pointer-events:none}.city-legend{background:#0d1a21bb;padding:6px 8px;border-radius:5px;color:#d0dee2;font:8px var(--mono)}.city-foot{padding:11px 15px;display:flex;justify-content:space-between;gap:12px;align-items:center}.city-foot p{font-size:9px;color:#859ba8;margin:0;line-height:1.5}.city-foot strong{color:#d7e7e9}.district-label{font:9px var(--mono);color:#7de0b5;white-space:nowrap}.side-stack{display:grid;gap:13px;grid-template-rows:1fr 1fr}.signal-card{padding:14px 15px}.signal-head{display:flex;justify-content:space-between;align-items:center}.signal-head strong{font-size:10px}.signal-head span{font:9px var(--mono);color:var(--muted)}.signal-number{font-size:23px;font-weight:800;margin:8px 0 2px;letter-spacing:-.04em}.signal-caption{font-size:9px;color:#91a5b2}.bar-track{height:6px;background:#2a3d49;border-radius:8px;overflow:hidden;margin-top:12px}.bar-track span{display:block;height:100%;border-radius:8px;background:var(--green)}.signal-foot{display:flex;justify-content:space-between;margin-top:7px;font:8px var(--mono);color:#708795}.lower-grid{grid-template-columns:1.1fr 1fr .9fr;margin-top:13px}.chart-card{padding:14px 15px}.chart-head{display:flex;justify-content:space-between;align-items:flex-start}.chart-head strong{font-size:10px}.chart-head span{font:8px var(--mono);color:#8297a6}.chart-value{font-size:17px;font-weight:800;margin-top:8px}.chart-canvas{width:100%;height:80px;display:block;margin-top:8px}.mini-legend{font:8px var(--mono);color:#8ea1af;display:flex;justify-content:space-between;margin-top:3px}.legend-dot{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:4px}.ledger-list{display:grid;gap:9px;margin-top:13px}.ledger-row{display:flex;justify-content:space-between;gap:9px;font-size:9px}.ledger-row span{color:#8ba0ad}.ledger-row strong{font:10px var(--mono)}.ledger-row.total{border-top:1px solid var(--line);padding-top:9px;margin-top:1px}.news-list{display:grid;gap:9px;margin-top:12px}.news-row{display:flex;gap:9px;align-items:flex-start}.news-icon{width:23px;height:23px;display:grid;place-items:center;border-radius:6px;background:#223d43;color:#91e2be;font-size:11px;flex:none}.news-row strong{display:block;font-size:9px}.news-row small{display:block;color:#8297a6;font-size:8px;margin-top:3px;line-height:1.45}.section-title{display:flex;justify-content:space-between;align-items:center;margin:19px 0 10px}.section-title h3{font-size:12px;margin:0}.section-title span{font:8px var(--mono);color:#7e93a1;letter-spacing:.08em}
+/* fiscal */
+.fiscal-summary{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:14px}.summary-card{padding:14px 16px}.summary-card small{font:8px var(--mono);color:#8da2af;letter-spacing:.1em}.summary-card strong{display:block;font-size:18px;margin:7px 0 3px}.summary-card span{font-size:9px;color:#8da2af}.fiscal-layout{grid-template-columns:minmax(0,1.35fr) minmax(270px,.7fr);align-items:start}.budget-card{padding:16px}.budget-table-head{display:grid;grid-template-columns:minmax(130px,1fr) 75px 110px 45px;gap:9px;color:#708795;font:8px var(--mono);letter-spacing:.08em;padding:0 3px 9px;border-bottom:1px solid var(--line)}.budget-row{display:grid;grid-template-columns:minmax(130px,1fr) 75px 110px 45px;gap:9px;align-items:center;padding:10px 3px;border-bottom:1px solid rgba(190,213,228,.07)}.budget-name{display:flex;align-items:center;gap:8px;min-width:0}.budget-icon{width:25px;height:25px;display:grid;place-items:center;background:#203542;border-radius:6px;color:#9edbc6;flex:none;font-size:12px}.budget-name strong{display:block;font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.budget-name small{display:block;color:#748b99;font-size:8px;margin-top:2px}.budget-num{font:9px var(--mono);color:#d0dfe5}.range{width:100%;accent-color:var(--green);height:4px;cursor:pointer}.budget-percent{font:9px var(--mono);text-align:right;color:#8ba0ac}.budget-footer{display:flex;justify-content:space-between;align-items:center;padding:12px 3px 0;font-size:9px;color:#8ba0ac}.budget-footer strong{font:11px var(--mono);color:#e0e9eb}.control-card{padding:16px;margin-bottom:13px}.control-card h3{font-size:11px;margin:0 0 5px}.control-card p{font-size:9px;color:#8ba0ad;line-height:1.6;margin:0}.control-top{display:flex;justify-content:space-between;align-items:center}.control-value{font:14px var(--mono);color:var(--green)}.control-range{width:100%;accent-color:var(--green);margin:15px 0 8px}.range-scale{display:flex;justify-content:space-between;font:8px var(--mono);color:#708795}.info-box{background:#172c34;border:1px solid #294a49;border-radius:8px;padding:11px;margin-top:13px;font-size:9px;line-height:1.6;color:#a3b7bf}.info-box strong{color:#bff1d9}.spend-stack{display:grid;gap:8px;margin-top:13px}.spend-line{display:flex;justify-content:space-between;font-size:9px}.spend-line span{color:#8ba0ad}.spend-line strong{font:9px var(--mono)}.tax-warning{display:none;margin-top:10px;color:#ffc08a;font-size:9px}.tax-warning.show{display:block}
+/* central bank */
+.central-grid{grid-template-columns:minmax(0,1fr) minmax(280px,.8fr)}.rate-card{padding:20px}.rate-big{font-size:42px;font-weight:800;letter-spacing:-.06em;margin:10px 0 2px}.rate-big small{font-size:17px;color:#8ca2af}.stance-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}.stance-option{background:#192b38;border:1px solid var(--line);border-radius:8px;padding:11px 8px;color:#8fa3b0;text-align:left}.stance-option.selected{border-color:#4f9c82;background:#173a33;color:#c7f2df}.stance-option strong{display:block;font-size:9px}.stance-option small{display:block;font-size:8px;margin-top:5px;line-height:1.4;color:inherit}.rate-note{border-top:1px solid var(--line);margin-top:17px;padding-top:13px;font-size:9px;color:#8ea3ae;line-height:1.6}.transmission-list{display:grid;gap:10px;margin-top:16px}.transmission{display:flex;gap:10px;align-items:flex-start}.transmission-icon{width:28px;height:28px;border-radius:7px;background:#213a48;display:grid;place-items:center;color:#9dcae9;flex:none}.transmission strong{display:block;font-size:9px}.transmission span{display:block;color:#8196a4;font-size:8px;line-height:1.5;margin-top:3px}.meeting-card{padding:16px}.meeting-card h3{font-size:11px;margin:0}.meeting-card p{font-size:9px;color:#91a6b3;line-height:1.6}.proposal-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 8px;background:#203442;border:1px solid #365366;border-radius:20px;font:8px var(--mono);color:#b8d7e7;margin-top:8px}.proposal-pill.pending{color:#ffcf7d;border-color:#69502d;background:#342b1c}
+/* events */
+.event-summary{grid-template-columns:repeat(3,1fr);margin-bottom:14px}.event-stat{padding:14px}.event-stat small{display:block;font:8px var(--mono);color:#8095a4;letter-spacing:.08em}.event-stat strong{display:block;font-size:19px;margin-top:7px}.event-stat span{font-size:8px;color:#8297a5}.log-card{padding:16px}.log-item{display:grid;grid-template-columns:78px 28px minmax(0,1fr) auto;gap:11px;align-items:start;padding:12px 0;border-bottom:1px solid rgba(190,213,228,.07)}.log-item:last-child{border-bottom:0}.log-date{font:8px var(--mono);color:#728a98;padding-top:4px}.log-icon{width:25px;height:25px;display:grid;place-items:center;border-radius:7px;background:#243a43;color:#9ae2bf}.log-item strong{display:block;font-size:9px}.log-item p{margin:4px 0 0;color:#8ba0ad;font-size:8px;line-height:1.5}.log-tag{font:8px var(--mono);color:#81bbd2;background:#1b3441;padding:5px 7px;border-radius:5px;white-space:nowrap}.empty-state{text-align:center;padding:35px;color:#8499a7;font-size:10px}.empty-state b{display:block;color:#d8e5e9;font-size:12px;margin-bottom:6px}
+/* rankings */
+.rank-layout{grid-template-columns:minmax(0,1.1fr) minmax(300px,.9fr)}.rank-table{width:100%;border-collapse:collapse}.rank-table th{text-align:left;color:#718895;font:8px var(--mono);letter-spacing:.08em;padding:10px 8px;border-bottom:1px solid var(--line)}.rank-table td{padding:11px 8px;border-bottom:1px solid rgba(190,213,228,.07);font-size:9px}.rank-table tr:last-child td{border-bottom:0}.rank-table td:first-child{font:10px var(--mono);color:#8ca2af}.rank-table tr.ours{background:rgba(91,213,163,.07)}.rank-table tr.ours td{color:#bff2dc;font-weight:800}.country-cell{display:flex;align-items:center;gap:8px}.mini-flag{width:20px;height:14px;background:linear-gradient(#df686b 0 50%,#f2eee3 50%);border-radius:2px}.rank-score{font:10px var(--mono)}.rank-badge{font:8px var(--mono);color:#88dfb5;background:#1b3c32;padding:4px 6px;border-radius:4px}.sector-rank-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}.sector-rank{padding:11px;background:#192b37;border:1px solid var(--line);border-radius:8px}.sector-rank-top{display:flex;justify-content:space-between;gap:6px}.sector-rank strong{font-size:9px}.sector-rank span{font:8px var(--mono);color:#86d9b4}.sector-rank small{display:block;color:#7e94a2;font-size:8px;margin-top:7px}.sector-rank .bar-track{height:4px;margin-top:8px}
+/* modal and misc */
+.modal-backdrop{position:fixed;inset:0;background:rgba(3,9,14,.82);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:20px;z-index:40;overflow-y:auto}.modal-backdrop.show{display:flex}.modal{width:min(100%,520px);background:linear-gradient(145deg,#1a2c39,#111e29);border:1px solid #3a5661;border-radius:15px;padding:25px;box-shadow:0 25px 90px #0009;position:relative}.intro-modal{width:min(100%,640px);text-align:center;padding:30px 36px}.modal-kicker{font:9px var(--mono);letter-spacing:.16em;color:var(--green)}.intro-emblem{width:54px;height:54px;margin:17px auto 15px;border:1px solid #4c997d;border-radius:15px;display:grid;place-items:center;color:#c5f5de;font:700 14px var(--mono);background:linear-gradient(145deg,#24584e,#17352f);box-shadow:0 0 30px #4ed5a31a}.modal h2{font-size:24px;letter-spacing:-.045em;margin:0 0 11px}.modal p{font-size:10px;line-height:1.7;color:#a6b7c0}.intro-lead{color:#ddede7!important;font-size:12px!important}.mandate-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;text-align:left;margin:20px 0}.mandate-grid div{padding:12px;background:#203440;border:1px solid #314a56;border-radius:8px}.mandate-grid b{display:block;color:var(--green);font:10px var(--mono);margin-bottom:12px}.mandate-grid strong{display:block;font-size:9px}.mandate-grid span{display:block;color:#8fa4b1;font-size:8px;line-height:1.5;margin-top:5px}.intro-rule{display:flex;justify-content:space-between;gap:9px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin:17px 0;color:#7f95a3;font:8px var(--mono);letter-spacing:.05em}.intro-rule strong{color:#c2eed9}.btn-wide{width:100%;padding:14px;font-size:10px}.btn-wide span{float:right;font-size:15px;line-height:10px}.modal-footnote{font-size:8px;color:#748c99;margin-top:12px;line-height:1.5}.event-modal{width:min(100%,500px)}.event-symbol{font-size:22px;width:42px;height:42px;border:1px solid #4f685b;background:#203d35;border-radius:10px;display:grid;place-items:center;margin:14px 0}.event-impact{display:flex;flex-wrap:wrap;gap:6px;margin:13px 0}.impact-chip{font:8px var(--mono);padding:5px 7px;background:#293b43;border-radius:5px;color:#b2c4ca}.decision-list{display:grid;gap:8px;margin-top:15px}.decision-btn{text-align:left;background:#1c303d;border:1px solid #344c5b;color:#dce7ea;border-radius:8px;padding:12px}.decision-btn:hover{border-color:#5cb993;background:#203a3a}.decision-btn strong{display:block;font-size:10px}.decision-btn span{display:block;font-size:8px;color:#8ea4ae;line-height:1.5;margin-top:4px}.decision-btn em{display:block;color:#a8e8c9;font:8px var(--mono);font-style:normal;margin-top:7px}.gameover-modal{text-align:center}.gameover-icon{margin:18px auto;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;color:#ff9d91;border:1px solid #874b4b;background:#442c32;font-size:28px}.gameover-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0}.gameover-stats div{background:#20323f;border-radius:8px;padding:11px}.gameover-stats small{display:block;color:#8da1ad;font-size:8px}.gameover-stats strong{display:block;margin-top:6px;font:13px var(--mono)}.toast-region{position:fixed;right:20px;bottom:20px;z-index:60;display:grid;gap:8px;pointer-events:none}.toast{background:#1c343b;border:1px solid #42755f;color:#d8f2e4;border-radius:8px;padding:10px 13px;box-shadow:var(--shadow);font-size:9px;animation:toastIn .25s ease;max-width:290px}.toast.error{border-color:#8e514b;background:#3a282d;color:#ffd0c7}.muted{color:var(--muted)}.mono{font-family:var(--mono)}.no-data{color:#6e8391;font-size:9px}
+@keyframes pulse{50%{box-shadow:0 0 0 7px #5bd5a308}}@keyframes toastIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:1100px){.topbar{padding:0 18px}.layout{grid-template-columns:205px minmax(0,1fr)}.main-area{padding:23px 20px}.top-status{gap:15px}.status-country{padding-right:15px}.kpi-grid{grid-template-columns:repeat(3,1fr)}.overview-grid{grid-template-columns:minmax(0,1fr)}.side-stack{grid-template-columns:1fr 1fr;grid-template-rows:auto}.lower-grid{grid-template-columns:1fr 1fr}.lower-grid .chart-card:last-child{grid-column:span 2}}
+
+/* v0.2: external markets, sovereign debt and banking panels */
+.market-layout{grid-template-columns:1fr 1fr;gap:13px;margin-bottom:13px}.market-layout-bottom{margin-top:0}.market-kpis .kpi-value{font-size:18px}.market-flow{display:grid;grid-template-columns:1fr 44px 1fr;align-items:center;background:#192d39;border:1px solid var(--line);border-radius:9px;padding:15px;margin:12px 0}.market-flow div:not(.flow-symbol){display:grid;gap:7px}.market-flow small,.bank-stats small{font:8px var(--mono);color:#8197a4;letter-spacing:.1em}.market-flow strong{font:700 17px var(--mono)}.flow-symbol{text-align:center;color:var(--green);font-size:24px}.market-big-number{font:800 23px var(--mono);margin:17px 0 12px}.market-big-number small{display:block;font:8px var(--mono);color:#8499a6;margin-top:5px}.market-action{width:100%;margin-top:15px}.bank-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:13px 0}.bank-stats>div{background:#192d39;border:1px solid var(--line);border-radius:8px;padding:11px 9px;min-width:0}.bank-stats strong{display:block;font:700 12px var(--mono);margin-top:8px;overflow-wrap:anywhere}.volatility-meter{background:#192d39;border:1px solid var(--line);border-radius:8px;padding:13px;margin:13px 0}.volatility-meter>div:first-child{display:flex;justify-content:space-between;font-size:9px;color:#91a5b2;margin-bottom:10px}.volatility-meter strong{font:9px var(--mono);color:var(--gold)}.market-note{font-size:9px;line-height:1.7;color:#8499a6;margin-top:15px}.market-layout .info-box{margin-top:13px}.market-kpis .kpi-foot{line-height:1.4;min-height:24px}
+@media(max-width:760px){.market-layout{grid-template-columns:1fr;gap:9px}.market-flow strong{font-size:14px}.bank-stats{grid-template-columns:1fr 1fr 1fr}.bank-stats strong{font-size:10px}.market-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.market-kpis .kpi-value{font-size:16px}}
+@media(max-width:760px){.topbar{height:auto;min-height:67px;padding:10px 13px;align-items:flex-start}.brand-block{min-width:0}.brand-name{font-size:13px}.brand-sub{font-size:7px}.top-status{gap:9px;flex-wrap:wrap;justify-content:flex-end}.status-country{display:none}.top-date{min-width:76px}.top-date small,.top-clock small{font-size:7px}.top-date strong,.top-clock strong{font-size:10px}.top-clock{min-width:84px;gap:6px}.top-play{padding:9px 10px;min-width:82px;font-size:8px}.speed-toggle{min-width:38px;padding:8px 7px}.layout{display:block;min-height:calc(100vh - 67px)}.sidebar{position:sticky;top:67px;z-index:9;min-height:0;padding:7px 8px;border-right:0;border-bottom:1px solid var(--line);overflow-x:auto;display:block;background:#101d27}.profile-card,.nav-label,.sidebar-bottom{display:none}.main-nav{display:flex;gap:5px;width:max-content}.nav-item{width:auto;white-space:nowrap;padding:9px 11px;font-size:9px}.nav-item kbd{display:none}.nav-item.active:before{left:8px;right:8px;top:auto;bottom:-7px;height:2px;width:auto;border-radius:2px}.nav-icon{font-size:13px;width:auto}.main-area{padding:18px 12px 14px}.page-heading{align-items:flex-start;gap:10px;margin-bottom:15px}.page-heading h1{font-size:19px}.page-heading p{font-size:9px;max-width:300px;line-height:1.5}.heading-actions{display:none}.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.kpi-card{padding:11px}.kpi-label{font-size:8px}.kpi-value{font-size:18px}.kpi-foot{font-size:8px}.city-wrap canvas{height:215px}.city-wrap{min-height:215px}.side-stack{grid-template-columns:1fr 1fr;gap:8px}.signal-card{padding:11px}.signal-number{font-size:19px}.lower-grid{grid-template-columns:1fr;gap:8px}.lower-grid .chart-card:last-child{grid-column:auto}.fiscal-summary{grid-template-columns:repeat(2,1fr);gap:8px}.fiscal-layout,.central-grid,.rank-layout{grid-template-columns:1fr}.budget-card{padding:11px}.budget-table-head{grid-template-columns:minmax(105px,1fr) 60px 70px 34px;gap:5px;font-size:7px}.budget-row{grid-template-columns:minmax(105px,1fr) 60px 70px 34px;gap:5px;padding:9px 0}.budget-icon{width:22px;height:22px}.budget-name strong{font-size:8px}.budget-name small{font-size:7px}.budget-num,.budget-percent{font-size:8px}.event-summary{grid-template-columns:repeat(3,1fr);gap:7px}.event-stat{padding:10px}.event-stat strong{font-size:16px}.log-item{grid-template-columns:54px 25px minmax(0,1fr);gap:8px}.log-tag{display:none}.footer{font-size:7px;gap:12px}.footer span:last-child{max-width:65%}.intro-modal{padding:24px 18px}.modal h2{font-size:20px}.intro-rule{font-size:7px}.mandate-grid{gap:6px}.mandate-grid div{padding:9px}.mandate-grid b{margin-bottom:8px}.mandate-grid strong{font-size:8px}.mandate-grid span{font-size:7px}.modal-backdrop{padding:12px}.modal{padding:21px 17px}.sector-rank-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:390px){.top-clock{display:none}.kpi-value{font-size:16px}.city-wrap canvas{height:190px}.side-stack{grid-template-columns:1fr}.stance-grid{grid-template-columns:1fr}.event-summary{grid-template-columns:1fr 1fr}.event-stat:last-child{grid-column:span 2}}
+
+/* v0.2: retained social-pressure dashboard and fictional competitor flags */
+.global-pulse-grid{grid-template-columns:1fr 1fr;margin-top:13px}
+.social-bar-row{margin-top:13px}.social-bar-row>div:first-child{display:flex;justify-content:space-between;gap:8px;font-size:9px;color:#90a5b1}.social-bar-row strong{font:9px var(--mono)}.social-bar-row .bar-track{height:5px;margin-top:6px}.social-bar-row .bar-track span.negative{background:var(--red)!important}.social-bar-row .bar-track span.neutral{background:var(--gold)!important}.social-bar-row .bar-track span.positive{background:var(--green)!important}
+.rival-mini-list{display:grid;gap:7px;margin-top:9px}.rival-mini-row{display:grid;grid-template-columns:22px minmax(60px,1fr) auto auto;align-items:center;gap:8px;padding:7px 8px;background:#192c38;border:1px solid var(--line);border-radius:7px}.rival-mini-row strong{font-size:9px}.rival-mini-row small{font:8px var(--mono);color:#8499a6}.rival-growth{font:9px var(--mono);font-weight:700}.global-note{font-size:8px;line-height:1.6;color:#8297a6;margin:11px 0 0}
+.mini-flag{display:inline-block;flex:none;width:20px;height:14px;border:1px solid #ffffff30;border-radius:2px;box-shadow:0 1px 3px #0005}.flag-va{background:linear-gradient(135deg,#e8d25c 0 33%,#f7f2e9 33% 66%,#4382bd 66%)}.flag-ka{background:linear-gradient(#c74e55 0 33%,#f2e8d8 33% 66%,#315e9a 66%)}.flag-ta{background:linear-gradient(90deg,#2d986d 0 33%,#f2d66a 33% 66%,#4a78ba 66%)}.flag-ba{background:linear-gradient(135deg,#e7e4d9 0 38%,#3a9c70 38% 68%,#d45a55 68%)}.flag-le{background:linear-gradient(#3d6eb0 0 33%,#e9e4d3 33% 66%,#4b9a73 66%)}.flag-ar{background:linear-gradient(#df686b 0 50%,#f2eee3 50%)}
+@media(max-width:760px){.global-pulse-grid{grid-template-columns:1fr;gap:8px}.rival-mini-row{grid-template-columns:22px minmax(60px,1fr) auto auto}.rank-table{min-width:620px}.rank-layout>.card{overflow-x:auto}}
+
+  
+/* v0.2 financial-system UI refinements */
+.speed-toggle{min-width:48px;padding-left:10px;padding-right:10px;font:700 11px var(--mono)}
+.bop-equation{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:13px 0}
+.bop-equation>div{background:#192d39;border:1px solid var(--line);border-radius:8px;padding:11px}
+.bop-equation small{display:block;font:8px var(--mono);color:#8297a6;letter-spacing:.08em}
+.bop-equation strong{display:block;font:12px var(--mono);margin-top:7px}
+.bond-action-row{display:flex;gap:8px;margin-top:14px}
+.bond-action-row select{min-width:125px;background:#192d39;color:var(--text);border:1px solid #36505d;border-radius:8px;padding:9px;font:9px var(--mono)}
+.bond-action-row .market-action{flex:1;margin-top:0}
+.market-layout-bottom .chart-card{min-width:0}
+.market-layout-bottom .chart-canvas{height:108px}
+.market-note{font-size:9px;line-height:1.65;color:#8499a6;margin-top:12px}
+@media(max-width:760px){
+  .speed-toggle{min-width:40px;padding:8px 9px}
+  .bond-action-row{flex-direction:column}
+  .bond-action-row select{width:100%;min-height:38px}
+  .bop-equation strong{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
+  
+/* Accessibility and touch ergonomics */
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;box-shadow:0 0 0 3px rgba(129,183,255,.18)}
+button,input,select{touch-action:manipulation}
+.btn,.nav-item,.stance-option{min-height:38px}
+input[type="range"]{min-height:24px;touch-action:pan-y}
+.modal{max-height:min(88dvh,820px);overflow-y:auto;overscroll-behavior:contain}
+@media(max-width:390px){
+  .main-area{padding-left:10px;padding-right:10px}
+  .kpi-value{white-space:normal;overflow-wrap:anywhere}
+  .market-kpis .kpi-value{font-size:15px}
+}
+
+  
+.skip-link{position:fixed;left:12px;top:8px;z-index:1000;transform:translateY(-160%);padding:10px 14px;border-radius:9px;background:var(--green);color:#09251c;font-weight:800;text-decoration:none}.skip-link:focus{transform:translateY(0)}
+/* =========================================================
+   UI UX PRO MAX — DESIGN SYSTEM LAYER
+   Applied to MENTERI Simulator; gameplay logic/DOM IDs unchanged.
+   ========================================================= */
+:root{
+  color-scheme:dark;
+  --bg:#0b1220;
+  --panel:#111c2d;
+  --panel-2:#16243a;
+  --panel-3:#1d3048;
+  --line:rgba(190,211,236,.14);
+  --muted:#a1b2c7;
+  --text:#edf4fc;
+  --green:#63e6b0;
+  --green-2:#2fc28d;
+  --blue:#8abaff;
+  --gold:#ffd27a;
+  --red:#ff8989;
+  --shadow:0 16px 42px rgba(0,0,0,.24);
+  --radius:14px;
+  --focus:0 0 0 3px rgba(99,230,176,.28);
+}
+html{scroll-padding-top:100px}
+body{font-size:14px;line-height:1.55;background:radial-gradient(ellipse at 72% -12%,rgba(67,128,168,.16),transparent 42%),linear-gradient(180deg,#0b1220,#0d1726 55%,#0b1220)}
+button,input,select,textarea{font:inherit}
+button{touch-action:manipulation}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:0;box-shadow:var(--focus)!important}
+::selection{background:rgba(99,230,176,.28);color:#fff}
+.topbar{height:74px;padding-inline:clamp(14px,2.4vw,34px);background:rgba(11,18,32,.92);border-bottom-color:rgba(190,211,236,.16);box-shadow:0 8px 28px rgba(0,0,0,.12)}
+.brand-mark{width:36px;height:36px;border-radius:11px}
+.brand-name{letter-spacing:.13em}
+.layout{grid-template-columns:248px minmax(0,1fr)}
+.sidebar{background:rgba(13,23,39,.86);border-right-color:rgba(190,211,236,.14);padding:22px 15px}
+.profile-card{padding:12px 10px 20px;margin-bottom:20px}
+.profile-avatar{border-radius:12px}
+.nav-item{min-height:42px;border-radius:10px;padding:10px 12px;font-size:12px;transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease}
+.nav-item:hover{background:#1a2a40;border-color:rgba(190,211,236,.1);transform:translateX(2px)}
+.nav-item.active{background:linear-gradient(100deg,rgba(99,230,176,.16),rgba(99,230,176,.045));border-color:rgba(99,230,176,.24);color:#d5ffed}
+.nav-item.active:before{left:-16px;background:var(--green)}
+.main-area{padding:clamp(20px,2.4vw,34px) clamp(16px,2.7vw,38px) 20px;max-width:1680px}
+.page-heading{gap:16px;margin-bottom:24px}
+.page-heading h1{font-size:clamp(22px,2vw,29px);letter-spacing:-.035em;line-height:1.2}
+.page-heading p{font-size:12px;line-height:1.6;max-width:650px}
+.eyebrow,.kpi-label,.nav-label{letter-spacing:.13em}
+.card{border-radius:var(--radius);border-color:rgba(190,211,236,.14);background:linear-gradient(145deg,rgba(23,38,59,.98),rgba(15,27,44,.99));box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.card-head{padding:16px 18px 13px}
+.card-title{font-size:12px}
+.card-sub{font-size:10px;line-height:1.45}
+.kpi-card{padding:17px 17px 15px}
+.kpi-label{font-size:9px}
+.kpi-value{font-size:clamp(20px,1.8vw,25px);font-variant-numeric:tabular-nums;line-height:1.2}
+.kpi-foot{font-size:10px;line-height:1.45}
+.signal-card,.chart-card{padding:16px 17px}
+.btn{min-height:40px;border-radius:10px;padding:10px 15px;font-size:10px;letter-spacing:.08em}
+.btn-primary{background:linear-gradient(135deg,#74edbd,#45d7a1);color:#09251c;box-shadow:0 6px 18px rgba(47,194,141,.18)}
+.btn-primary:hover{background:linear-gradient(135deg,#91f5cc,#59e1ad);box-shadow:0 8px 22px rgba(47,194,141,.25)}
+.btn-secondary{background:#20334b;border-color:#344d69;color:#e6f0fb}
+.btn-secondary:hover{background:#29415d}
+.pill,.live-tag{letter-spacing:.06em}
+input,select,textarea{min-height:40px;border-radius:9px}
+input,select,textarea{background:#0d1929;color:var(--text);border:1px solid #34475e;padding:9px 11px}
+input::placeholder,textarea::placeholder{color:#8094ac}
+.footer{font-size:9px;line-height:1.5;border-color:rgba(190,211,236,.14)}
+/* Clearer status semantics: keep color plus readable text labels. */
+.positive{color:#70e8b8!important}.negative{color:#ff9292!important}.neutral{color:#ffd27a!important}
+/* Reduce visual motion while preserving useful interaction feedback. */
+@media(hover:hover){.card{transition:border-color .18s ease,box-shadow .18s ease}.card:hover{border-color:rgba(138,186,255,.22);box-shadow:0 12px 30px rgba(0,0,0,.17)}}
+@media(max-width:1100px){.layout{grid-template-columns:218px minmax(0,1fr)}.main-area{padding-inline:20px}}
+@media(max-width:760px){
+  .topbar{min-height:66px;padding:9px 12px;align-items:center;gap:8px}
+  .brand-block{gap:9px}.brand-mark{width:31px;height:31px;padding:6px}.brand-name{font-size:12px}.brand-sub{font-size:7px}
+  .top-status{gap:7px}.top-play{min-height:38px}.speed-toggle{min-height:38px}
+  .sidebar{top:66px;padding:8px 9px;background:rgba(13,23,39,.97);scrollbar-width:thin}
+  .main-nav{gap:6px;padding:1px 1px 3px}
+  .nav-item{min-height:39px;padding:8px 11px;font-size:10px;border-radius:9px}
+  .nav-item.active:before{bottom:-8px}
+  .main-area{padding:18px 12px 14px}
+  .page-heading{margin-bottom:17px;align-items:flex-start}
+  .page-heading h1{font-size:21px}.page-heading p{font-size:10px;line-height:1.55}
+  .kpi-grid{gap:9px}.kpi-card{padding:12px 12px 11px}.kpi-value{font-size:clamp(17px,4.7vw,21px)}
+  .card-head{padding:13px 13px 11px}.signal-card,.chart-card{padding:12px}
+  .city-wrap canvas{image-rendering:auto}
+  .footer{font-size:7px}
+}
+@media(max-width:390px){.brand-sub{display:none}.top-date{min-width:70px}.main-area{padding-inline:10px}.kpi-card{padding:10px}.kpi-value{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#pageContent">Lewati ke konten utama</a>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-block">
+        <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div>
+          <div class="brand-name">MENTERI<span class="brand-dot">.</span></div>
+          <div class="brand-sub">SIMULASI KEMENTERIAN KEUANGAN</div>
+        </div>
+      </div>
+      <div class="top-status">
+        <div class="status-country"><span class="flag">AR</span><div><strong>REPUBLIK ARUNIKA</strong><small>Negara berkembang · Mode simulasi</small></div></div>
+        <div class="top-date"><small>TANGGAL SIMULASI</small><strong id="topDate">1 JAN 2026</strong></div>
+        <div class="top-clock"><span class="live-dot" id="liveDot"></span><div><small id="clockLabel">SIMULASI DIJEDA</small><strong id="clockValue">00:00:00</strong></div></div>
+        <button class="btn btn-secondary speed-toggle" id="speedBtn" title="Ubah kecepatan simulasi">1×</button>
+        <button class="btn btn-primary top-play" id="playPauseBtn">▶ MULAI</button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="profile-card">
+          <div class="profile-avatar">MK</div>
+          <div><small>MENTERI KEUANGAN</small><strong>Anda</strong><span id="termLabel">Kabinet Arunika I</span></div>
+        </div>
+        <div class="nav-label">PENGELOLAAN NEGARA</div>
+        <nav class="main-nav" aria-label="Navigasi utama">
+          <button class="nav-item active" data-page="overview"><span class="nav-icon">▦</span><span>Ikhtisar</span><kbd>01</kbd></button>
+          <button class="nav-item" data-page="fiscal"><span class="nav-icon">▤</span><span>Anggaran & Fiskal</span><kbd>02</kbd></button>
+          <button class="nav-item" data-page="centralbank"><span class="nav-icon">◉</span><span>Bank Sentral</span><kbd>03</kbd></button>
+          <button class="nav-item" data-page="markets"><span class="nav-icon">↗</span><span>Pasar & Perbankan</span><kbd>04</kbd></button>
+          <button class="nav-item" data-page="events"><span class="nav-icon">⚑</span><span>Krisis & Keputusan</span><kbd id="eventBadge">—</kbd></button>
+          <button class="nav-item" data-page="rankings"><span class="nav-icon">♜</span><span>Peringkat Negara</span><kbd>05</kbd></button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="cabinet-note"><span class="note-icon">✦</span><div><strong>Mandat Presiden</strong><p>Stabilitas, pertumbuhan, dan kemakmuran yang inklusif.</p></div></div>
+          <button class="nav-item utility-item" id="saveBtn"><span class="nav-icon">▣</span><span>Simpan Progres</span></button>
+          <button class="nav-item utility-item" id="loadBtn"><span class="nav-icon">↧</span><span>Muat Progres</span></button>
+          <button class="nav-item utility-item" id="resetBtn"><span class="nav-icon">↻</span><span>Mulai Negara Baru</span></button>
+          <div class="build-label">BUILD 0.2.0 · PROTOTIPE</div>
+        </div>
+      </aside>
+
+      <main class="main-area">
+        <div class="page-heading">
+          <div><div class="eyebrow" id="pageEyebrow">DASHBOARD EKONOMI</div><h1 id="pageTitle">Ikhtisar Negara</h1><p id="pageSubtitle">Pantau kondisi negara dan arahkan kebijakan dari satu pusat kendali.</p></div>
+          <div class="heading-actions"><div class="pill" id="dayPill">HARI KE-0</div><div class="pill pill-green"><span class="tiny-dot"></span> KABINET AKTIF</div></div>
+        </div>
+        <section id="pageContent" class="page-content" aria-live="polite"></section>
+        <footer class="footer"><span>MENTERI SIMULATOR v0.2</span><span>Model ekonomi disederhanakan untuk pembelajaran · Negara fiktif Republik Arunika</span></footer>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal-backdrop show" id="introModal" role="dialog" aria-modal="true" aria-labelledby="introTitle">
+    <div class="modal intro-modal">
+      <div class="modal-kicker">KEPUTUSAN PRESIDEN · 01/2026</div>
+      <div class="intro-emblem">AR</div>
+      <h2 id="introTitle">Negara ini menunggu arah Anda.</h2>
+      <p class="intro-lead">Presiden Republik Arunika telah menunjuk Anda sebagai Menteri Keuangan.</p>
+      <p>Negara sedang berada di persimpangan: penerimaan publik terbatas, produktivitas belum merata, pasar global bergerak cepat, dan kebutuhan masyarakat terus meningkat. Tugas Anda bukan sekadar menyeimbangkan angka, tetapi membangun fondasi agar Arunika bergerak dari negara berkembang menuju negara maju. Kurs, bursa, harga komoditas, obligasi, dan risiko perbankan dapat berubah tajam dari satu hari ke hari berikutnya.</p>
+      <div class="mandate-grid"><div><b>01</b><strong>Jaga stabilitas</strong><span>Kendalikan inflasi, utang, dan kepercayaan pasar.</span></div><div><b>02</b><strong>Bangun kapasitas</strong><span>Investasikan anggaran pada manusia dan infrastruktur.</span></div><div><b>03</b><strong>Lindungi warga</strong><span>Jaga daya beli dan kepuasan masyarakat.</span></div></div>
+      <div class="intro-rule"><span>1 HARI SIMULASI</span><strong>30 DETIK WAKTU NYATA</strong><span>DIMULAI 1 JANUARI 2026</span></div>
+      <button class="btn btn-primary btn-wide" id="startGameBtn">ANGKAT SUMPAH & MULAI <span>→</span></button>
+      <small class="modal-footnote">Progres disimpan secara lokal pada perangkat ini. Anda dapat menjeda simulasi kapan saja.</small>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="eventModal" role="dialog" aria-modal="true" aria-labelledby="eventTitle">
+    <div class="modal event-modal">
+      <div class="modal-kicker" id="eventCategory">RAPAT DARURAT</div>
+      <div class="event-symbol" id="eventSymbol">⚑</div>
+      <h2 id="eventTitle">Tantangan nasional</h2>
+      <p id="eventDescription"></p>
+      <div class="event-impact" id="eventImpact"></div>
+      <div class="decision-list" id="decisionList"></div>
+      <div class="modal-footnote">Pilihan Anda akan memengaruhi kondisi fiskal, ekonomi, dan kepercayaan masyarakat.</div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="gameOverModal" role="dialog" aria-modal="true" aria-labelledby="gameOverTitle">
+    <div class="modal gameover-modal">
+      <div class="modal-kicker">KEPUTUSAN PRESIDEN · AKHIR MASA JABATAN</div>
+      <div class="gameover-icon">×</div>
+      <h2 id="gameOverTitle">Mandat Anda Berakhir</h2>
+      <p id="gameOverText">Tingkat kepuasan masyarakat berada di bawah ambang kepercayaan.</p>
+      <div class="gameover-stats" id="gameOverStats"></div>
+      <button class="btn btn-primary btn-wide" id="restartBtn">BENTUK KABINET BARU</button>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+  <script>
+/* MENTERI — an offline, single-player fiscal & macroeconomic simulation prototype. */
+(() => {
+  'use strict';
+
+  const DAY_MS = 30000; // one simulated day = 30 seconds at 1x speed
+  const SAVE_KEY = 'menteri_sim_arunika_v2';
+  const LEGACY_SAVE_KEYS = ['menteri_sim_arunika_v3', 'menteri_sim_arunika_v1'];
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+  const round1 = (n) => Math.round(n * 10) / 10;
+  const fmt = (n, digits = 1) => Number(n).toLocaleString('id-ID', { maximumFractionDigits: digits, minimumFractionDigits: digits });
+
+  const sectors = [
+    { id: 'education', label: 'Pendidikan', detail: 'Sekolah, guru, dan keterampilan', icon: '▤', target: 30 },
+    { id: 'health', label: 'Kesehatan', detail: 'Rumah sakit dan layanan dasar', icon: '✚', target: 32 },
+    { id: 'infrastructure', label: 'Infrastruktur', detail: 'Jalan, pelabuhan, dan transportasi', icon: '▰', target: 38 },
+    { id: 'energy', label: 'Energi', detail: 'Listrik, jaringan, dan transisi energi', icon: 'ϟ', target: 19 },
+    { id: 'defense', label: 'Pertahanan', detail: 'Kesiapan dan keamanan negara', icon: '⬡', target: 18 },
+    { id: 'research', label: 'Riset & teknologi', detail: 'Inovasi dan produktivitas', icon: '⌘', target: 12 },
+    { id: 'agriculture', label: 'Pertanian', detail: 'Ketahanan pangan dan petani', icon: '♧', target: 20 },
+    { id: 'environment', label: 'Lingkungan', detail: 'Konservasi dan kualitas udara', icon: '❋', target: 8 },
+    { id: 'culture', label: 'Kebudayaan', detail: 'Warisan budaya dan industri kreatif', icon: '◈', target: 5 },
+    { id: 'administration', label: 'Administrasi publik', detail: 'Layanan dan tata kelola pemerintahan', icon: '▦', target: 18 }
+  ];
+
+  function createCompetitors() {
+    return [
+      { id: 'valmera', name: 'Valmera', flagClass: 'flag-va', gdp: 145, population: 18.2, growth: 3.1, baseGrowth: 3.0, inflation: 2.6, unemployment: 4.9, approval: 67, marketIndex: 1640, volatility: 1.0, note: 'Industri matang' },
+      { id: 'karsena', name: 'Karsena', flagClass: 'flag-ka', gdp: 127, population: 41.5, growth: 4.5, baseGrowth: 4.2, inflation: 4.0, unemployment: 5.8, approval: 62, marketIndex: 1325, volatility: 1.4, note: 'Ekonomi manufaktur' },
+      { id: 'tavira', name: 'Tavira', flagClass: 'flag-ta', gdp: 96, population: 15.7, growth: 5.0, baseGrowth: 4.8, inflation: 3.1, unemployment: 6.2, approval: 70, marketIndex: 1050, volatility: 1.8, note: 'Jasa dan pariwisata' },
+      { id: 'bantala', name: 'Bantala', flagClass: 'flag-ba', gdp: 84, population: 32.4, growth: 4.0, baseGrowth: 4.1, inflation: 5.2, unemployment: 7.2, approval: 56, marketIndex: 910, volatility: 2.2, note: 'Agraris berkembang' },
+      { id: 'lestari', name: 'Lestari', flagClass: 'flag-le', gdp: 75, population: 12.6, growth: 2.8, baseGrowth: 3.2, inflation: 6.1, unemployment: 8.1, approval: 59, marketIndex: 780, volatility: 2.5, note: 'Ekonomi sumber daya' }
+    ];
+  }
+
+  const initialState = () => ({
+    version: 2,
+    gameStarted: false,
+    date: '2026-01-01',
+    dayCount: 0,
+    population: 24000000,
+    gdpIndex: 100,
+    annualGrowth: 4.2,
+    inflation: 3.2,
+    unemployment: 6.1,
+    purchasingPower: 70,
+    approval: 68,
+    marketIndex: 1180,
+    investmentIndex: 70,
+    debtM: 120000, // all public-finance values are in Rp million
+    reserveM: 85000,
+    taxPerCitizen: 10,
+    investmentBaseM: 78,
+    dividendsM: 32,
+    payrollM: 45,
+    subsidyM: 40,
+    operationsM: 12,
+    interestRate: 5.5,
+    proposedRate: 5.5,
+    rateApplyDay: null,
+    // v0.2 external, sovereign-debt and banking indicators (money in Rp million).
+    fxRate: 15000,
+    foreignReservesM: 42000,
+    tradeOpenness: 58,
+    reserveRequirement: 8,
+    exportsM: 86,
+    importsM: 80,
+    currentAccountM: 1.8,
+    bondYield: 6.4,
+    bankDepositsM: 180000,
+    privateCreditM: 142000,
+    nplRate: 2.8,
+    netPrimaryIncomeM: -5.6,
+    netTransfersM: 1.4,
+    capitalAccountM: 0.25,
+    financialAccountM: 4.5,
+    fdiNetM: 3.5,
+    portfolioNetM: 1.0,
+    otherInvestmentNetM: 0.0,
+    bopNetM: 6.55,
+    lastReserveChangeM: 1.6,
+    foreignDebtShare: 35,
+    bondOutstandingM: 0,
+    bankLiquidityM: 40000,
+    liquidityFacilityM: 0,
+    depositRate: 4.9,
+    loanRate: 8.9,
+    globalDemandIndex: 100,
+    commodityPrice: 100,
+    marketVolatility: 2.2,
+    socialTension: 31,
+    inequalityIndex: 43,
+    foodPressure: 27,
+    housingPressure: 38,
+    competitorCountries: createCompetitors(),
+    stance: 'neutral',
+    budgets: Object.fromEntries(sectors.map(s => [s.id, s.target])),
+    sectorScores: { education: 53, health: 56, infrastructure: 48, energy: 51, defense: 58, research: 43, agriculture: 55, environment: 48, culture: 52, administration: 50 },
+    eventCount: 0,
+    nextEventDay: 4,
+    pendingEvent: null,
+    lastEventType: '',
+    eventLog: [],
+    policyLog: [],
+    history: [{ day: 0, gdp: 100, market: 1180, inflation: 3.2, approval: 68, fxRate: 15000, bopNetM: 6.55, tradeBalanceM: 6, foreignReservesM: 42000, nplRate: 2.8 }],
+    lastFiscal: { taxes: 240, investment: 78, dividends: 32, revenue: 350, ministries: 200, payroll: 45, subsidies: 40, debtService: 19.12, operations: 12, expenses: 316.12, balance: 33.88 }
+  });
+
+  let state = initialState();
+  let activePage = 'overview';
+  let paused = true;
+  let timer = null;
+  let lastFrame = 0;
+  let accumulator = 0;
+  let animationTime = 0;
+  let currentEvent = null;
+  let toastTimer = null;
+  let gameOver = false;
+  let speedMultiplier = 1;
+
+  const fmtMoney = (millionRp, suffix = '') => {
+    const n = Number(millionRp) || 0;
+    let value;
+    if (Math.abs(n) >= 1000000) value = `Rp ${fmt(n / 1000000, 2)} triliun`;
+    else if (Math.abs(n) >= 1000) value = `Rp ${fmt(n / 1000, 1)} miliar`;
+    else value = `Rp ${fmt(n, 1)} juta`;
+    return suffix ? `${value} ${suffix}` : value;
+  };
+  const fmtDaily = (n) => `${fmtMoney(n)}/hari`;
+  const fmtPct = (n, digits = 1) => `${fmt(n, digits)}%`;
+  const formatDate = (iso) => {
+    const [y, m, d] = iso.split('-').map(Number);
+    const date = new Date(Date.UTC(y, m - 1, d));
+    return date.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).toUpperCase();
+  };
+  const nextDate = (iso) => {
+    const [y, m, d] = iso.split('-').map(Number);
+    const date = new Date(Date.UTC(y, m - 1, d + 1));
+    return `${date.getUTCFullYear()}-${String(date.getUTCMonth() + 1).padStart(2, '0')}-${String(date.getUTCDate()).padStart(2, '0')}`;
+  };
+  const sectorAverage = (ids) => ids.reduce((sum, id) => sum + (state.sectorScores[id] || 0), 0) / ids.length;
+
+  function fiscal() {
+    const taxes = state.population * state.taxPerCitizen / 1000000;
+    const investment = state.investmentBaseM * (state.investmentIndex / 70);
+    const dividends = state.dividendsM;
+    const revenue = taxes + investment + dividends;
+    const ministries = Object.values(state.budgets).reduce((a, b) => a + b, 0);
+    const effectiveDebtRate = state.interestRate * 0.65 + (state.bondYield || 6.4) * 0.35;
+    const debtService = state.debtM * (effectiveDebtRate / 100) / 365;
+    const expenses = ministries + state.payrollM + state.subsidyM + state.operationsM + debtService;
+    return { taxes, investment, dividends, revenue, ministries, payroll: state.payrollM, subsidies: state.subsidyM, debtService, operations: state.operationsM, expenses, balance: revenue - expenses };
+  }
+
+  function persist() {
+    try {
+      const snapshot = { ...state, savedAt: Date.now() };
+      localStorage.setItem(SAVE_KEY, JSON.stringify(snapshot));
+    } catch (error) {
+      // localStorage may be unavailable in private/file contexts. The game remains playable.
+    }
+  }
+
+  function normalizeState() {
+    const defaults = initialState();
+    state.version = 2;
+    state.budgets = { ...defaults.budgets, ...(state.budgets || {}) };
+    state.sectorScores = { ...defaults.sectorScores, ...(state.sectorScores || {}) };
+    const numericKeys = [
+      'population','gdpIndex','annualGrowth','inflation','unemployment','purchasingPower','approval',
+      'marketIndex','investmentIndex','debtM','reserveM','taxPerCitizen','investmentBaseM','dividendsM',
+      'payrollM','subsidyM','operationsM','interestRate','proposedRate','fxRate','foreignReservesM',
+      'tradeOpenness','reserveRequirement','exportsM','importsM','currentAccountM','bondYield',
+      'bankDepositsM','privateCreditM','nplRate','netPrimaryIncomeM','netTransfersM','capitalAccountM',
+      'financialAccountM','fdiNetM','portfolioNetM','otherInvestmentNetM','bopNetM','lastReserveChangeM',
+      'foreignDebtShare','bondOutstandingM','bankLiquidityM','liquidityFacilityM','depositRate','loanRate',
+      'globalDemandIndex','commodityPrice','marketVolatility','socialTension','inequalityIndex',
+      'foodPressure','housingPressure'
+    ];
+    numericKeys.forEach(key => {
+      if (!Number.isFinite(Number(state[key]))) state[key] = defaults[key];
+      else state[key] = Number(state[key]);
+    });
+    state.population = Math.max(1000000, state.population);
+    state.gdpIndex = Math.max(1, state.gdpIndex);
+    state.annualGrowth = clamp(state.annualGrowth, -8, 12);
+    state.inflation = clamp(state.inflation, 0.1, 35);
+    state.unemployment = clamp(state.unemployment, 2, 35);
+    state.purchasingPower = clamp(state.purchasingPower, 5, 100);
+    state.approval = clamp(state.approval, 0, 100);
+    state.marketIndex = clamp(state.marketIndex, 100, 1000000);
+    state.investmentIndex = clamp(state.investmentIndex, 10, 100);
+    state.debtM = Math.max(1000, state.debtM);
+    state.reserveM = Math.max(0, state.reserveM);
+    state.taxPerCitizen = clamp(state.taxPerCitizen, 3, 25);
+    state.interestRate = clamp(state.interestRate, 1, 14);
+    state.proposedRate = clamp(state.proposedRate, 1, 14);
+    state.bondYield = clamp(state.bondYield, 2, 24);
+    state.fxRate = clamp(state.fxRate, 8000, 40000);
+    state.exportsM = clamp(state.exportsM, 5, 1000000);
+    state.importsM = clamp(state.importsM, 5, 1000000);
+    state.bankDepositsM = clamp(state.bankDepositsM, 10000, 300000000);
+    state.privateCreditM = clamp(state.privateCreditM, 5000, 250000000);
+    state.foreignReservesM = clamp(state.foreignReservesM, 1000, 50000000);
+    state.tradeOpenness = clamp(state.tradeOpenness, 15, 95);
+    state.reserveRequirement = clamp(state.reserveRequirement, 4, 20);
+    state.nplRate = clamp(state.nplRate, 0.8, 30);
+    state.foreignDebtShare = clamp(state.foreignDebtShare, 0, 100);
+    state.bondOutstandingM = clamp(state.bondOutstandingM, 0, state.debtM);
+    state.bankLiquidityM = clamp(state.bankLiquidityM, 0, 50000000);
+    state.liquidityFacilityM = clamp(state.liquidityFacilityM, 0, 50000000);
+    state.depositRate = clamp(state.depositRate, 0.5, 12);
+    state.loanRate = clamp(state.loanRate, 4, 24);
+    state.globalDemandIndex = clamp(state.globalDemandIndex, 84, 116);
+    state.commodityPrice = clamp(state.commodityPrice, 55, 260);
+    state.marketVolatility = clamp(state.marketVolatility, 0.7, 8);
+    state.dayCount = Math.max(0, Math.floor(Number(state.dayCount) || 0));
+    Object.keys(state.budgets).forEach(key => { state.budgets[key] = clamp(Number(state.budgets[key]) || 0, 0, 200); });
+    Object.keys(state.sectorScores).forEach(key => { state.sectorScores[key] = clamp(Number(state.sectorScores[key]) || 5, 5, 100); });
+    if (!Array.isArray(state.competitorCountries) || !state.competitorCountries.length) state.competitorCountries = createCompetitors();
+    if (!Array.isArray(state.history)) state.history = defaults.history;
+    state.history = state.history.slice(-180).map(point => ({
+      ...point,
+      fxRate: Number.isFinite(Number(point.fxRate)) ? Number(point.fxRate) : state.fxRate,
+      bopNetM: Number.isFinite(Number(point.bopNetM)) ? Number(point.bopNetM) : state.bopNetM,
+      tradeBalanceM: Number.isFinite(Number(point.tradeBalanceM)) ? Number(point.tradeBalanceM) : (state.exportsM - state.importsM),
+      foreignReservesM: Number.isFinite(Number(point.foreignReservesM)) ? Number(point.foreignReservesM) : state.foreignReservesM,
+      nplRate: Number.isFinite(Number(point.nplRate)) ? Number(point.nplRate) : state.nplRate
+    }));
+    ['socialTension','inequalityIndex','foodPressure','housingPressure'].forEach(key => {
+      state[key] = clamp(state[key], 0, 100);
+    });
+  }
+
+  function loadSaved() {
+    try {
+      const raw = localStorage.getItem(SAVE_KEY) || LEGACY_SAVE_KEYS.map(key => localStorage.getItem(key)).find(Boolean);
+      if (!raw) return false;
+      const saved = JSON.parse(raw);
+      if (!saved || ![1, 2, 3].includes(saved.version) || !saved.date || !saved.budgets) return false;
+      state = { ...initialState(), ...saved, version: 2 };
+      normalizeState();
+      delete state.savedAt;
+      state.gameStarted = true;
+      state.pendingEvent = saved.pendingEvent || null;
+      return true;
+    } catch (error) {
+      return false;
+    }
+  }
+
+  function loadSaveManually() {
+    stopTimer();
+    const loaded = loadSaved();
+    if (!loaded) {
+      toast('Tidak ada progres tersimpan yang dapat dimuat.', 'error');
+      startTimer();
+      return;
+    }
+    paused = true;
+    gameOver = false;
+    accumulator = 0;
+    $('#gameOverModal').classList.remove('show');
+    $('#eventModal').classList.remove('show');
+    $('#introModal').classList.remove('show');
+    if (state.pendingEvent) showEventModal(state.pendingEvent);
+    setPage('overview');
+    updateTopbar();
+    startTimer();
+    toast('Progres tersimpan berhasil dimuat. Simulasi dijeda.');
+  }
+
+  function toast(message, kind = 'success') {
+    const region = $('#toastRegion');
+    const el = document.createElement('div');
+    el.className = `toast ${kind === 'error' ? 'error' : ''}`;
+    el.textContent = message;
+    region.appendChild(el);
+    setTimeout(() => el.remove(), 3200);
+  }
+
+  function addLog(title, detail, tag = 'KEBIJAKAN', icon = '◆') {
+    state.policyLog.unshift({ date: state.date, title, detail, tag, icon });
+    state.policyLog = state.policyLog.slice(0, 45);
+  }
+
+  function updateTopbar() {
+    $('#topDate').textContent = formatDate(state.date);
+    $('#dayPill').textContent = `HARI KE-${state.dayCount}`;
+    $('#playPauseBtn').textContent = paused ? (state.gameStarted ? '▶ LANJUTKAN' : '▶ MULAI') : 'Ⅱ JEDA';
+    $('#clockLabel').textContent = paused ? 'SIMULASI DIJEDA' : 'WAKTU BERJALAN';
+    $('#liveDot').classList.toggle('running', !paused);
+    const elapsed = Math.floor((accumulator % DAY_MS) / 1000);
+    const totalSeconds = paused ? 0 : elapsed;
+    $('#clockValue').textContent = `00:${String(Math.floor(totalSeconds / 60)).padStart(2, '0')}:${String(totalSeconds % 60).padStart(2, '0')}`;
+    $('#eventBadge').textContent = state.pendingEvent ? '!' : String(state.eventLog.length || '—');
+    const speedBtn = $('#speedBtn'); if (speedBtn) speedBtn.textContent = `${speedMultiplier}×`;
+  }
+
+  function setPage(page) {
+    activePage = page;
+    document.querySelectorAll('.nav-item[data-page]').forEach(btn => btn.classList.toggle('active', btn.dataset.page === page));
+    const meta = {
+      overview: ['DASHBOARD EKONOMI', 'Ikhtisar Negara', 'Pantau kondisi negara dan arahkan kebijakan dari satu pusat kendali.'],
+      fiscal: ['KEBIJAKAN ANGGARAN', 'Anggaran & Fiskal', 'Atur penerimaan, belanja kementerian, subsidi, dan kesehatan APBN.'],
+      centralbank: ['KOORDINASI MONETER', 'Bank Sentral', 'Ajukan arah suku bunga dan pahami dampaknya terhadap ekonomi.'],
+      markets: ['PASAR KEUANGAN & EKSTERNAL', 'Pasar, Utang & Perbankan', 'Pantau nilai tukar, perdagangan, obligasi, likuiditas, dan risiko sistem keuangan.'],
+      events: ['PUSAT KEPUTUSAN', 'Krisis & Keputusan', 'Setiap keputusan memiliki biaya, konsekuensi, dan trade-off.'],
+      rankings: ['INDIKATOR PEMBANGUNAN', 'Peringkat Negara', 'Lihat posisi Arunika di antara negara pembanding fiktif.']
+    }[page];
+    $('#pageEyebrow').textContent = meta[0];
+    $('#pageTitle').textContent = meta[1];
+    $('#pageSubtitle').textContent = meta[2];
+    renderPage();
+  }
+
+  function kpiCard(label, value, foot, percent, tone = 'positive') {
+    return `<div class="card kpi-card"><div class="kpi-label">${label}</div><div class="kpi-value">${value}</div><div class="kpi-foot ${tone}">${foot}</div><div class="kpi-mini"><span style="width:${clamp(percent, 4, 100)}%"></span></div></div>`;
+  }
+
+  function renderOverview() {
+    const f = fiscal();
+    const growthTone = state.annualGrowth >= 0 ? 'positive' : 'negative';
+    const balanceTone = f.balance >= 0 ? 'positive' : 'negative';
+    const recent = state.eventLog[0];
+    return `
+      <div class="grid kpi-grid">
+        ${kpiCard('KEPUASAN PUBLIK', fmtPct(state.approval), `${state.approval >= 55 ? 'Kepercayaan terjaga' : 'Tekanan sosial meningkat'}`, state.approval, state.approval >= 50 ? 'positive' : 'negative')}
+        ${kpiCard('PERTUMBUHAN PDB', fmtPct(state.annualGrowth, 2), `Indeks output ${fmt(state.gdpIndex, 1)}`, clamp((state.annualGrowth + 5) * 6, 4, 100), growthTone)}
+        ${kpiCard('INFLASI', fmtPct(state.inflation, 2), state.inflation <= 4 ? 'Dalam rentang terkendali' : 'Daya beli sedang tertekan', clamp(100 - state.inflation * 5, 5, 100), state.inflation <= 5 ? 'positive' : 'negative')}
+        ${kpiCard('PENGANGGURAN', fmtPct(state.unemployment, 2), state.unemployment <= 6.5 ? 'Pasar kerja relatif stabil' : 'Perlu penciptaan lapangan kerja', clamp(100 - state.unemployment * 8, 5, 100), state.unemployment <= 7 ? 'positive' : 'negative')}
+        ${kpiCard('INDEKS PASAR', fmt(state.marketIndex, 0), 'Bursa dan kepercayaan investor', clamp(state.marketIndex / 18, 5, 100), 'positive')}
+      </div>
+      <div class="grid overview-grid">
+        <div class="card city-card">
+          <div class="card-head"><div><div class="card-title">KOTA ARUNIKA · PUSAT PEMERINTAHAN</div><div class="card-sub">Visualisasi aktivitas ekonomi dan pembangunan</div></div><span class="live-tag">● SIMULASI AKTIF</span></div>
+          <div class="city-wrap"><canvas id="cityCanvas" width="1100" height="360" aria-label="Ilustrasi kota pixel art dengan lalu lintas dan siklus siang malam"></canvas><div class="city-overlay"><span class="city-chip" id="cityTimeChip">☀ SIANG</span><span class="city-chip">POPULASI <b id="cityPop">24,00 jt</b></span></div><div class="city-bottom"><span class="city-legend">▰ TRANSPORTASI</span><span class="city-legend">▥ KAWASAN KOTA</span></div></div>
+          <div class="city-foot"><p><strong>Distrik Merdeka</strong> · Pusat administrasi, perdagangan, dan layanan publik.<br>Anggaran infrastruktur, energi, dan tata kelola membentuk kapasitas kota.</p><span class="district-label">ARUNIKA / 01</span></div>
+        </div>
+        <div class="side-stack">
+          <div class="card signal-card"><div class="signal-head"><strong>DAYA BELI MASYARAKAT</strong><span>0–100</span></div><div class="signal-number">${fmt(state.purchasingPower, 1)} <small style="font-size:10px;color:#7f95a2">/ 100</small></div><div class="signal-caption">Daya beli dipengaruhi inflasi, pekerjaan, dan pendapatan riil.</div><div class="bar-track"><span style="width:${clamp(state.purchasingPower, 0, 100)}%"></span></div><div class="signal-foot"><span>TERTEKAN</span><span>KUAT</span></div></div>
+          <div class="card signal-card"><div class="signal-head"><strong>IKLIM INVESTASI</strong><span>0–100</span></div><div class="signal-number">${fmt(state.investmentIndex, 1)} <small style="font-size:10px;color:#7f95a2">/ 100</small></div><div class="signal-caption">Menentukan penerimaan investasi dan minat dunia usaha.</div><div class="bar-track"><span style="width:${clamp(state.investmentIndex, 0, 100)}%;background:#81b7ff"></span></div><div class="signal-foot"><span>LEMAH</span><span>MENARIK</span></div></div>
+        </div>
+      </div>
+      <div class="grid lower-grid">
+        <div class="card chart-card"><div class="chart-head"><div><strong>PERTUMBUHAN EKONOMI</strong><div class="chart-value">${fmt(state.gdpIndex, 1)} <span style="font-size:9px;color:#8ba0ad;font-weight:500">indeks PDB</span></div></div><span>RIWAYAT 90 HARI</span></div><canvas class="chart-canvas" id="gdpChart" width="500" height="140"></canvas><div class="mini-legend"><span><i class="legend-dot" style="background:#5bd5a3"></i>Indeks output</span><span>Baseline 100</span></div></div>
+        <div class="card chart-card"><div class="chart-head"><div><strong>PASAR MODAL</strong><div class="chart-value">${fmt(state.marketIndex, 0)} <span style="font-size:9px;color:#8ba0ad;font-weight:500">poin</span></div></div><span>INDEKS BURSA</span></div><canvas class="chart-canvas" id="marketChart" width="500" height="140"></canvas><div class="mini-legend"><span><i class="legend-dot" style="background:#81b7ff"></i>Indeks pasar</span><span>Volatilitas simulasi</span></div></div>
+        <div class="card chart-card"><div class="chart-head"><div><strong>RINGKASAN KAS NEGARA</strong><div class="chart-value ${balanceTone}">${f.balance >= 0 ? '+' : '−'}${fmtMoney(Math.abs(f.balance))}</div></div><span>PER HARI</span></div><div class="ledger-list"><div class="ledger-row"><span>Pajak warga</span><strong>${fmtMoney(f.taxes)}</strong></div><div class="ledger-row"><span>Penerimaan investasi</span><strong>${fmtMoney(f.investment)}</strong></div><div class="ledger-row"><span>Dividen BUMN</span><strong>${fmtMoney(f.dividends)}</strong></div><div class="ledger-row"><span>Total belanja</span><strong>${fmtMoney(f.expenses)}</strong></div><div class="ledger-row total"><span>Saldo harian</span><strong class="${balanceTone}">${f.balance >= 0 ? '+' : '−'}${fmtMoney(Math.abs(f.balance))}</strong></div></div></div>
+      </div>
+      <div class="grid global-pulse-grid">
+        <div class="card chart-card"><div class="card-head" style="padding:0 0 10px"><div><div class="card-title">TEKANAN SOSIAL</div><div class="card-sub">Indikator masalah domestik · makin tinggi makin mendesak</div></div><span class="live-tag">LIVE</span></div>
+          ${socialBar('Ketegangan sosial', state.socialTension, 'social')}
+          ${socialBar('Ketimpangan', state.inequalityIndex, 'inequality')}
+          ${socialBar('Tekanan pangan', state.foodPressure, 'food')}
+          ${socialBar('Tekanan perumahan', state.housingPressure, 'housing')}
+        </div>
+        <div class="card chart-card"><div class="card-head" style="padding:0 0 10px"><div><div class="card-title">PETA PESAING EKONOMI</div><div class="card-sub">Perubahan ekonomi negara lain setiap hari simulasi</div></div><span class="live-tag">GLOBAL WATCH</span></div>
+          <div class="rival-mini-list">${getRankings().countries.filter(c => !c.ours).sort((a,b) => b.growth-a.growth).map(c => `<div class="rival-mini-row"><span class="mini-flag ${c.flagClass}"></span><strong>${escapeHtml(c.name)}</strong><span class="rival-growth ${c.growth >= 0 ? 'positive' : 'negative'}">${c.growth >= 0 ? '+' : ''}${fmtPct(c.growth,2)}</span><small>PDB ${fmt(c.gdp,1)}</small></div>`).join('')}</div>
+          <p class="global-note">Negara pesaing bukan angka statis. Pertumbuhan, inflasi, pengangguran, populasi, dan pasar mereka ikut berubah.</p>
+        </div>
+      </div>
+      <div class="section-title"><h3>Situasi terbaru</h3><span>PEMANTAUAN KABINET</span></div>
+      <div class="card chart-card"><div class="news-list">${recent ? `<div class="news-row"><div class="news-icon">⚑</div><div><strong>${escapeHtml(recent.title)}</strong><small>${escapeHtml(recent.detail)} · ${formatDate(recent.date)}</small></div></div>` : `<div class="news-row"><div class="news-icon">✓</div><div><strong>Belum ada krisis nasional</strong><small>Gunakan waktu awal untuk memperkuat fondasi fiskal dan produktivitas sektor.</small></div></div>`}<div class="news-row"><div class="news-icon">▤</div><div><strong>Rapat anggaran berikutnya dapat dilakukan kapan saja</strong><small>Pengaturan fiskal berlaku pada perhitungan hari simulasi berikutnya.</small></div></div></div></div>
+    `;
+  }
+
+  function socialBar(label, value, kind) {
+    const tone = value >= 70 ? 'negative' : value >= 45 ? 'neutral' : 'positive';
+    return `<div class="social-bar-row"><div><span>${label}</span><strong class="${tone}">${fmt(value,1)}/100</strong></div><div class="bar-track"><span class="${tone}" style="width:${clamp(value,0,100)}%"></span></div></div>`;
+  }
+
+  function renderFiscal() {
+    const f = fiscal();
+    const budgetRows = sectors.map(s => {
+      const val = state.budgets[s.id];
+      const share = f.ministries ? val / f.ministries * 100 : 0;
+      return `<div class="budget-row"><div class="budget-name"><span class="budget-icon">${s.icon}</span><div><strong>${s.label}</strong><small>${s.detail}</small></div></div><div class="budget-num">${fmt(val, 1)} jt</div><input aria-label="Anggaran ${s.label}" class="range budget-range" type="range" min="0" max="90" step="1" value="${val}" data-budget="${s.id}" /><div class="budget-percent">${fmt(share, 0)}%</div></div>`;
+    }).join('');
+    const balanceTone = f.balance >= 0 ? 'positive' : 'negative';
+    return `
+      <div class="grid fiscal-summary">
+        <div class="card summary-card"><small>PENERIMAAN PER HARI</small><strong class="positive">${fmtMoney(f.revenue)}</strong><span>Pajak + investasi + dividen BUMN</span></div>
+        <div class="card summary-card"><small>BELANJA PER HARI</small><strong>${fmtMoney(f.expenses)}</strong><span>Seluruh kewajiban operasional</span></div>
+        <div class="card summary-card"><small>SALDO ANGGARAN</small><strong class="${balanceTone}">${f.balance >= 0 ? '+' : '−'}${fmtMoney(Math.abs(f.balance))}</strong><span>${f.balance >= 0 ? 'Surplus harian' : 'Defisit harian'}</span></div>
+        <div class="card summary-card"><small>UTANG PEMERINTAH</small><strong>${fmtMoney(state.debtM)}</strong><span>Cadangan kas: ${fmtMoney(state.reserveM)}</span></div>
+      </div>
+      <div class="grid fiscal-layout">
+        <div class="card budget-card"><div class="card-head" style="padding:0 0 13px;margin-bottom:12px"><div><div class="card-title">ALOKASI BELANJA KEMENTERIAN</div><div class="card-sub">Anggaran operasional per hari · satuan Rp juta</div></div><span class="live-tag">DAPAT DIUBAH</span></div>
+          <div class="budget-table-head"><span>KEMENTERIAN / SEKTOR</span><span>NILAI</span><span>ATUR ANGGARAN</span><span>PORSI</span></div>
+          ${budgetRows}
+          <div class="budget-footer"><span>Total anggaran kementerian</span><strong>${fmtMoney(f.ministries)} / hari</strong></div>
+        </div>
+        <div>
+          <div class="card control-card"><h3>Instrumen penerimaan negara</h3><p>Pajak rata-rata harian per penduduk. Rumus: Rp tarif pajak × jumlah penduduk.</p><div class="control-top" style="margin-top:15px"><span class="muted" style="font-size:9px">Pajak per warga / hari</span><strong class="control-value" id="taxValue">Rp ${fmt(state.taxPerCitizen, 0)}</strong></div><input class="control-range" id="taxRange" type="range" min="3" max="25" step="1" value="${state.taxPerCitizen}" /><div class="range-scale"><span>Rp 3</span><span>Rp 25</span></div><div class="info-box">Penerimaan pajak saat ini: <strong>${fmtMoney(f.taxes)}/hari</strong>. Kenaikan pajak menambah ruang fiskal, tetapi dapat menekan daya beli dan dukungan publik.</div><div class="tax-warning" id="taxWarning">Peringatan: beban pajak yang tinggi dapat menekan konsumsi dan kepuasan.</div></div>
+          <div class="card control-card"><h3>Belanja rutin dan perlindungan sosial</h3><p>Sesuaikan penggajian aparatur dan bantuan/subsidi. Pemotongan ekstrem dapat mengganggu layanan dan daya beli.</p><div class="control-top" style="margin-top:15px"><span class="muted" style="font-size:9px">Gaji aparatur / hari</span><strong class="control-value" id="payrollValue">${fmtMoney(state.payrollM)}</strong></div><input class="control-range" id="payrollRange" type="range" min="10" max="110" step="1" value="${state.payrollM}"/><div class="range-scale"><span>Rp 10 jt</span><span>Rp 110 jt</span></div><div class="control-top" style="margin-top:14px"><span class="muted" style="font-size:9px">Subsidi & bantuan / hari</span><strong class="control-value" id="subsidyValue">${fmtMoney(state.subsidyM)}</strong></div><input class="control-range" id="subsidyRange" type="range" min="0" max="120" step="1" value="${state.subsidyM}"/><div class="range-scale"><span>Rp 0 jt</span><span>Rp 120 jt</span></div><div class="info-box"><strong>Catatan fiskal:</strong> subsidi menjaga daya beli dalam jangka pendek, tetapi harus memiliki sasaran dan sumber pembiayaan yang jelas.</div></div>
+          <div class="card control-card"><h3>Struktur penerimaan</h3><div class="spend-stack"><div class="spend-line"><span>Pajak penduduk</span><strong>${fmtMoney(f.taxes)}</strong></div><div class="spend-line"><span>Imbal hasil investasi</span><strong>${fmtMoney(f.investment)}</strong></div><div class="spend-line"><span>Dividen BUMN</span><strong>${fmtMoney(f.dividends)}</strong></div><div class="spend-line" style="border-top:1px solid var(--line);padding-top:9px"><span>Total penerimaan</span><strong class="positive">${fmtMoney(f.revenue)}</strong></div></div><div class="info-box">Pendapatan investasi = basis ${fmtMoney(state.investmentBaseM)} × indeks investasi / 70. Penguatan infrastruktur, energi, riset, dan kepercayaan investor meningkatkan indeks tersebut.</div></div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderCentralBank() {
+    const pending = state.rateApplyDay !== null && state.dayCount < state.rateApplyDay;
+    const stanceText = { tight: 'Ketat', neutral: 'Netral', ease: 'Akomodatif' }[state.stance];
+    return `
+      <div class="grid central-grid">
+        <div class="card rate-card"><div class="eyebrow">INSTRUMEN SUKU BUNGA</div><h3 style="font-size:13px;margin:0">Suku bunga kebijakan bank sentral</h3><p style="font-size:9px;color:#8ea3af;line-height:1.6">Anda tidak mengendalikan bank sentral secara langsung. Sebagai Menteri Keuangan, Anda menyampaikan usulan melalui koordinasi Komite Stabilitas Ekonomi.</p><div class="rate-big" id="rateValue">${fmt(state.proposedRate, 2)}<small>%</small></div><div style="font-size:9px;color:#8da2ae">Usulan suku bunga · tingkat saat ini ${fmtPct(state.interestRate, 2)}</div><input id="rateRange" class="control-range" style="margin-top:23px" type="range" min="1" max="14" step="0.25" value="${state.proposedRate}"/><div class="range-scale"><span>1% · Longgar</span><span>14% · Ketat</span></div><div class="section-title" style="margin-top:22px"><h3>Orientasi kebijakan moneter</h3><span>PILIH ARAH</span></div><div class="stance-grid"><button class="stance-option ${state.stance === 'tight' ? 'selected' : ''}" data-stance="tight"><strong>Ketat</strong><small>Prioritaskan pengendalian inflasi.</small></button><button class="stance-option ${state.stance === 'neutral' ? 'selected' : ''}" data-stance="neutral"><strong>Netral</strong><small>Menjaga keseimbangan stabilitas dan pertumbuhan.</small></button><button class="stance-option ${state.stance === 'ease' ? 'selected' : ''}" data-stance="ease"><strong>Akomodatif</strong><small>Dorong kredit dan aktivitas ekonomi.</small></button></div><button class="btn btn-primary" id="submitRateBtn" style="width:100%;margin-top:17px">KIRIM USULAN KE BANK SENTRAL →</button><div class="rate-note">Perubahan suku bunga memiliki jeda implementasi 3 hari simulasi. Suku bunga lebih tinggi dapat menurunkan tekanan inflasi, tetapi juga dapat memperlambat kredit, investasi, dan penciptaan kerja.</div></div>
+        <div>
+          <div class="card meeting-card"><div class="card-head" style="padding:0 0 12px"><div><div class="card-title">RINGKASAN KEBIJAKAN MONETER</div><div class="card-sub">Dampak dan sinyal makroekonomi</div></div></div><div class="proposal-pill ${pending ? 'pending' : ''}">${pending ? '◷ MENUNGGU IMPLEMENTASI' : '● TIDAK ADA USULAN TERTUNDA'}</div><p>${pending ? `Usulan ${fmtPct(state.proposedRate, 2)} dijadwalkan diterapkan pada hari ke-${state.rateApplyDay}. Suku bunga efektif sekarang ${fmtPct(state.interestRate, 2)}.` : `Suku bunga efektif saat ini ${fmtPct(state.interestRate, 2)}. Usulan baru akan berlaku setelah mendapat jadwal implementasi.`}</p><div class="transmission-list"><div class="transmission"><div class="transmission-icon">↘</div><div><strong>Inflasi</strong><span>Suku bunga lebih tinggi cenderung meredam permintaan dan ekspektasi inflasi dengan jeda waktu.</span></div></div><div class="transmission"><div class="transmission-icon">◈</div><div><strong>Investasi & pasar modal</strong><span>Kredit lebih mahal dapat menekan ekspansi usaha dan valuasi aset.</span></div></div><div class="transmission"><div class="transmission-icon">♙</div><div><strong>Lapangan kerja</strong><span>Pengetatan berlebihan dapat memperlambat aktivitas dan meningkatkan pengangguran.</span></div></div><div class="transmission"><div class="transmission-icon">⌂</div><div><strong>Nilai tukar & stabilitas</strong><span>Kepercayaan dan aliran modal dipengaruhi stabilitas fiskal serta moneter bersama-sama.</span></div></div></div></div>
+          <div class="card meeting-card" style="margin-top:13px"><h3>Mandat koordinasi</h3><p>Bank sentral memiliki independensi operasional. Pemerintah menyampaikan kondisi fiskal, data pertumbuhan, inflasi, dan risiko sosial. Kebijakan moneter yang sehat tidak dapat menggantikan reformasi produktivitas maupun disiplin anggaran.</p><div class="info-box">Indikator saat ini: inflasi <strong>${fmtPct(state.inflation, 2)}</strong> · pengangguran <strong>${fmtPct(state.unemployment, 2)}</strong> · pertumbuhan <strong>${fmtPct(state.annualGrowth, 2)}</strong>.</div></div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderMarkets() {
+    const fxMove = state._lastFxMove || 0;
+    const tradeBalance = state.exportsM - state.importsM;
+    const debtRatio = state.gdpIndex > 0 ? state.debtM / (state.gdpIndex * 1000) * 100 : 0;
+    const money = n => fmtMoney(n);
+    const bopTone = state.bopNetM >= 0 ? 'positive' : 'negative';
+    const reserveTone = state.lastReserveChangeM >= 0 ? 'positive' : 'negative';
+    return `
+      <div class="grid kpi-grid market-kpis">
+        ${kpiCard('KURS ARU / USD', `Rp ${fmt(state.fxRate, 0)}`, `${fxMove >= 0 ? 'Melemah' : 'Menguat'} ${fmt(Math.abs(fxMove), 2)}% hari terakhir`, clamp(100 - Math.abs(fxMove) * 35, 8, 100), fxMove >= 0 ? 'negative' : 'positive')}
+        ${kpiCard('NERACA PEMBAYARAN', `${state.bopNetM >= 0 ? '+' : '−'}${money(Math.abs(state.bopNetM))}`, 'Saldo sebelum perubahan cadangan', clamp(50 + state.bopNetM, 5, 100), bopTone)}
+        ${kpiCard('YIELD OBLIGASI', fmtPct(state.bondYield, 2), 'Perkiraan biaya penerbitan baru', clamp(state.bondYield * 5, 5, 100), state.bondYield < 8 ? 'positive' : 'negative')}
+        ${kpiCard('KREDIT BERMASALAH', fmtPct(state.nplRate, 2), 'Rasio NPL terhadap kredit', clamp(100 - state.nplRate * 7, 5, 100), state.nplRate < 5 ? 'positive' : 'negative')}
+        ${kpiCard('CADANGAN DEVISA', money(state.foreignReservesM), `${state.lastReserveChangeM >= 0 ? '+' : '−'}${money(Math.abs(state.lastReserveChangeM))} perubahan terakhir`, clamp(state.foreignReservesM / 1000, 5, 100), reserveTone)}
+      </div>
+      <div class="grid market-layout">
+        <div class="card chart-card">
+          <div class="card-head" style="padding:0 0 12px"><div><div class="card-title">PERDAGANGAN & TRANSAKSI BERJALAN</div><div class="card-sub">Arus barang, jasa, pendapatan, dan transfer · Rp juta/hari simulasi</div></div><span class="live-tag">OPEN ECONOMY</span></div>
+          <div class="market-flow"><div><small>EKSPOR</small><strong class="positive">${money(state.exportsM)}</strong></div><div class="flow-symbol">⇄</div><div><small>IMPOR</small><strong class="negative">${money(state.importsM)}</strong></div></div>
+          <div class="ledger-list">
+            <div class="ledger-row"><span>Neraca perdagangan</span><strong class="${tradeBalance >= 0 ? 'positive' : 'negative'}">${tradeBalance >= 0 ? '+' : '−'}${money(Math.abs(tradeBalance))}</strong></div>
+            <div class="ledger-row"><span>Pendapatan primer bersih</span><strong class="${state.netPrimaryIncomeM >= 0 ? 'positive' : 'negative'}">${state.netPrimaryIncomeM >= 0 ? '+' : '−'}${money(Math.abs(state.netPrimaryIncomeM))}</strong></div>
+            <div class="ledger-row"><span>Transfer berjalan bersih</span><strong>${state.netTransfersM >= 0 ? '+' : '−'}${money(Math.abs(state.netTransfersM))}</strong></div>
+            <div class="ledger-row total"><span>Transaksi berjalan</span><strong class="${state.currentAccountM >= 0 ? 'positive' : 'negative'}">${state.currentAccountM >= 0 ? '+' : '−'}${money(Math.abs(state.currentAccountM))}</strong></div>
+          </div>
+          <div class="control-top" style="margin-top:18px"><span class="muted">Keterbukaan perdagangan</span><strong class="control-value" id="tradeOpennessValue">${fmt(state.tradeOpenness, 0)} / 100</strong></div>
+          <input class="control-range" id="tradeOpennessRange" type="range" min="15" max="95" step="1" value="${state.tradeOpenness}">
+          <div class="range-scale"><span>Protektif</span><span>Terbuka</span></div>
+          <div class="info-box">Keterbukaan yang lebih tinggi memperluas pasar ekspor dan akses input impor, tetapi juga meningkatkan paparan terhadap siklus global dan kebutuhan devisa.</div>
+        </div>
+        <div class="card chart-card">
+          <div class="card-head" style="padding:0 0 12px"><div><div class="card-title">NERACA PEMBAYARAN</div><div class="card-sub">Transaksi berjalan + modal + finansial</div></div><span class="live-tag">BOP FLOW</span></div>
+          <div class="bop-equation">
+            <div><small>AKUN MODAL</small><strong>${state.capitalAccountM >= 0 ? '+' : '−'}${money(Math.abs(state.capitalAccountM))}</strong></div>
+            <div><small>AKUN FINANSIAL</small><strong class="${state.financialAccountM >= 0 ? 'positive' : 'negative'}">${state.financialAccountM >= 0 ? '+' : '−'}${money(Math.abs(state.financialAccountM))}</strong></div>
+          </div>
+          <div class="ledger-list">
+            <div class="ledger-row"><span>Investasi langsung bersih (FDI)</span><strong>${state.fdiNetM >= 0 ? '+' : '−'}${money(Math.abs(state.fdiNetM))}</strong></div>
+            <div class="ledger-row"><span>Arus portofolio bersih</span><strong>${state.portfolioNetM >= 0 ? '+' : '−'}${money(Math.abs(state.portfolioNetM))}</strong></div>
+            <div class="ledger-row"><span>Investasi lain bersih</span><strong>${state.otherInvestmentNetM >= 0 ? '+' : '−'}${money(Math.abs(state.otherInvestmentNetM))}</strong></div>
+            <div class="ledger-row total"><span>Neraca pembayaran bersih*</span><strong class="${bopTone}">${state.bopNetM >= 0 ? '+' : '−'}${money(Math.abs(state.bopNetM))}</strong></div>
+            <div class="ledger-row"><span>Perubahan cadangan devisa</span><strong class="${reserveTone}">${state.lastReserveChangeM >= 0 ? '+' : '−'}${money(Math.abs(state.lastReserveChangeM))}</strong></div>
+          </div>
+          <p class="market-note">*Akun modal dan finansial disederhanakan. Perubahan cadangan mengikuti saldo bersih dengan intervensi kurs terbatas; bukan statistik resmi.</p>
+        </div>
+      </div>
+      <div class="grid market-layout">
+        <div class="card chart-card">
+          <div class="card-head" style="padding:0 0 12px"><div><div class="card-title">OBLIGASI & UTANG PEMERINTAH</div><div class="card-sub">Pembiayaan defisit dan beban bunga</div></div><span class="live-tag">SOVEREIGN DEBT</span></div>
+          <div class="market-big-number">${money(state.debtM)}<small>total utang pemerintah</small></div>
+          <div class="ledger-list">
+            <div class="ledger-row"><span>Obligasi terbit di simulator</span><strong>${money(state.bondOutstandingM)}</strong></div>
+            <div class="ledger-row"><span>Yield obligasi baru</span><strong>${fmtPct(state.bondYield, 2)}</strong></div>
+            <div class="ledger-row"><span>Biaya bunga harian (estimasi)</span><strong>${money(fiscal().debtService)}</strong></div>
+            <div class="ledger-row"><span>Rasio utang / indeks output*</span><strong>${fmt(debtRatio, 1)}%</strong></div>
+            <div class="ledger-row"><span>Kas fiskal tersedia</span><strong>${money(state.reserveM)}</strong></div>
+          </div>
+          <div class="bond-action-row">
+            <select id="bondAmountSelect" aria-label="Nominal obligasi"><option value="250">Rp 250 juta</option><option value="500" selected>Rp 500 juta</option><option value="1000">Rp 1 miliar</option></select>
+            <button class="btn btn-primary market-action" id="issueBondBtn">TERBITKAN OBLIGASI</button>
+          </div>
+          <div class="info-box">Penerbitan menambah kas dan utang sekaligus. Yield menaikkan estimasi bunga; penerbitan berulang dapat memperburuk premi risiko dan ruang fiskal.</div>
+        </div>
+        <div class="card chart-card">
+          <div class="card-head" style="padding:0 0 12px"><div><div class="card-title">SISTEM PERBANKAN</div><div class="card-sub">Simpanan, kredit, likuiditas, dan risiko gagal bayar</div></div><span class="live-tag">FINANCIAL STABILITY</span></div>
+          <div class="bank-stats">
+            <div><small>SIMPANAN</small><strong>${money(state.bankDepositsM)}</strong></div>
+            <div><small>KREDIT SWASTA</small><strong>${money(state.privateCreditM)}</strong></div>
+            <div><small>RASIO NPL</small><strong class="${state.nplRate < 5 ? 'positive' : 'negative'}">${fmtPct(state.nplRate, 2)}</strong></div>
+          </div>
+          <div class="ledger-list">
+            <div class="ledger-row"><span>Bunga deposito model</span><strong>${fmtPct(state.depositRate, 2)}</strong></div>
+            <div class="ledger-row"><span>Bunga kredit model</span><strong>${fmtPct(state.loanRate, 2)}</strong></div>
+            <div class="ledger-row"><span>Likuiditas bank</span><strong>${money(state.bankLiquidityM)}</strong></div>
+            <div class="ledger-row"><span>Fasilitas likuiditas terpakai</span><strong>${money(state.liquidityFacilityM)}</strong></div>
+            <div class="ledger-row"><span>Kapasitas kredit indikatif</span><strong>${money(state.bankDepositsM * (1 - state.reserveRequirement / 100) * 1.02)}</strong></div>
+          </div>
+          <div class="control-top" style="margin-top:15px"><span class="muted">Giro wajib minimum (GWM)</span><strong class="control-value" id="reserveReqValue">${fmt(state.reserveRequirement, 1)}%</strong></div>
+          <input class="control-range" id="reserveReqRange" type="range" min="4" max="20" step="0.5" value="${state.reserveRequirement}">
+          <div class="range-scale"><span>4% · Longgar</span><span>20% · Ketat</span></div>
+          <button class="btn btn-secondary market-action" id="liquidityBtn">FASILITAS LIKUIDITAS +Rp 250 JUTA</button>
+          <div class="info-box">GWM tinggi membatasi kapasitas kredit. Fasilitas menambah buffer likuiditas, bukan deposito atau kredit otomatis; kredit tetap dibatasi permintaan, biaya dana, dan kualitas debitur.</div>
+        </div>
+      </div>
+      <div class="grid market-layout market-layout-bottom">
+        <div class="card chart-card"><div class="chart-head"><strong>PERGERAKAN NILAI TUKAR</strong><span>Rp / USD · 90 hari terakhir</span></div><div class="chart-value">Rp ${fmt(state.fxRate, 0)}</div><canvas id="fxChart" class="chart-canvas" width="700" height="130" aria-label="Grafik nilai tukar simulasi"></canvas></div>
+        <div class="card chart-card"><div class="chart-head"><strong>SALDO NERACA PEMBAYARAN</strong><span>Rp juta / hari · 90 hari terakhir</span></div><div class="chart-value">${state.bopNetM >= 0 ? '+' : '−'}${money(Math.abs(state.bopNetM))}</div><canvas id="bopChart" class="chart-canvas" width="700" height="130" aria-label="Grafik neraca pembayaran simulasi"></canvas></div>
+      </div>
+      <div class="info-box">Kurs dipengaruhi saldo eksternal, inflasi relatif, suku bunga, cadangan, dan premi risiko. Kredit dipengaruhi pertumbuhan, bunga pinjaman, GWM, dan kualitas debitur. Siklus global bersifat deterministik; tidak ada angka pasar harian yang diundi bebas.</div>
+    `;
+  }
+
+  function renderEvents() {
+    const resolved = state.eventLog;
+    const pending = state.pendingEvent;
+    const entries = [
+      ...state.policyLog.map(x => ({ ...x, type: 'Kebijakan' })),
+      ...resolved.map(x => ({ date: x.date, title: x.title, detail: x.detail, tag: x.tag || 'KRISIS', icon: x.icon || '⚑', type: 'Peristiwa' }))
+    ].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 30);
+    return `
+      <div class="grid event-summary"><div class="card event-stat"><small>KRISIS DIHADAPI</small><strong>${state.eventCount}</strong><span>Peristiwa dengan pilihan kebijakan</span></div><div class="card event-stat"><small>KEPUASAN PUBLIK</small><strong>${fmtPct(state.approval)}</strong><span>${state.approval < 40 ? 'Kepercayaan sangat rapuh' : state.approval < 60 ? 'Perlu perhatian kabinet' : 'Mandat masih terjaga'}</span></div><div class="card event-stat"><small>PERISTIWA BERIKUTNYA</small><strong>${pending ? 'MENUNGGU' : `± ${Math.max(0, state.nextEventDay - state.dayCount)} hari`}</strong><span>Jadwal kejadian dinamis</span></div></div>
+      ${pending ? `<div class="card chart-card" style="margin-bottom:13px;border-color:#8a683c"><div class="card-title">KEPUTUSAN DARURAT MENUNGGU</div><p style="color:#8da2ae;font-size:9px">Jeda simulasi dan selesaikan keputusan nasional yang sedang berlangsung.</p><button class="btn btn-primary" id="openPendingEventBtn">BUKA RAPAT DARURAT →</button></div>` : ''}
+      <div class="card log-card"><div class="card-head" style="padding:0 0 12px"><div><div class="card-title">JURNAL PEMERINTAHAN</div><div class="card-sub">Riwayat keputusan, perubahan kebijakan, dan peristiwa</div></div><span class="live-tag">${entries.length} CATATAN</span></div>${entries.length ? entries.map(item => `<div class="log-item"><div class="log-date">${formatDate(item.date)}</div><div class="log-icon">${item.icon || '◆'}</div><div><strong>${escapeHtml(item.title)}</strong><p>${escapeHtml(item.detail || '')}</p></div><div class="log-tag">${escapeHtml(item.tag || item.type || 'CATATAN')}</div></div>`).join('') : `<div class="empty-state"><b>Belum ada keputusan tercatat</b>Peristiwa nasional akan muncul seiring berjalannya waktu simulasi.</div>`}</div>
+    `;
+  }
+
+  function getRankings() {
+    const peers = (state.competitorCountries || createCompetitors()).map(c => ({ ...c, pop: c.population }));
+    const countries = [...peers, { name: 'Republik Arunika', flagClass: 'flag-ar', gdp: state.gdpIndex, pop: state.population / 1000000, growth: state.annualGrowth, inflation: state.inflation, unemployment: state.unemployment, marketIndex: state.marketIndex, note: 'Negara Anda', ours: true }].sort((a, b) => b.gdp - a.gdp);
+    const categories = [
+      { id: 'education', label: 'Pendidikan', competitors: [75, 68, 62, 56, 51] },
+      { id: 'health', label: 'Kesehatan', competitors: [80, 72, 66, 59, 53] },
+      { id: 'environment', label: 'Lingkungan', competitors: [79, 72, 65, 58, 50] },
+      { id: 'defense', label: 'Pertahanan', competitors: [83, 74, 69, 61, 55] },
+      { id: 'culture', label: 'Kebudayaan', competitors: [72, 69, 64, 58, 52] },
+      { id: 'research', label: 'Riset & teknologi', competitors: [86, 78, 70, 62, 55] }
+    ];
+    const sectorsRank = categories.map(c => {
+      const score = state.sectorScores[c.id];
+      const rank = 1 + c.competitors.filter(x => x > score).length;
+      return { ...c, score, rank };
+    });
+    return { countries, sectorsRank };
+  }
+
+  function renderRankings() {
+    const { countries, sectorsRank } = getRankings();
+    const rank = countries.findIndex(c => c.ours) + 1;
+    return `
+      <div class="grid fiscal-summary"><div class="card summary-card"><small>PERINGKAT PDB SIMULASI</small><strong>#${rank} <span style="font-size:10px;color:#8298a6">/ 6 negara</span></strong><span>Diurutkan berdasarkan indeks output</span></div><div class="card summary-card"><small>INDEKS PEMBANGUNAN</small><strong>${fmt(sectorAverage(['education','health','infrastructure','research']), 1)}</strong><span>Rata-rata modal manusia & produktivitas</span></div><div class="card summary-card"><small>INDEKS KUALITAS HIDUP</small><strong>${fmt((state.purchasingPower + state.approval + state.sectorScores.health) / 3, 1)}</strong><span>Gabungan indikator simulasi</span></div><div class="card summary-card"><small>POPULASI</small><strong>${fmt(state.population / 1000000, 2)} jt</strong><span>Perubahan dipengaruhi migrasi dan ekonomi</span></div></div>
+      <div class="grid rank-layout"><div class="card chart-card"><div class="card-head" style="padding:0 0 10px"><div><div class="card-title">PERINGKAT KEKUATAN EKONOMI</div><div class="card-sub">Perbandingan indeks PDB negara fiktif</div></div><span class="live-tag">GLOBAL INDEX</span></div><table class="rank-table"><thead><tr><th>POSISI</th><th>NEGARA</th><th>INDEKS PDB</th><th>PERTUMBUHAN</th><th>INFLASI</th><th>PENGANGGURAN</th><th>BURSA</th><th>POPULASI</th></tr></thead><tbody>${countries.map((c, i) => `<tr class="${c.ours ? 'ours' : ''}"><td>#${i + 1}</td><td><div class="country-cell"><span class="mini-flag ${c.flagClass || 'flag-ar'}"></span><div><strong>${c.name}</strong><div class="muted" style="font-size:8px;margin-top:2px">${c.note}</div></div></div></td><td class="rank-score">${fmt(c.gdp, 1)}</td><td class="${c.growth >= 0 ? 'positive' : 'negative'}">${c.growth >= 0 ? '+' : ''}${fmtPct(c.growth,2)}</td><td>${fmtPct(c.inflation,2)}</td><td>${fmtPct(c.unemployment,2)}</td><td>${fmt(c.marketIndex || 0,0)}</td><td>${fmt(c.pop,1)} jt</td></tr>`).join('')}</tbody></table><p style="font-size:8px;color:#768d9a;line-height:1.6;margin:12px 0 0">Peringkat ekonomi memakai indeks PDB fiktif, bukan data negara nyata atau ukuran kekayaan per kapita. Negara pembanding memiliki mesin pertumbuhan harian sendiri; angka tetap merupakan indeks fiktif untuk gameplay.</p></div>
+      <div class="card chart-card"><div class="card-head" style="padding:0 0 10px"><div><div class="card-title">DAYA SAING SEKTOR</div><div class="card-sub">Peringkat relatif terhadap lima negara pembanding dinamis</div></div></div><div class="sector-rank-grid">${sectorsRank.map(s => `<div class="sector-rank"><div class="sector-rank-top"><strong>${s.label}</strong><span>#${s.rank}/6</span></div><small>Indeks ${fmt(s.score, 1)} / 100</small><div class="bar-track"><span style="width:${clamp(s.score, 0, 100)}%"></span></div></div>`).join('')}</div><div class="info-box">Pendanaan sektor bekerja secara bertahap. Hasil pembangunan memerlukan waktu; anggaran yang terlalu kecil membuat kualitas layanan turun dan posisi peringkat memburuk.</div></div></div>
+    `;
+  }
+
+  function escapeHtml(text) {
+    return String(text ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+  }
+
+  function renderPage() {
+    const root = $('#pageContent');
+    if (activePage === 'overview') root.innerHTML = renderOverview();
+    if (activePage === 'fiscal') root.innerHTML = renderFiscal();
+    if (activePage === 'centralbank') root.innerHTML = renderCentralBank();
+    if (activePage === 'markets') root.innerHTML = renderMarkets();
+    if (activePage === 'events') root.innerHTML = renderEvents();
+    if (activePage === 'rankings') root.innerHTML = renderRankings();
+    bindPageControls();
+    if (activePage === 'overview') {
+      drawHistoryChart('gdpChart', 'gdp', '#5bd5a3');
+      drawHistoryChart('marketChart', 'market', '#81b7ff');
+      const city = $('#cityCanvas');
+      if (city) drawCity(city);
+      $('#cityPop').textContent = `${fmt(state.population / 1000000, 2)} jt`;
+    }
+    if (activePage === 'markets') {
+      drawHistoryChart('fxChart', 'fxRate', '#81b7ff');
+      drawHistoryChart('bopChart', 'bopNetM', '#5bd5a3');
+    }
+    updateTopbar();
+  }
+
+  function bindPageControls() {
+    document.querySelectorAll('[data-budget]').forEach(input => input.addEventListener('input', () => {
+      const id = input.dataset.budget;
+      state.budgets[id] = Number(input.value);
+      persist();
+      updateFiscalLive();
+    }));
+    const taxRange = $('#taxRange');
+    if (taxRange) taxRange.addEventListener('input', () => {
+      state.taxPerCitizen = Number(taxRange.value);
+      const val = $('#taxValue'); if (val) val.textContent = `Rp ${fmt(state.taxPerCitizen, 0)}`;
+      const warning = $('#taxWarning'); if (warning) warning.classList.toggle('show', state.taxPerCitizen >= 17);
+      updateFiscalLive();
+      persist();
+    });
+    const payrollRange = $('#payrollRange');
+    if (payrollRange) payrollRange.addEventListener('input', () => {
+      state.payrollM = Number(payrollRange.value);
+      const val = $('#payrollValue'); if (val) val.textContent = fmtMoney(state.payrollM);
+      updateFiscalLive(); persist();
+    });
+    const subsidyRange = $('#subsidyRange');
+    if (subsidyRange) subsidyRange.addEventListener('input', () => {
+      state.subsidyM = Number(subsidyRange.value);
+      const val = $('#subsidyValue'); if (val) val.textContent = fmtMoney(state.subsidyM);
+      updateFiscalLive(); persist();
+    });
+    const rateRange = $('#rateRange');
+    if (rateRange) rateRange.addEventListener('input', () => {
+      state.proposedRate = Number(rateRange.value);
+      const value = $('#rateValue'); if (value) value.innerHTML = `${fmt(state.proposedRate, 2)}<small>%</small>`;
+      persist();
+    });
+    document.querySelectorAll('[data-stance]').forEach(btn => btn.addEventListener('click', () => {
+      state.stance = btn.dataset.stance;
+      renderPage(); persist();
+    }));
+    const tradeRange = $('#tradeOpennessRange');
+    if (tradeRange) tradeRange.addEventListener('input', () => {
+      state.tradeOpenness = Number(tradeRange.value);
+      const value = $('#tradeOpennessValue'); if (value) value.textContent = `${fmt(state.tradeOpenness, 0)} / 100`;
+      persist();
+    });
+    const reserveRange = $('#reserveReqRange');
+    if (reserveRange) reserveRange.addEventListener('input', () => {
+      state.reserveRequirement = Number(reserveRange.value);
+      const value = $('#reserveReqValue'); if (value) value.textContent = `${fmt(state.reserveRequirement, 1)}%`;
+      persist();
+    });
+    const bondAmount = $('#bondAmountSelect');
+    const issueBond = $('#issueBondBtn');
+    if (issueBond) issueBond.addEventListener('click', () => {
+      const amount = clamp(Number(bondAmount?.value || 500), 100, 5000);
+      state.debtM += amount;
+      state.bondOutstandingM += amount;
+      state.reserveM += amount;
+      state.bondYield = clamp(state.bondYield + 0.035 + Math.max(0, state.debtM / 120000 - 1) * 0.012, 2, 24);
+      addLog('Penerbitan obligasi pemerintah', `Pemerintah menerbitkan obligasi simulasi ${fmtMoney(amount)}. Kas bertambah sebesar nominal yang sama; stok utang dan estimasi bunga berikutnya ikut naik.`, 'PEMBIAYAAN', '▤');
+      persist(); renderPage(); toast(`Obligasi terbit: kas +${fmtMoney(amount)}, utang +${fmtMoney(amount)}.`);
+    });
+    const liquidityBtn = $('#liquidityBtn');
+    if (liquidityBtn) liquidityBtn.addEventListener('click', () => {
+      state.bankLiquidityM = clamp(state.bankLiquidityM + 250, 0, 50000000);
+      state.liquidityFacilityM = clamp(state.liquidityFacilityM + 250, 0, 50000000);
+      state.marketVolatility = clamp(state.marketVolatility - 0.08, 0.7, 8);
+      addLog('Fasilitas likuiditas perbankan', 'Bank sentral menambah buffer likuiditas Rp 250 juta. Dana ini tidak otomatis menjadi deposito atau kredit baru dan harus dipantau sebagai fasilitas yang terpakai.', 'STABILITAS KEUANGAN', '◉');
+      persist(); renderPage(); toast('Buffer likuiditas bank bertambah Rp 250 juta.');
+    });
+    const submitRate = $('#submitRateBtn');
+    if (submitRate) submitRate.addEventListener('click', submitMonetaryProposal);
+    const openPending = $('#openPendingEventBtn');
+    if (openPending) openPending.addEventListener('click', () => {
+      if (state.pendingEvent) showEventModal(state.pendingEvent);
+    });
+  }
+
+  function updateFiscalLive() {
+    if (activePage !== 'fiscal') return;
+    const f = fiscal();
+    const total = $('.budget-footer strong');
+    if (total) total.textContent = `${fmtMoney(f.ministries)} / hari`;
+    const rows = document.querySelectorAll('.budget-row');
+    rows.forEach((row, i) => {
+      const sector = sectors[i];
+      if (!sector) return;
+      const val = state.budgets[sector.id];
+      const num = $('.budget-num', row); if (num) num.textContent = `${fmt(val, 1)} jt`;
+      const pct = $('.budget-percent', row); if (pct) pct.textContent = `${fmt(f.ministries ? val / f.ministries * 100 : 0, 0)}%`;
+    });
+    const cards = document.querySelectorAll('.summary-card strong');
+    if (cards.length >= 4) {
+      cards[0].textContent = fmtMoney(f.revenue);
+      cards[1].textContent = fmtMoney(f.expenses);
+      cards[2].textContent = `${f.balance >= 0 ? '+' : '−'}${fmtMoney(Math.abs(f.balance))}`;
+      cards[2].className = f.balance >= 0 ? 'positive' : 'negative';
+      cards[3].textContent = fmtMoney(state.debtM);
+    }
+    const taxValue = $('#taxValue'); if (taxValue) taxValue.textContent = `Rp ${fmt(state.taxPerCitizen, 0)}`;
+  }
+
+  function submitMonetaryProposal() {
+    state.rateApplyDay = state.dayCount + 3;
+    const direction = state.proposedRate > state.interestRate ? 'kenaikan' : state.proposedRate < state.interestRate ? 'penurunan' : 'penyesuaian';
+    addLog('Usulan kebijakan moneter dikirim', `Pemerintah mengajukan ${direction} suku bunga menjadi ${fmtPct(state.proposedRate, 2)} dengan orientasi ${({tight:'ketat',neutral:'netral',ease:'akomodatif'})[state.stance]}. Implementasi dijadwalkan tiga hari simulasi.`, 'MONETER', '◉');
+    toast('Usulan dikirim. Bank sentral akan mengevaluasi dalam 3 hari simulasi.');
+    renderPage(); persist();
+  }
+
+  function drawHistoryChart(id, key, stroke) {
+    const canvas = document.getElementById(id);
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const w = canvas.width, h = canvas.height;
+    ctx.clearRect(0, 0, w, h);
+    const data = state.history.slice(-45).map(p => p[key]);
+    if (data.length < 2) data.push(data[0] || 0);
+    const min = Math.min(...data), max = Math.max(...data);
+    const pad = 12;
+    ctx.strokeStyle = 'rgba(172,197,210,.12)'; ctx.lineWidth = 1;
+    for (let i = 1; i <= 3; i++) { const y = pad + (h - pad * 2) * i / 4; ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+    const points = data.map((v, i) => ({ x: pad + i * (w - pad * 2) / (data.length - 1), y: h - pad - ((v - min) / ((max - min) || 1)) * (h - pad * 2) }));
+    const grad = ctx.createLinearGradient(0, pad, 0, h); grad.addColorStop(0, `${stroke}35`); grad.addColorStop(1, `${stroke}00`);
+    ctx.beginPath(); points.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)); ctx.lineTo(points[points.length - 1].x, h - pad); ctx.lineTo(points[0].x, h - pad); ctx.closePath(); ctx.fillStyle = grad; ctx.fill();
+    ctx.beginPath(); points.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)); ctx.strokeStyle = stroke; ctx.lineWidth = 2.5; ctx.lineJoin = 'round'; ctx.stroke();
+    const last = points[points.length - 1]; ctx.beginPath(); ctx.arc(last.x, last.y, 4, 0, Math.PI * 2); ctx.fillStyle = stroke; ctx.fill();
+  }
+
+  // Original, procedurally drawn pixel city. No external image assets are required.
+  const buildings = [
+    { x: 55, w: 88, h: 116, c: '#496b70', roof: '#84a29a', type: 0 }, { x: 160, w: 71, h: 83, c: '#4f6675', roof: '#91a7aa', type: 1 },
+    { x: 251, w: 96, h: 151, c: '#526d75', roof: '#b0a58c', type: 2 }, { x: 365, w: 72, h: 101, c: '#61777d', roof: '#9ba7a0', type: 0 },
+    { x: 458, w: 108, h: 178, c: '#445d6c', roof: '#7e9c9b', type: 2 }, { x: 586, w: 75, h: 121, c: '#687a79', roof: '#b2aa93', type: 1 },
+    { x: 680, w: 94, h: 144, c: '#516b74', roof: '#94a9a4', type: 0 }, { x: 795, w: 75, h: 97, c: '#6a7b7a', roof: '#b2ad9b', type: 1 },
+    { x: 889, w: 115, h: 163, c: '#4c6674', roof: '#8eaaa4', type: 2 }
+  ];
+  const trees = Array.from({ length: 27 }, (_, i) => ({ x: 20 + i * 40 + (i % 3) * 6, y: 240 + (i % 2) * 10, s: 8 + (i % 3) * 2 }));
+
+  function drawCity(canvas) {
+    const ctx = canvas.getContext('2d');
+    const W = 1100, H = 360;
+    const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width > 0 && (canvas.width !== Math.round(rect.width * pixelRatio) || canvas.height !== Math.round(286 * pixelRatio))) {
+      canvas.width = Math.round(rect.width * pixelRatio); canvas.height = Math.round(286 * pixelRatio);
+    }
+    ctx.setTransform(canvas.width / W, 0, 0, canvas.height / H, 0, 0);
+    ctx.imageSmoothingEnabled = false;
+    const phase = (animationTime % DAY_MS) / DAY_MS;
+    const isNight = phase < .23 || phase > .77;
+    const isDusk = (phase >= .19 && phase < .29) || (phase > .71 && phase <= .81);
+    let skyTop = isNight ? '#16283d' : isDusk ? '#bb8877' : '#75b8c0';
+    let skyBottom = isNight ? '#344b61' : isDusk ? '#e5aa85' : '#c2d8c8';
+    const sky = ctx.createLinearGradient(0, 0, 0, 260); sky.addColorStop(0, skyTop); sky.addColorStop(1, skyBottom); ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
+    // stars or sun/moon
+    if (isNight) {
+      ctx.fillStyle = '#e3e7d4'; ctx.fillRect(875, 43, 15, 15); ctx.fillStyle = skyTop; ctx.fillRect(881, 39, 15, 15);
+      ctx.fillStyle = '#d7e4e4'; for (let i = 0; i < 28; i++) { const x = (i * 83 + 47) % W, y = (i * 29 + 19) % 125; ctx.fillRect(x, y, 2, 2); }
+    } else {
+      ctx.fillStyle = isDusk ? '#f5c18f' : '#f6dfa2'; ctx.fillRect(858, 46, 28, 28); ctx.fillRect(852, 52, 40, 16);
+    }
+    // far mountains and cloud strips
+    ctx.fillStyle = isNight ? '#304957' : '#829e91'; ctx.beginPath(); ctx.moveTo(0, 198); ctx.lineTo(100, 132); ctx.lineTo(192, 187); ctx.lineTo(315, 118); ctx.lineTo(418, 184); ctx.lineTo(545, 135); ctx.lineTo(670, 190); ctx.lineTo(805, 125); ctx.lineTo(920, 181); ctx.lineTo(1020, 140); ctx.lineTo(1100, 190); ctx.lineTo(1100, 270); ctx.lineTo(0, 270); ctx.fill();
+    ctx.fillStyle = isNight ? '#3a5a57' : '#9db69a'; ctx.fillRect(0, 205, W, 48);
+    // river / green belt
+    ctx.fillStyle = isNight ? '#315d69' : '#6fa8a0'; ctx.fillRect(0, 255, W, 40);
+    ctx.fillStyle = isNight ? '#497887' : '#a2c6b3'; for (let i = 0; i < 13; i++) ctx.fillRect((i * 97 + 30) % W, 265 + (i % 3) * 8, 35, 2);
+    // city ground
+    ctx.fillStyle = isNight ? '#334c4c' : '#859f83'; ctx.fillRect(0, 214, W, 49);
+    // buildings
+    buildings.forEach((b, bi) => {
+      const y = 230 - b.h; ctx.fillStyle = isNight ? shade(b.c, -35) : b.c; ctx.fillRect(b.x, y, b.w, b.h);
+      ctx.fillStyle = isNight ? '#40525c' : b.roof; ctx.fillRect(b.x - 3, y - 5, b.w + 6, 6);
+      if (b.type === 2) { ctx.fillStyle = isNight ? '#526b72' : '#9db4aa'; ctx.fillRect(b.x + b.w * .4, y - 16, 5, 12); ctx.fillRect(b.x + b.w * .68, y - 12, 4, 8); }
+      for (let row = 0; row < Math.floor((b.h - 16) / 18); row++) {
+        for (let col = 0; col < Math.floor((b.w - 16) / 17); col++) {
+          const wx = b.x + 9 + col * 17, wy = y + 12 + row * 18;
+          const lit = isNight && ((bi * 7 + row * 3 + col * 5) % 4 !== 0);
+          ctx.fillStyle = lit ? '#edca83' : isNight ? '#395360' : '#bfd5c8'; ctx.fillRect(wx, wy, 8, 9);
+        }
+      }
+      ctx.fillStyle = isNight ? '#263f48' : '#526d70'; ctx.fillRect(b.x + b.w / 2 - 6, 210, 12, 20);
+    });
+    // public park and trees
+    ctx.fillStyle = isNight ? '#2b5b4e' : '#4d8b68'; ctx.fillRect(0, 222, 50, 38); ctx.fillRect(1015, 220, 85, 43);
+    trees.forEach((t, i) => { if (t.x > 45 && t.x < 1010 && i % 4 !== 0) return; ctx.fillStyle = '#664f3d'; ctx.fillRect(t.x - 2, t.y, 4, t.s + 8); ctx.fillStyle = isNight ? '#27624e' : i % 2 ? '#3d815e' : '#558d64'; ctx.fillRect(t.x - t.s / 2, t.y - t.s, t.s, t.s); ctx.fillRect(t.x - t.s / 2 - 4, t.y - 3, t.s + 8, 5); });
+    // road and pavement
+    ctx.fillStyle = '#b4ad91'; ctx.fillRect(0, 263, W, 6); ctx.fillStyle = '#34434a'; ctx.fillRect(0, 269, W, 48); ctx.fillStyle = '#607177'; ctx.fillRect(0, 269, W, 3); ctx.fillRect(0, 314, W, 3);
+    ctx.fillStyle = '#c5bd9d'; for (let i = 0; i < 12; i++) ctx.fillRect(i * 105 + 20, 291, 48, 3);
+    // cars with moving pixel blocks
+    const carColors = ['#e9b66f', '#d96f6b', '#8bb9c2', '#e7e1cf', '#92bd91'];
+    for (let i = 0; i < 8; i++) {
+      const x = ((animationTime / 42 + i * 153) % (W + 80)) - 40; const y = i % 2 ? 278 : 302;
+      ctx.fillStyle = '#17262d'; ctx.fillRect(x + 3, y + 11, 28, 5); ctx.fillStyle = carColors[i % carColors.length]; ctx.fillRect(x, y + 3, 35, 10); ctx.fillRect(x + 7, y - 2, 17, 7); ctx.fillStyle = '#9fc7cd'; ctx.fillRect(x + 9, y, 6, 5); ctx.fillRect(x + 17, y, 5, 5); ctx.fillStyle = '#1b2429'; ctx.fillRect(x + 6, y + 10, 6, 5); ctx.fillRect(x + 25, y + 10, 6, 5);
+    }
+    // pedestrians on sidewalk
+    for (let i = 0; i < 12; i++) {
+      const x = ((animationTime / 95 + i * 101) % (W + 24)) - 12; const y = 246 + (i % 3) * 5;
+      ctx.fillStyle = '#243a3c'; ctx.fillRect(x, y + 8, 4, 9); ctx.fillStyle = ['#df9b70','#e3d19a','#8dc2b0','#9caed1'][i % 4]; ctx.fillRect(x - 1, y, 6, 8); ctx.fillStyle = '#e4c3a0'; ctx.fillRect(x, y - 4, 4, 4);
+    }
+    // night tint applied above city while retaining lit windows
+    if (isNight) { ctx.fillStyle = 'rgba(8,20,34,.20)'; ctx.fillRect(0, 0, W, H); }
+    const chip = $('#cityTimeChip'); if (chip) chip.textContent = isNight ? '☾ MALAM' : isDusk ? '◐ SENJA / FAJAR' : '☀ SIANG';
+  }
+  function shade(hex, amount) {
+    const num = parseInt(hex.replace('#', ''), 16); let r = (num >> 16) + amount, g = ((num >> 8) & 0xff) + amount, b = (num & 0xff) + amount;
+    r = clamp(r, 0, 255); g = clamp(g, 0, 255); b = clamp(b, 0, 255);
+    return `rgb(${r},${g},${b})`;
+  }
+
+  function tickDay() {
+    if (paused || gameOver) return;
+    state.dayCount += 1;
+    state.date = nextDate(state.date);
+
+    // Delayed monetary policy implementation.
+    if (state.rateApplyDay !== null && state.dayCount >= state.rateApplyDay) {
+      const oldRate = state.interestRate;
+      state.interestRate = clamp(state.proposedRate, 1, 14);
+      state.rateApplyDay = null;
+      addLog('Bank sentral menerapkan suku bunga baru', `Suku bunga berubah dari ${fmtPct(oldRate, 2)} menjadi ${fmtPct(state.interestRate, 2)}. Dampak ke kredit, kurs, dan inflasi muncul bertahap.`, 'MONETER', '◉');
+    }
+
+    // 1) Public investment changes sector capacity gradually.
+    sectors.forEach(s => {
+      const ratio = state.budgets[s.id] / s.target;
+      const drift = (ratio - 1) * 0.03 + 0.001;
+      state.sectorScores[s.id] = clamp(state.sectorScores[s.id] + drift, 5, 100);
+    });
+
+    let f = fiscal();
+    const serviceIndex = sectorAverage(['education', 'health', 'administration']);
+    const productiveIndex = sectorAverage(['infrastructure', 'energy', 'research', 'agriculture']);
+    const debtBurden = f.debtService / Math.max(1, f.revenue) * 100;
+    const day = state.dayCount;
+
+    // 2) Deterministic external cycle: a mean-reverting commodity index and
+    // transparent global-demand waves replace unlinked daily random values.
+    state.globalDemandIndex = clamp(100 + 5.2 * Math.sin(day / 47) + 2.1 * Math.sin(day / 16), 84, 116);
+    const commodityTarget = 100 + 9 * Math.sin(day / 39) + 3.2 * Math.sin(day / 12);
+    state.commodityPrice = clamp(state.commodityPrice + (commodityTarget - state.commodityPrice) * 0.055, 55, 260);
+
+    // 3) Export and import values (Rp million per simulated day).
+    // A weaker currency modestly improves export competitiveness but raises
+    // the domestic-currency cost of imports.
+    const tradeOpenFactor = 0.72 + state.tradeOpenness / 100 * 0.52;
+    const fxRelative = state.fxRate / 15000;
+    const exportCapacity = Math.pow(state.investmentIndex / 70, 0.45) * Math.pow(productiveIndex / 50, 0.25);
+    const exportCompetitiveness = clamp(Math.pow(fxRelative, 0.12), 0.84, 1.20);
+    const importCostFactor = clamp(Math.pow(fxRelative, 0.16), 0.82, 1.28);
+    state.exportsM = clamp(
+      86 * (state.gdpIndex / 100) * tradeOpenFactor * exportCapacity *
+      (state.globalDemandIndex / 100) * exportCompetitiveness, 5, 1000000
+    );
+    state.importsM = clamp(
+      80 * (state.gdpIndex / 100) * tradeOpenFactor *
+      Math.pow(state.purchasingPower / 70, 0.55) *
+      Math.pow(state.commodityPrice / 100, 0.45) * importCostFactor, 5, 1000000
+    );
+    const tradeBalance = state.exportsM - state.importsM;
+
+    // 4) Balance of payments: current account + capital account + financial account.
+    const effectiveDebtRate = state.interestRate * 0.65 + state.bondYield * 0.35;
+    state.netPrimaryIncomeM =
+      -state.debtM * (effectiveDebtRate / 100) / 365 * (state.foreignDebtShare / 100) + 1.1;
+    state.netTransfersM = clamp(
+      1.4 + Math.max(0, 6.5 - state.unemployment) * 0.12 -
+      Math.max(0, state.inflation - 8) * 0.05, -3, 5
+    );
+    state.currentAccountM = tradeBalance + state.netPrimaryIncomeM + state.netTransfersM;
+    state.capitalAccountM = clamp(0.25 + (state.sectorScores.environment - 50) * 0.008, -1, 2);
+
+    const debtRatio = state.gdpIndex > 0 ? state.debtM / (state.gdpIndex * 1000) * 100 : 0;
+    const fiscalRisk = Math.max(0, -f.balance) / Math.max(1, f.revenue);
+    const riskPremium = clamp(
+      0.6 + Math.max(0, debtBurden - 8) * 0.16 +
+      Math.max(0, state.nplRate - 3) * 0.07 +
+      Math.max(0, 60 - state.approval) * 0.025 +
+      Math.max(0, debtRatio - 100) * 0.006, 0, 12
+    );
+    state.fdiNetM = clamp(
+      3.5 + (state.investmentIndex - 70) * 0.16 +
+      (state.annualGrowth - 4) * 0.65 +
+      (state.tradeOpenness - 58) * 0.035 -
+      riskPremium * 1.2, -12, 20
+    );
+    state.portfolioNetM = clamp(
+      (state.interestRate - 5.5) * 2.0 -
+      riskPremium * 1.3 +
+      (state.marketIndex / 1180 - 1) * 1.8, -18, 18
+    );
+    state.otherInvestmentNetM = clamp(
+      (state.approval - 60) * 0.035 -
+      Math.max(0, state.nplRate - 4) * 0.5 +
+      (state.bankDepositsM / 180000 - 1) * 0.5, -12, 12
+    );
+    state.financialAccountM = state.fdiNetM + state.portfolioNetM + state.otherInvestmentNetM;
+    state.bopNetM = state.currentAccountM + state.capitalAccountM + state.financialAccountM;
+
+    // 5) Exchange rate reacts to external balance, relative inflation, interest,
+    // reserve adequacy, and the sovereign/banking risk premium.
+    const reserveAdequacy = state.foreignReservesM / 42000;
+    const fxCycle = 0.035 * Math.sin(day / 23) + 0.018 * Math.sin(day / 8.5);
+    const fxPressure =
+      -state.bopNetM / Math.max(100, state.exportsM + state.importsM) * 0.06 +
+      (state.inflation - 3.2) * 0.006 -
+      (state.interestRate - 5.5) * 0.005 +
+      riskPremium * 0.003 -
+      Math.log(Math.max(0.5, reserveAdequacy)) * 0.00025;
+    const fxMove = clamp(fxPressure + fxCycle, -0.65, 0.85);
+    state._lastFxMove = fxMove;
+    state.fxRate = clamp(state.fxRate * (1 + fxMove / 100), 8000, 40000);
+
+    // Net BOP surplus accumulates reserves; depreciation pressure consumes
+    // a small amount through smoothing intervention.
+    const interventionM = Math.max(0, fxPressure) * state.foreignReservesM * 0.00008;
+    state.lastReserveChangeM = clamp(
+      state.bopNetM * 0.25 - interventionM +
+      Math.max(0, -fxPressure) * state.foreignReservesM * 0.00002,
+      -1000, 1000
+    );
+    state.foreignReservesM = clamp(state.foreignReservesM + state.lastReserveChangeM, 1000, 50000000);
+
+    // 6) Output and inflation transmit trade, external demand, financing costs,
+    // productivity, fiscal pressure, and loan quality into the real economy.
+    const tradeContribution = clamp((tradeBalance - 6) * 0.003, -0.45, 0.45);
+    const externalContribution = (state.globalDemandIndex - 100) * 0.022;
+    const financialContribution = clamp((state.financialAccountM - 4) * 0.008, -0.22, 0.22);
+    state.annualGrowth = clamp(
+      3.7 +
+      (state.investmentIndex - 60) * 0.018 +
+      (state.sectorScores.education - 50) * 0.008 +
+      (state.sectorScores.infrastructure - 50) * 0.012 +
+      (state.sectorScores.research - 50) * 0.01 +
+      (state.sectorScores.energy - 50) * 0.005 +
+      (state.sectorScores.health - 50) * 0.004 +
+      tradeContribution + externalContribution + financialContribution -
+      Math.log(Math.max(1, state.gdpIndex / 100)) * 0.08 -
+      Math.max(0, state.inflation - 4) * 0.15 -
+      Math.max(0, state.unemployment - 6) * 0.052 -
+      Math.max(0, debtBurden - 8) * 0.018 -
+      Math.max(0, state.nplRate - 3) * 0.045,
+      -8, 12
+    );
+    const demandPressure = Math.max(0, state.annualGrowth - 4.5) * 0.0004;
+    const importedInflation = Math.max(0, fxMove) * 0.022 + Math.max(0, state.commodityPrice - 100) * 0.00012;
+    const monetaryBias = state.stance === 'tight' ? -0.00028 : state.stance === 'ease' ? 0.00024 : 0;
+    const inflationCycle = 0.025 * Math.sin(day / 31);
+    const deficitPressure = Math.max(0, -f.balance) / Math.max(1, f.revenue);
+    const inflationDelta =
+      (3.2 - state.inflation) * 0.007 -
+      (state.interestRate - 5.5) * 0.0015 +
+      (state.subsidyM - 40) * 0.00007 +
+      deficitPressure * 0.014 +
+      importedInflation + demandPressure + monetaryBias + inflationCycle;
+    state.inflation = clamp(state.inflation + inflationDelta, 0.1, 35);
+    state.gdpIndex = Math.max(1, state.gdpIndex * (1 + state.annualGrowth / 36500));
+
+    // 7) Labour, household purchasing power, and private investment adjust with lags.
+    state.unemployment = clamp(
+      state.unemployment -
+      (state.annualGrowth - 3.5) * 0.0011 +
+      (state.interestRate - 5.5) * 0.00055 -
+      (productiveIndex - 50) * 0.000016 +
+      Math.max(0, state.nplRate - 5) * 0.00012,
+      2, 35
+    );
+    state.purchasingPower = clamp(
+      state.purchasingPower -
+      (state.inflation - 3.2) * 0.0042 -
+      (state.unemployment - 6) * 0.006 +
+      (state.subsidyM - 40) * 0.00042 +
+      (serviceIndex - 50) * 0.0008 -
+      Math.max(0, state.taxPerCitizen - 10) * 0.012 -
+      Math.max(0, fxMove) * 0.012,
+      5, 100
+    );
+    const investmentDelta =
+      (state.sectorScores.infrastructure - 50) * 0.00012 +
+      (state.sectorScores.energy - 50) * 0.00008 +
+      (state.sectorScores.research - 50) * 0.0001 +
+      (state.approval - 60) * 0.000045 -
+      (state.interestRate - 5.5) * 0.0016 -
+      Math.max(0, state.inflation - 5) * 0.0007 +
+      state.fdiNetM * 0.00045;
+    state.investmentIndex = clamp(state.investmentIndex + investmentDelta, 10, 100);
+
+    // 8) Banking: deposits respond to confidence and real returns; credit responds
+    // to demand, lending rates and reserve rules; NPLs respond to jobs and debt service.
+    state.depositRate = clamp(state.interestRate - 0.6, 0.5, 12);
+    state.loanRate = clamp(state.interestRate + 3 + state.nplRate * 0.13 + riskPremium * 0.12, 4, 24);
+    const depositGrowth = clamp(
+      0.00003 +
+      (state.annualGrowth - 3.5) * 0.00004 +
+      (state.depositRate - state.inflation) * 0.00001 +
+      (state.approval - 60) * 0.0000005 -
+      Math.max(0, state.inflation - 7) * 0.00002,
+      -0.001, 0.001
+    );
+    const oldDeposits = state.bankDepositsM;
+    state.bankDepositsM = clamp(state.bankDepositsM * (1 + depositGrowth), 10000, 300000000);
+    const creditGrowth = clamp(
+      depositGrowth +
+      (state.annualGrowth - 3.5) * 0.00002 -
+      (state.loanRate - 8.5) * 0.00005 -
+      (state.reserveRequirement - 8) * 0.00005 +
+      (state.investmentIndex - 70) * 0.000003,
+      -0.001, 0.001
+    );
+    const creditCeiling = state.bankDepositsM * (1 - state.reserveRequirement / 100) * 1.02;
+    const oldCredit = state.privateCreditM;
+    state.privateCreditM = clamp(
+      Math.min(state.privateCreditM * (1 + creditGrowth), creditCeiling),
+      5000, 250000000
+    );
+    const realizedCreditGrowth = (state.privateCreditM - oldCredit) / Math.max(1, oldCredit);
+    state.nplRate = clamp(
+      state.nplRate +
+      (state.unemployment - 6) * 0.0003 +
+      (state.loanRate - 8.5) * 0.00035 -
+      (state.annualGrowth - 3.5) * 0.0003 +
+      Math.max(0, realizedCreditGrowth - 0.001) * 0.25 -
+      (state.sectorScores.health - 50) * 0.00003 +
+      (2.8 - state.nplRate) * 0.003,
+      0.8, 30
+    );
+    const depositChange = state.bankDepositsM - oldDeposits;
+    const creditChange = state.privateCreditM - oldCredit;
+    const confidenceRun = Math.max(0, 40 - state.approval) * 0.000025 + Math.max(0, state.nplRate - 8) * 0.00004;
+    const withdrawalM = Math.min(state.bankLiquidityM, state.bankDepositsM * confidenceRun);
+    const targetBankLiquidityM = state.bankDepositsM * 0.08;
+    state.bankLiquidityM = clamp(
+      state.bankLiquidityM +
+      (targetBankLiquidityM - state.bankLiquidityM) * 0.01 -
+      withdrawalM, 0, 50000000
+    );
+    const facilityRepaymentM = Math.min(state.liquidityFacilityM, state.liquidityFacilityM * 0.0003);
+    state.liquidityFacilityM = clamp(state.liquidityFacilityM - facilityRepaymentM, 0, 50000000);
+    state.bankLiquidityM = clamp(state.bankLiquidityM - facilityRepaymentM, 0, 50000000);
+
+    // 9) Sovereign yields and equity prices reprice against fiscal/banking risk.
+    const updatedFiscalRisk = Math.max(0, -f.balance) / Math.max(1, f.revenue);
+    const updatedDebtRatio = state.debtM / Math.max(1, state.gdpIndex * 1000) * 100;
+    state.bondYield = clamp(
+      5.7 +
+      (state.inflation - 3.2) * 0.17 +
+      updatedFiscalRisk * 2.5 +
+      Math.max(0, updatedDebtRatio - 100) * 0.006 +
+      Math.max(0, 60 - state.approval) * 0.02 +
+      Math.max(0, state.nplRate - 5) * 0.03 -
+      (state.interestRate - 5.5) * 0.07,
+      2, 24
+    );
+    state.marketVolatility = clamp(
+      1.6 +
+      Math.max(0, state.inflation - 4) * 0.11 +
+      Math.max(0, state.nplRate - 3) * 0.22 +
+      updatedFiscalRisk * 1.7 +
+      Math.max(0, 55 - state.approval) * 0.022 +
+      Math.max(0, Math.abs(fxMove) - 0.2) * 0.5,
+      0.7, 8
+    );
+    const marketCycle = 0.05 * Math.sin(day / 6.7) + 0.025 * Math.sin(day / 19);
+    const marketPctMove =
+      (state.annualGrowth - 4) * 0.003 -
+      (state.inflation - 3.2) * 0.004 -
+      (state.interestRate - 5.5) * 0.006 +
+      (state.investmentIndex - 70) * 0.00015 +
+      (state.approval - 60) * 0.00015 -
+      (state.nplRate - 3) * 0.004 +
+      clamp(state.bopNetM / 100, -5, 5) * 0.0005 +
+      marketCycle;
+    state.marketIndex = clamp(
+      state.marketIndex * (1 + clamp(marketPctMove, -0.5, 0.5) / 100),
+      100, 1000000
+    );
+
+    // 10) Public approval and migration respond to material living conditions.
+    const taxDiscontent = Math.max(0, state.taxPerCitizen - 10) * 0.0008;
+    const publicCycle = 0.012 * Math.sin(day / 28);
+    const publicDelta =
+      (state.purchasingPower - 70) * 0.00012 -
+      (state.inflation - 3.2) * 0.0018 -
+      (state.unemployment - 6.1) * 0.001 +
+      (serviceIndex - 53) * 0.00010 -
+      taxDiscontent + (72 - state.approval) * 0.001 + publicCycle;
+    state.approval = clamp(state.approval + publicDelta, 0, 100);
+    const migrationRate =
+      0.000012 +
+      (state.annualGrowth - 3.5) * 0.000005 +
+      (state.approval - 60) * 0.000001 +
+      (state.unemployment > 8 ? -(state.unemployment - 8) * 0.000005 : 0) -
+      Math.max(0, state.inflation - 8) * 0.000002 -
+      Math.max(0, 55 - state.purchasingPower) * 0.000001;
+    state.population = Math.max(1000000, state.population * (1 + clamp(migrationRate, -0.0003, 0.0001)));
+
+    // 11) Fiscal cash management: surpluses repay debt; deficits draw reserves, then borrow.
+    f = fiscal();
+    if (f.balance >= 0) {
+      const repayment = Math.min(Math.max(0, state.debtM - 1000), f.balance * 0.55);
+      const bondShare = state.debtM > 0 ? state.bondOutstandingM / state.debtM : 0;
+      const bondRepayment = Math.min(state.bondOutstandingM, repayment * bondShare);
+      state.debtM = Math.max(1000, state.debtM - repayment);
+      state.bondOutstandingM = Math.max(0, state.bondOutstandingM - bondRepayment);
+      state.reserveM += f.balance - repayment;
+    } else {
+      const deficit = Math.abs(f.balance);
+      const draw = Math.min(state.reserveM, deficit);
+      state.reserveM -= draw;
+      state.debtM += deficit - draw;
+    }
+
+    // 12) Food, housing, inequality and social tension respond to underlying pressure.
+    state.foodPressure = clamp(
+      state.foodPressure +
+      (state.commodityPrice - 100) * 0.006 +
+      (state.inflation - 3.2) * 0.022 -
+      (state.sectorScores.agriculture - 50) * 0.011,
+      0, 100
+    );
+    state.housingPressure = clamp(
+      state.housingPressure +
+      (state.population / 24000000 - 1) * 0.13 +
+      (state.unemployment - 6) * 0.016 -
+      (state.sectorScores.infrastructure - 50) * 0.01,
+      0, 100
+    );
+    state.inequalityIndex = clamp(
+      state.inequalityIndex +
+      Math.max(0, state.unemployment - 6) * 0.01 +
+      Math.max(0, state.inflation - 4) * 0.007 -
+      (state.sectorScores.education - 50) * 0.005 -
+      (state.subsidyM - 40) * 0.0035,
+      0, 100
+    );
+    state.socialTension = clamp(
+      state.socialTension +
+      (state.inflation - 3.2) * 0.016 +
+      (state.unemployment - 6.1) * 0.024 +
+      (state.inequalityIndex - 43) * 0.008 +
+      (state.foodPressure - 27) * 0.009 +
+      (state.approval - 60) * -0.016,
+      0, 100
+    );
+
+    // 13) Competitor countries also evolve through a deterministic global cycle.
+    (state.competitorCountries || []).forEach(country => {
+      const cycle = Math.sin((day + country.gdp * 1.7) / (23 + country.volatility * 4)) * 0.22;
+      const peerShock = Math.sin((day + country.population * 2.3) / 9.5) * country.volatility * 0.075;
+      country.inflation = clamp(
+        country.inflation +
+        (3.0 - country.inflation) * 0.012 +
+        (state.commodityPrice - 100) * 0.001 +
+        peerShock * 0.08, 0.2, 28
+      );
+      country.growth = clamp(
+        country.baseGrowth + cycle + peerShock -
+        Math.max(0, country.inflation - 4) * 0.09 -
+        Math.max(0, country.unemployment - 7) * 0.08, -7, 11
+      );
+      country.unemployment = clamp(
+        country.unemployment -
+        (country.growth - 3.2) * 0.001 +
+        (country.inflation - 4) * 0.0004, 1.2, 30
+      );
+      country.approval = clamp(
+        country.approval +
+        (6.5 - country.unemployment) * 0.012 -
+        (country.inflation - 3) * 0.01, 15, 95
+      );
+      country.gdp *= 1 + country.growth / 36500;
+      const peerMarketMove = clamp(
+        (country.growth - country.inflation * 0.28 - 2) * 0.002 + peerShock * 0.004,
+        -0.02, 0.02
+      );
+      country.marketIndex = clamp(country.marketIndex * (1 + peerMarketMove), 100, 1000000);
+      country.population = Math.max(
+        1,
+        country.population * (1 + clamp(
+          0.000018 + (country.approval - 60) * 0.0000005 -
+          Math.max(0, country.unemployment - 9) * 0.0000012,
+          -0.00008, 0.00008
+        ))
+      );
+    });
+
+    state.history.push({
+      day: state.dayCount,
+      gdp: state.gdpIndex,
+      market: state.marketIndex,
+      inflation: state.inflation,
+      approval: state.approval,
+      fxRate: state.fxRate,
+      bopNetM: state.bopNetM,
+      tradeBalanceM: tradeBalance,
+      foreignReservesM: state.foreignReservesM,
+      nplRate: state.nplRate
+    });
+    if (state.history.length > 180) state.history.shift();
+    state.lastFiscal = fiscal();
+    updateTopbar();
+    persist();
+
+    if (state.approval < 20) {
+      endGame();
+      return;
+    }
+    if (state.dayCount >= state.nextEventDay && !state.pendingEvent) {
+      triggerEvent();
+      return;
+    }
+    renderPage();
+  }
+
+  const eventCatalog = [
+    {
+      id: 'flood', category: 'BENCANA ALAM', symbol: '▧', title: 'Banjir besar melanda kawasan industri',
+      description: 'Hujan ekstrem merusak akses logistik dan sejumlah fasilitas publik. Pemerintah daerah meminta dukungan fiskal. Respons cepat dapat memulihkan aktivitas, tetapi mengurangi ruang anggaran.',
+      options: [
+        { title: 'Paket tanggap darurat nasional', desc: 'Danai evakuasi, perbaikan layanan dasar, dan pemulihan akses logistik.', cost: 42, effects: { approval: 5, purchasingPower: 1.2, infrastructure: 0.65, environment: 0.25, growth: 0.05 }, impact: 'Biaya Rp 42 juta · +5 kepuasan · pemulihan infrastruktur' },
+        { title: 'Bantuan terarah melalui pemerintah daerah', desc: 'Fokus pada warga rentan dan fasilitas yang paling mendesak.', cost: 23, effects: { approval: 3, purchasingPower: 0.7, infrastructure: 0.3 }, impact: 'Biaya Rp 23 juta · +3 kepuasan' },
+        { title: 'Tunda pemulihan dan jaga kas', desc: 'Pertahankan cadangan fiskal, tetapi gangguan ekonomi akan lebih lama.', cost: 0, effects: { approval: -7, infrastructure: -1.1, purchasingPower: -1.5, growth: -0.18 }, impact: 'Tanpa biaya langsung · risiko sosial dan ekonomi meningkat' }
+      ]
+    },
+    {
+      id: 'global', category: 'GUNCANGAN GLOBAL', symbol: '◎', title: 'Permintaan ekspor global melemah',
+      description: 'Mitra dagang utama mengalami perlambatan. Pesanan industri Arunika turun, investor menunda ekspansi, dan pelaku usaha meminta kepastian arah kebijakan.',
+      options: [
+        { title: 'Stimulus terarah untuk sektor produktif', desc: 'Dukung usaha padat karya dan proyek siap jalan, bukan belanja tanpa sasaran.', cost: 35, effects: { approval: 2.5, investment: 1.5, unemployment: -0.18, inflation: 0.12 }, impact: 'Biaya Rp 35 juta · dukung investasi dan lapangan kerja' },
+        { title: 'Jaga disiplin fiskal', desc: 'Tidak menambah belanja. Terima perlambatan jangka pendek demi ruang fiskal.', cost: 0, effects: { approval: -1.5, growth: -0.22, inflation: -0.12, market: -8 }, impact: 'Tanpa biaya · pertumbuhan dan pasar melemah sementara' },
+        { title: 'Insentif sementara bagi investasi baru', desc: 'Turunkan tarif pajak per warga satu tingkat dan percepat izin proyek.', cost: 12, effects: { tax: -1, approval: 1.8, investment: 1.9, market: 4 }, impact: 'Biaya administrasi Rp 12 juta · tarif pajak turun Rp 1' }
+      ]
+    },
+    {
+      id: 'energy', category: 'KRISIS ENERGI', symbol: 'ϟ', title: 'Harga energi dunia melonjak',
+      description: 'Gangguan pasokan global mendorong harga bahan bakar dan listrik naik. Dunia usaha meminta kepastian biaya, sementara rumah tangga khawatir daya belinya turun.',
+      options: [
+        { title: 'Subsidi sementara yang terarah', desc: 'Lindungi rumah tangga rentan dan transportasi publik, bukan semua konsumsi.', cost: 30, effects: { approval: 4, purchasingPower: 1.3, inflation: -0.22 }, impact: 'Biaya Rp 30 juta · daya beli terlindungi sementara' },
+        { title: 'Percepat investasi energi bersih', desc: 'Danai jaringan dan energi alternatif; efeknya lebih lambat tetapi struktural.', cost: 26, effects: { energy: 1.5, investment: 1.2, approval: 1.5, inflation: 0.05 }, impact: 'Biaya Rp 26 juta · kapasitas energi meningkat' },
+        { title: 'Teruskan harga pasar dengan bantuan minimum', desc: 'Jaga anggaran, tetapi rumah tangga dan industri menanggung kenaikan biaya.', cost: 5, effects: { approval: -4.5, purchasingPower: -1.8, inflation: 0.3 }, impact: 'Biaya Rp 5 juta · tekanan harga meningkat' }
+      ]
+    },
+    {
+      id: 'bank', category: 'STABILITAS KEUANGAN', symbol: '▥', title: 'Tekanan likuiditas pada perbankan',
+      description: 'Beberapa bank menengah menghadapi penarikan dana dan pengetatan kredit. Belum ada kegagalan sistemik, tetapi kepanikan dapat menyebar bila komunikasi publik buruk.',
+      options: [
+        { title: 'Koordinasi likuiditas dengan bank sentral', desc: 'Perkuat pengawasan dan fasilitas likuiditas yang dijamin aset layak.', cost: 22, effects: { market: 7, approval: 1.5, investment: 0.6 }, impact: 'Biaya pengawasan Rp 22 juta · stabilisasi pasar' },
+        { title: 'Naikkan suku bunga untuk meredam risiko', desc: 'Kirim sinyal stabilitas, tetapi biaya kredit dan aktivitas ekonomi bisa tertekan.', cost: 0, effects: { rate: 0.5, inflation: -0.22, market: -5, unemployment: 0.08 }, impact: 'Tidak ada biaya langsung · suku bunga usulan naik 0,5 poin' },
+        { title: 'Biarkan pasar menyesuaikan', desc: 'Hindari intervensi fiskal, dengan risiko tekanan kepercayaan meningkat.', cost: 0, effects: { market: -13, approval: -2, investment: -1.1 }, impact: 'Tanpa biaya · risiko kepercayaan meningkat' }
+      ]
+    },
+    {
+      id: 'food', category: 'KETAHANAN PANGAN', symbol: '♧', title: 'Harga pangan pokok meningkat',
+      description: 'Gangguan distribusi dan gagal panen di beberapa wilayah menaikkan harga bahan pangan. Kelompok berpendapatan rendah paling rentan terhadap penurunan daya beli.',
+      options: [
+        { title: 'Bantuan pangan berbasis data penerima', desc: 'Salurkan bantuan sementara dengan validasi rumah tangga dan audit distribusi.', cost: 25, effects: { approval: 4.5, purchasingPower: 1.4, inflation: -0.15, agriculture: 0.2 }, impact: 'Biaya Rp 25 juta · lindungi daya beli rumah tangga rentan' },
+        { title: 'Perkuat distribusi dan cadangan pangan', desc: 'Biayai logistik, penyimpanan, dan koordinasi pasokan antarwilayah.', cost: 18, effects: { agriculture: 0.9, infrastructure: 0.4, inflation: -0.08, investment: 0.3 }, impact: 'Biaya Rp 18 juta · perbaikan rantai pasok' },
+        { title: 'Tidak melakukan intervensi', desc: 'Biarkan penyesuaian pasar berjalan, dengan risiko ketimpangan akses pangan.', cost: 0, effects: { approval: -5, purchasingPower: -1.7, inflation: 0.24 }, impact: 'Tanpa biaya · daya beli paling rentan tertekan' }
+      ]
+    },
+    {
+      id: 'health', category: 'DARURAT KESEHATAN', symbol: '✚', title: 'Wabah penyakit membebani layanan kesehatan',
+      description: 'Kapasitas fasilitas kesehatan di beberapa kota mendekati batas. Pemerintah harus memilih antara memperkuat layanan segera atau menjaga anggaran tetap ketat.',
+      options: [
+        { title: 'Perluasan layanan dan pencegahan', desc: 'Tambah layanan primer, tenaga kesehatan sementara, dan komunikasi risiko.', cost: 32, effects: { approval: 4, health: 1.2, purchasingPower: 0.4, unemployment: -0.05 }, impact: 'Biaya Rp 32 juta · kapasitas kesehatan meningkat' },
+        { title: 'Dana khusus untuk wilayah prioritas', desc: 'Batasi belanja pada wilayah dengan risiko paling tinggi.', cost: 17, effects: { approval: 2.4, health: 0.6 }, impact: 'Biaya Rp 17 juta · respons lebih terarah' },
+        { title: 'Pertahankan belanja saat ini', desc: 'Hindari tambahan defisit, tetapi layanan publik dapat semakin terbebani.', cost: 0, effects: { approval: -6, health: -1.1, unemployment: 0.08 }, impact: 'Tanpa biaya · risiko layanan dan kepuasan meningkat' }
+      ]
+    }
+    ,
+    {
+      id: 'labor', category: 'KETEGANGAN SOSIAL', symbol: '⚒', title: 'Gelombang protes pekerja meluas',
+      description: 'Pekerja dari beberapa kawasan industri menuntut kepastian upah dan perlindungan kerja. Perusahaan memperingatkan kenaikan biaya, sementara keluarga pekerja menghadapi kenaikan harga kebutuhan pokok.',
+      options: [
+        { title: 'Paket dialog tripartit dan bantuan sementara', desc: 'Mediasi pemerintah, serikat pekerja, dan pengusaha; dukungan sementara difokuskan pada pekerja berpendapatan rendah.', cost: 28, effects: { approval: 4, unemployment: -0.1, purchasingPower: 0.7, socialTension: -7, inequalityIndex: -1.5 }, impact: 'Biaya Rp 28 juta · meredakan ketegangan dengan beban fiskal' },
+        { title: 'Insentif produktivitas untuk perusahaan padat karya', desc: 'Berikan insentif terbatas dengan syarat menjaga lapangan kerja dan transparansi pengupahan.', cost: 22, effects: { investment: 1.2, unemployment: -0.18, approval: 1.5, socialTension: -3 }, impact: 'Biaya Rp 22 juta · dukung pekerjaan, risiko salah sasaran' },
+        { title: 'Biarkan negosiasi berlangsung tanpa paket fiskal', desc: 'Jaga kas negara, tetapi konflik dapat mengganggu produksi dan kepercayaan pekerja.', cost: 0, effects: { approval: -5, growth: -0.2, socialTension: 8, unemployment: 0.12 }, impact: 'Tanpa biaya langsung · risiko gangguan produksi meningkat' }
+      ]
+    },
+    {
+      id: 'housing', category: 'KRISIS PERKOTAAN', symbol: '⌂', title: 'Krisis hunian terjangkau di pusat kota',
+      description: 'Harga sewa naik lebih cepat daripada pendapatan. Pekerja penting mulai tinggal jauh dari pusat ekonomi, menambah biaya transportasi dan ketimpangan akses layanan.',
+      options: [
+        { title: 'Bangun hunian sewa terjangkau berbasis transit', desc: 'Investasi modal besar dengan waktu pembangunan panjang dan manfaat produktivitas jangka menengah.', cost: 38, effects: { infrastructure: 0.55, approval: 3.5, housingPressure: -11, investment: 0.5 }, impact: 'Biaya Rp 38 juta · kapasitas hunian bertambah bertahap' },
+        { title: 'Bantuan sewa sementara untuk kelompok rentan', desc: 'Bantuan cepat dengan sasaran ketat, tetapi tidak menyelesaikan kekurangan pasokan.', cost: 24, effects: { approval: 3, purchasingPower: 0.6, housingPressure: -5, inequalityIndex: -1 }, impact: 'Biaya Rp 24 juta · bantuan cepat dan terbatas' },
+        { title: 'Sederhanakan izin pembangunan dan tata ruang', desc: 'Turunkan hambatan pasokan, tetapi hasilnya tidak langsung dan perlu pengawasan tata ruang.', cost: 9, effects: { investment: 1.1, housingPressure: -3, approval: 0.8 }, impact: 'Biaya administrasi Rp 9 juta · hasil tertunda' }
+      ]
+    },
+    {
+      id: 'foodshortage', category: 'KETAHANAN PANGAN', symbol: '♧', title: 'Kelangkaan pangan di beberapa provinsi',
+      description: 'Cuaca buruk, biaya pupuk, dan gangguan distribusi memicu lonjakan harga pangan. Tekanan paling berat dirasakan rumah tangga miskin dan pelaku usaha kecil.',
+      options: [
+        { title: 'Operasi logistik dan stok penyangga', desc: 'Lepaskan stok, biayai distribusi sementara, dan prioritaskan wilayah dengan lonjakan harga tertinggi.', cost: 31, effects: { foodPressure: -13, inflation: -0.28, approval: 3.5, purchasingPower: 1.2 }, impact: 'Biaya Rp 31 juta · pasokan bertambah, stok fiskal berkurang' },
+        { title: 'Bantuan tunai terarah berbasis data', desc: 'Jaga konsumsi rumah tangga rentan tanpa menekan harga pasar secara langsung.', cost: 26, effects: { approval: 3.2, purchasingPower: 1.5, inequalityIndex: -1.8 }, impact: 'Biaya Rp 26 juta · melindungi kelompok rentan' },
+        { title: 'Impor darurat pangan', desc: 'Tambah pasokan dengan cepat, tetapi cadangan devisa dan petani domestik menghadapi tekanan.', cost: 20, effects: { foodPressure: -8, inflation: -0.2, fx: 0.5, approval: 1 }, impact: 'Biaya Rp 20 juta · pasokan cepat, risiko eksternal' }
+      ]
+    },
+    {
+      id: 'corruption', category: 'TATA KELOLA', symbol: '⌕', title: 'Audit menemukan dugaan kebocoran anggaran',
+      description: 'Audit awal menemukan proyek publik dengan biaya tidak wajar dan hasil yang jauh dari target. Membuka penyelidikan dapat memulihkan kepercayaan, tetapi berisiko menunda layanan.',
+      options: [
+        { title: 'Audit terbuka dan hentikan proyek bermasalah', desc: 'Publikasikan temuan awal, lindungi bukti, dan alihkan belanja pada layanan prioritas.', cost: 14, effects: { approval: 4, investment: 0.7, socialTension: -4, administration: 1.1 }, impact: 'Biaya audit Rp 14 juta · integritas meningkat, proyek tertunda' },
+        { title: 'Perbaiki pengadaan tanpa membuka temuan', desc: 'Perbaiki proses secara internal agar layanan tetap berjalan, tetapi kredibilitas reformasi lebih rendah.', cost: 8, effects: { administration: 0.6, approval: 0.5 }, impact: 'Biaya Rp 8 juta · risiko kepercayaan belum selesai' },
+        { title: 'Abaikan temuan untuk menjaga proyek berjalan', desc: 'Tidak ada biaya koreksi jangka pendek, tetapi risiko kebocoran dan kemarahan publik meningkat.', cost: 0, effects: { approval: -7, socialTension: 10, inequalityIndex: 2.2, investment: -1.2 }, impact: 'Tanpa biaya · risiko tata kelola membesar' }
+      ]
+    },
+    {
+      id: 'water', category: 'LAYANAN DASAR', symbol: '≈', title: 'Krisis air bersih dan sanitasi',
+      description: 'Kekeringan dan jaringan yang menua mengganggu pasokan air. Sekolah, klinik, dan usaha kecil ikut terdampak; respons darurat perlu disertai perbaikan infrastruktur.',
+      options: [
+        { title: 'Distribusi air darurat dan perbaikan jaringan', desc: 'Prioritaskan fasilitas kesehatan, sekolah, dan kawasan padat penduduk.', cost: 29, effects: { approval: 3, health: 0.8, infrastructure: 0.7, socialTension: -4 }, impact: 'Biaya Rp 29 juta · layanan dasar pulih lebih cepat' },
+        { title: 'Investasi jangka menengah pada pengolahan air', desc: 'Bangun kapasitas dan kurangi risiko krisis berikutnya; hasil tidak instan.', cost: 34, effects: { environment: 1.2, infrastructure: 0.9, investment: 0.5, approval: 1.6 }, impact: 'Biaya Rp 34 juta · solusi struktural' },
+        { title: 'Batasi distribusi dengan tarif darurat', desc: 'Tekan konsumsi dan biaya pemerintah, tetapi rumah tangga miskin paling rentan.', cost: 4, effects: { approval: -4.5, purchasingPower: -0.6, socialTension: 6 }, impact: 'Biaya Rp 4 juta · tekanan sosial meningkat' }
+      ]
+    },
+    {
+      id: 'youthjobs', category: 'PASAR TENAGA KERJA', symbol: '◌', title: 'Pengangguran muda meningkat',
+      description: 'Lulusan baru kesulitan menemukan pekerjaan yang sesuai. Dunia usaha menyebut kesenjangan keterampilan dan lemahnya permintaan, sementara tekanan sosial di kota pendidikan meningkat.',
+      options: [
+        { title: 'Program magang dan pelatihan terhubung industri', desc: 'Biayai pelatihan berbasis kebutuhan perusahaan dengan target penempatan yang diaudit.', cost: 25, effects: { education: 0.8, research: 0.4, unemployment: -0.3, approval: 2.4, socialTension: -3 }, impact: 'Biaya Rp 25 juta · efek bertahap pada keterampilan' },
+        { title: 'Pekerjaan sementara untuk proyek publik', desc: 'Ciptakan pekerjaan cepat melalui pemeliharaan jalan, drainase, dan fasilitas publik.', cost: 30, effects: { unemployment: -0.35, infrastructure: 0.45, approval: 2.6 }, impact: 'Biaya Rp 30 juta · serapan kerja lebih cepat' },
+        { title: 'Tunda program dan fokus pada stabilitas anggaran', desc: 'Jaga kas, tetapi pengangguran struktural berpotensi menetap.', cost: 0, effects: { unemployment: 0.22, approval: -3.5, socialTension: 5 }, impact: 'Tanpa biaya langsung · tekanan sosial bertambah' }
+      ]
+    },
+    {
+      id: 'transportstrike', category: 'GANGGUAN MOBILITAS', symbol: '⇄', title: 'Pemogokan transportasi menghambat aktivitas kota',
+      description: 'Operator dan pekerja transportasi berselisih soal biaya operasi dan kontrak layanan. Distribusi barang melambat, pekerja terlambat, dan harga di pusat kota mulai bergerak naik.',
+      options: [
+        { title: 'Mediasi kontrak dan dukungan layanan sementara', desc: 'Jaga layanan minimum sambil menengahi kontrak dan transparansi biaya.', cost: 19, effects: { approval: 2.8, inflation: -0.08, infrastructure: 0.35, socialTension: -3 }, impact: 'Biaya Rp 19 juta · gangguan layanan berkurang' },
+        { title: 'Subsidi sementara transportasi publik', desc: 'Tahan tarif untuk penumpang, tetapi tambahkan tekanan pada belanja rutin.', cost: 27, effects: { approval: 3.2, purchasingPower: 0.8, socialTension: -2 }, impact: 'Biaya Rp 27 juta · daya beli terlindungi sementara' },
+        { title: 'Tidak campur tangan', desc: 'Hindari biaya, tetapi gangguan distribusi dan produktivitas dapat memburuk.', cost: 0, effects: { approval: -4, inflation: 0.2, growth: -0.16, socialTension: 6 }, impact: 'Tanpa biaya · risiko ekonomi kota meningkat' }
+      ]
+    }
+  ];
+
+  function triggerEvent() {
+    let preferred = null;
+    if (state.nplRate > 6.5) preferred = 'bank';
+    else if (state.inflation > 7 || state.commodityPrice > 128) preferred = 'energy';
+    else if (state.unemployment > 9) preferred = 'labor';
+    else if (state.foodPressure > 58) preferred = 'foodshortage';
+    else if (state.housingPressure > 62) preferred = 'housing';
+    let pool = eventCatalog.filter(e => e.id !== state.lastEventType);
+    if (!pool.length) pool = eventCatalog;
+    const targeted = preferred ? pool.find(e => e.id === preferred) : null;
+    const index = Math.abs((state.dayCount * 17 + state.eventCount * 11) % pool.length);
+    const template = targeted || pool[index];
+    currentEvent = structuredCloneSafe(template);
+    state.pendingEvent = currentEvent;
+    paused = true;
+    showEventModal(currentEvent);
+    persist(); updateTopbar();
+  }
+
+  function structuredCloneSafe(obj) { return JSON.parse(JSON.stringify(obj)); }
+
+  function showEventModal(event) {
+    if (!event) return;
+    currentEvent = event;
+    $('#eventCategory').textContent = `${event.category} · HARI KE-${state.dayCount}`;
+    $('#eventSymbol').textContent = event.symbol;
+    $('#eventTitle').textContent = event.title;
+    $('#eventDescription').textContent = event.description;
+    $('#eventImpact').innerHTML = `<span class="impact-chip">KEPUASAN ${fmtPct(state.approval)}</span><span class="impact-chip">INFLASI ${fmtPct(state.inflation, 2)}</span><span class="impact-chip">CADANGAN ${fmtMoney(state.reserveM)}</span><span class="impact-chip">TEKANAN SOSIAL ${fmt(state.socialTension,0)}/100</span>`;
+    $('#decisionList').innerHTML = event.options.map((option, i) => `<button class="decision-btn" data-decision="${i}"><strong>${i + 1}. ${escapeHtml(option.title)}</strong><span>${escapeHtml(option.desc)}</span><em>${escapeHtml(option.impact)}</em></button>`).join('');
+    $('#eventModal').classList.add('show');
+    $('#eventModal').querySelectorAll('[data-decision]').forEach(btn => btn.addEventListener('click', () => resolveEvent(Number(btn.dataset.decision))));
+  }
+
+  function resolveEvent(index) {
+    const event = state.pendingEvent || currentEvent;
+    if (!event || !event.options[index]) return;
+    const option = event.options[index];
+    const e = option.effects || {};
+    const cost = option.cost || 0;
+    if (cost > state.reserveM) {
+      state.debtM += cost - state.reserveM;
+      state.reserveM = 0;
+    } else state.reserveM -= cost;
+    state.approval = clamp(state.approval + (e.approval || 0), 0, 100);
+    state.purchasingPower = clamp(state.purchasingPower + (e.purchasingPower || 0), 5, 100);
+    state.inflation = clamp(state.inflation + (e.inflation || 0), 0.1, 35);
+    state.unemployment = clamp(state.unemployment + (e.unemployment || 0), 1.5, 35);
+    state.marketIndex = clamp(state.marketIndex + (e.market || 0), 100, 1000000);
+    state.investmentIndex = clamp(state.investmentIndex + (e.investment || 0), 10, 100);
+    if (e.growth) state.annualGrowth = clamp(state.annualGrowth + e.growth, -8, 12);
+    if (e.socialTension) state.socialTension = clamp(state.socialTension + e.socialTension, 0, 100);
+    if (e.inequalityIndex) state.inequalityIndex = clamp(state.inequalityIndex + e.inequalityIndex, 0, 100);
+    if (e.foodPressure) state.foodPressure = clamp(state.foodPressure + e.foodPressure, 0, 100);
+    if (e.housingPressure) state.housingPressure = clamp(state.housingPressure + e.housingPressure, 0, 100);
+    if (e.fx) state.fxRate = clamp(state.fxRate * (1 + e.fx / 100), 8000, 40000);
+    if (e.rate) {
+      state.proposedRate = clamp(state.proposedRate + e.rate, 1, 14);
+      state.rateApplyDay = state.dayCount + 3;
+    }
+    if (e.tax) state.taxPerCitizen = clamp(state.taxPerCitizen + e.tax, 3, 25);
+    if (e.sectors) Object.entries(e.sectors).forEach(([key, value]) => { if (state.sectorScores[key] !== undefined) state.sectorScores[key] = clamp(state.sectorScores[key] + value, 5, 100); });
+    Object.entries(e).forEach(([key, value]) => { if (state.sectorScores[key] !== undefined && typeof value === 'number') state.sectorScores[key] = clamp(state.sectorScores[key] + value, 5, 100); });
+    state.eventCount += 1;
+    state.lastEventType = event.id;
+    state.eventLog.unshift({ date: state.date, title: event.title, detail: `Keputusan: ${option.title}. ${option.desc} ${cost ? `Penggunaan kas darurat ${fmtMoney(cost)}.` : 'Tidak menggunakan kas darurat.'}`, tag: event.category, icon: event.symbol });
+    state.eventLog = state.eventLog.slice(0, 35);
+    state.pendingEvent = null;
+    currentEvent = null;
+    const socialRisk = Math.max(state.socialTension, state.foodPressure, state.housingPressure);
+    const cadence = socialRisk > 68 ? 4 : socialRisk > 48 ? 6 : 9;
+    state.nextEventDay = state.dayCount + cadence;
+    $('#eventModal').classList.remove('show');
+    addLog(`Keputusan krisis: ${option.title}`, `${event.title}. ${option.desc}`, 'KEPUTUSAN KRISIS', event.symbol);
+    paused = false;
+    accumulator = 0;
+    updateTopbar();
+    persist();
+    toast('Keputusan dicatat. Dampak kebijakan mulai masuk ke simulasi.');
+    renderPage();
+    startTimer();
+  }
+
+  function endGame() {
+    paused = true; gameOver = true;
+    $('#gameOverText').textContent = `Kepuasan masyarakat turun menjadi ${fmtPct(state.approval)}. Presiden memutuskan mengganti Anda karena kepercayaan publik telah jatuh di bawah ambang 20%.`;
+    $('#gameOverStats').innerHTML = `<div><small>MASA JABATAN</small><strong>${state.dayCount} hari</strong></div><div><small>INDEKS PDB</small><strong>${fmt(state.gdpIndex, 1)}</strong></div><div><small>PERTUMBUHAN</small><strong>${fmtPct(state.annualGrowth, 2)}</strong></div>`;
+    $('#gameOverModal').classList.add('show');
+    updateTopbar(); persist();
+  }
+
+  function resetGame() {
+    if (!confirm('Mulai negara baru? Seluruh progres simulasi saat ini akan diganti.')) return;
+    try { [SAVE_KEY, ...LEGACY_SAVE_KEYS].forEach(key => localStorage.removeItem(key)); } catch (e) {}
+    stopTimer(); state = initialState(); paused = true; accumulator = 0; speedMultiplier = 1; gameOver = false; currentEvent = null;
+    $('#gameOverModal').classList.remove('show'); $('#eventModal').classList.remove('show'); $('#introModal').classList.add('show');
+    const speedBtn = $('#speedBtn'); if (speedBtn) speedBtn.textContent = '1×';
+    setPage('overview'); updateTopbar(); toast('Negara baru siap dibentuk.');
+  }
+
+  function startTimer() {
+    if (timer) clearInterval(timer);
+    lastFrame = performance.now();
+    timer = setInterval(() => {
+      if (!paused && !gameOver) {
+        accumulator += 250 * speedMultiplier;
+        animationTime += 250 * speedMultiplier;
+        while (accumulator >= DAY_MS && !paused && !gameOver) {
+          accumulator -= DAY_MS;
+          tickDay();
+        }
+        updateTopbar();
+        if (activePage === 'overview' && Math.floor(animationTime / 250) % 2 === 0) {
+          const canvas = $('#cityCanvas'); if (canvas) drawCity(canvas);
+        }
+      }
+    }, 250);
+  }
+  function stopTimer() { if (timer) clearInterval(timer); timer = null; }
+
+  function togglePause() {
+    if (!state.gameStarted) {
+      $('#introModal').classList.add('show');
+      return;
+    }
+    if (gameOver || state.pendingEvent) return;
+    paused = !paused;
+    if (!paused) startTimer();
+    updateTopbar(); persist();
+  }
+
+  function init() {
+    document.querySelectorAll('.nav-item[data-page]').forEach(btn => btn.addEventListener('click', () => setPage(btn.dataset.page)));
+    $('#playPauseBtn').addEventListener('click', togglePause);
+    $('#startGameBtn').addEventListener('click', () => {
+      state.gameStarted = true; paused = false; $('#introModal').classList.remove('show');
+      addLog('Pelantikan Menteri Keuangan', 'Presiden memberi mandat untuk menjaga stabilitas, meningkatkan produktivitas, dan memperkuat kemakmuran Republik Arunika.', 'PELANTIKAN', '✦');
+      persist(); updateTopbar(); startTimer(); toast('Simulasi dimulai. Pada kecepatan 1×, satu hari berlangsung 30 detik.');
+    });
+    $('#saveBtn').addEventListener('click', () => { persist(); toast('Progres disimpan pada perangkat ini.'); });
+    $('#loadBtn').addEventListener('click', loadSaveManually);
+    $('#speedBtn').addEventListener('click', () => {
+      speedMultiplier = speedMultiplier === 1 ? 3 : 1;
+      $('#speedBtn').textContent = `${speedMultiplier}×`;
+      toast(speedMultiplier === 1 ? 'Kecepatan normal: 1 hari = 30 detik.' : 'Percepatan aktif: 1 hari = 10 detik.');
+    });
+    $('#resetBtn').addEventListener('click', resetGame);
+    $('#restartBtn').addEventListener('click', resetGame);
+    window.addEventListener('resize', () => { if (activePage === 'overview') { const c = $('#cityCanvas'); if (c) drawCity(c); drawHistoryChart('gdpChart', 'gdp', '#5bd5a3'); drawHistoryChart('marketChart', 'market', '#81b7ff'); } });
+
+    const hasSave = loadSaved();
+    if (hasSave) {
+      state.gameStarted = true; paused = true; gameOver = false;
+      $('#introModal').classList.remove('show');
+      if (state.pendingEvent) showEventModal(state.pendingEvent);
+      toast('Progres terakhir dimuat. Tekan Lanjutkan untuk bermain.');
+    } else {
+      $('#introModal').classList.add('show');
+    }
+    setPage('overview'); updateTopbar(); startTimer();
+  }
+
+  init();
+})();
+
+  </script>
+</body>
+</html>
