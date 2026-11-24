@@ -1,0 +1,1185 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f6fb">
+  <meta name="description" content="Website latihan Bahasa Inggris SMA level C3 dengan 24 soal adaptif, evaluasi konsep, remedial, dan rekap hasil.">
+  <title>English Lab — Adaptive Exam Trainer</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-soft: #f8f9fd;
+      --ink: #17213b;
+      --muted: #64708a;
+      --line: #e2e7f0;
+      --brand: #3449bd;
+      --brand-dark: #253798;
+      --brand-soft: #edf0ff;
+      --mint: #dff6ed;
+      --mint-ink: #176a51;
+      --amber: #fff2d9;
+      --amber-ink: #80571b;
+      --red: #fff0ed;
+      --red-ink: #a43d31;
+      --shadow: 0 18px 50px rgba(31, 44, 91, .08);
+      --shadow-soft: 0 6px 22px rgba(31, 44, 91, .05);
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 13px;
+      --radius-sm: 10px;
+      --content: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, textarea { font: inherit; }
+    button { touch-action: manipulation; }
+    a { color: inherit; }
+    .skip-link {
+      position: absolute; left: 12px; top: -60px; z-index: 50;
+      padding: 12px 16px; background: var(--ink); color: white; border-radius: 9px;
+    }
+    .skip-link:focus { top: 12px; }
+    :focus-visible { outline: 3px solid #6e82ff; outline-offset: 3px; }
+
+    .topbar {
+      position: relative;
+      z-index: 2;
+      border-bottom: 1px solid rgba(226, 231, 240, .9);
+      background: rgba(255,255,255,.88);
+      backdrop-filter: blur(14px);
+    }
+    .topbar-inner {
+      width: min(var(--content), calc(100% - 40px));
+      min-height: 72px;
+      margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 18px;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; min-width: 0; }
+    .brand-mark {
+      width: 39px; height: 39px; display: grid; place-items: center;
+      border-radius: 12px; background: var(--brand); color: white; flex: 0 0 auto;
+      box-shadow: 0 7px 16px rgba(52,73,189,.22);
+    }
+    .brand-name { font-size: 15px; font-weight: 800; letter-spacing: -.035em; line-height: 1.15; }
+    .brand-sub { display: block; margin-top: 3px; color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+    .top-actions { display: flex; align-items: center; gap: 10px; }
+    .mode-pill {
+      display: inline-flex; align-items: center; gap: 7px; padding: 8px 11px;
+      border: 1px solid var(--line); border-radius: 999px; color: #39456e;
+      background: #fff; font-size: 12px; font-weight: 750; white-space: nowrap;
+    }
+    .mode-dot { width: 7px; height: 7px; border-radius: 50%; background: #22a47a; }
+    .icon-button {
+      width: 44px; height: 44px; display: inline-grid; place-items: center;
+      border: 1px solid var(--line); border-radius: 12px; background: white; color: var(--muted);
+      cursor: pointer; transition: background .18s ease, transform .18s ease;
+    }
+    .icon-button:hover { background: var(--surface-soft); }
+    .icon-button:active { transform: scale(.96); }
+
+    main { width: min(var(--content), calc(100% - 40px)); margin: 28px auto 60px; }
+    .intro-hero {
+      position: relative; overflow: hidden; display: grid; grid-template-columns: 1.45fr .8fr;
+      gap: 28px; align-items: center; padding: clamp(26px, 4vw, 48px);
+      min-height: 284px; color: white; border-radius: var(--radius-xl);
+      background: radial-gradient(circle at 88% 12%, rgba(118,139,255,.33), transparent 30%),
+                  linear-gradient(122deg, #17244d 0%, #253681 58%, #394fc3 100%);
+      box-shadow: 0 24px 60px rgba(36,54,134,.18);
+    }
+    .intro-hero::after {
+      content: ""; position: absolute; width: 300px; height: 300px; right: 9%; bottom: -230px;
+      border: 1px solid rgba(255,255,255,.16); border-radius: 50%;
+      box-shadow: 0 0 0 34px rgba(255,255,255,.035), 0 0 0 70px rgba(255,255,255,.025);
+      pointer-events: none;
+    }
+    .hero-copy, .hero-stats { position: relative; z-index: 1; }
+    .eyebrow { display: flex; align-items: center; gap: 9px; margin: 0 0 14px; color: #c8d0ff; font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    .eyebrow-line { width: 24px; height: 2px; background: #9eafff; border-radius: 9px; }
+    h1 { max-width: 680px; margin: 0; font-size: clamp(30px, 4.3vw, 48px); line-height: 1.08; letter-spacing: -.055em; }
+    .hero-copy p { max-width: 610px; margin: 16px 0 0; color: #dbe1ff; font-size: 15px; line-height: 1.7; }
+    .hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; align-self: end; }
+    .hero-stat { min-height: 93px; padding: 15px 13px; border: 1px solid rgba(255,255,255,.17); border-radius: 15px; background: rgba(255,255,255,.08); backdrop-filter: blur(8px); }
+    .hero-stat strong { display: block; font-size: 26px; line-height: 1.15; letter-spacing: -.04em; }
+    .hero-stat span { display: block; margin-top: 7px; color: #d4dcff; font-size: 11px; line-height: 1.3; }
+
+    .intro-lower { display: grid; grid-template-columns: 1.25fr .75fr; gap: 18px; margin-top: 20px; }
+    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow-soft); }
+    .overview-panel { padding: 24px; }
+    .section-kicker { margin: 0 0 7px; color: var(--brand); font-size: 10px; font-weight: 850; letter-spacing: .14em; text-transform: uppercase; }
+    .panel-title { margin: 0; font-size: 19px; letter-spacing: -.035em; }
+    .indicator-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 18px; }
+    .indicator-tile { min-height: 96px; padding: 13px; border: 1px solid var(--line); border-radius: 13px; background: var(--surface-soft); }
+    .indicator-no { display: block; color: var(--brand); font-size: 11px; font-weight: 850; letter-spacing: .05em; }
+    .indicator-tile strong { display: block; margin-top: 6px; font-size: 13px; line-height: 1.35; }
+    .indicator-tile small { display: block; margin-top: 4px; color: var(--muted); font-size: 11px; }
+    .start-panel { display: flex; flex-direction: column; justify-content: space-between; padding: 25px; background: #f9faff; }
+    .start-panel p { margin: 10px 0 18px; color: var(--muted); font-size: 13px; }
+    .primary-button, .secondary-button, .quiet-button {
+      min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      padding: 12px 18px; border: 1px solid transparent; border-radius: 12px;
+      font-weight: 800; font-size: 14px; cursor: pointer; text-decoration: none;
+      transition: transform .16s ease, background .16s ease, box-shadow .16s ease;
+    }
+    .primary-button { color: white; background: var(--brand); box-shadow: 0 8px 18px rgba(52,73,189,.2); }
+    .primary-button:hover { background: var(--brand-dark); box-shadow: 0 10px 22px rgba(52,73,189,.24); }
+    .secondary-button { color: var(--brand); background: var(--brand-soft); border-color: #dce2ff; }
+    .secondary-button:hover { background: #e2e7ff; }
+    .quiet-button { min-height: 42px; padding: 9px 12px; color: var(--muted); background: transparent; border-color: transparent; font-size: 13px; }
+    .primary-button:active, .secondary-button:active, .quiet-button:active { transform: translateY(1px) scale(.99); }
+    .fine-print { display: flex; gap: 8px; align-items: center; margin-top: 12px; color: var(--muted); font-size: 11px; }
+
+    .quiz-layout { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 20px; align-items: start; }
+    .side-panel { position: sticky; top: 18px; padding: 20px; }
+    .side-heading { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 15px; }
+    .side-heading h2 { margin: 0; font-size: 13px; letter-spacing: -.01em; }
+    .side-count { color: var(--muted); font-size: 11px; font-weight: 700; }
+    .skill-list { display: grid; gap: 8px; }
+    .skill-item { padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+    .skill-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .skill-number { color: var(--brand); font-size: 11px; font-weight: 850; }
+    .skill-state { color: #78839a; font-size: 10px; font-weight: 700; }
+    .skill-name { display: block; margin-top: 4px; font-size: 12px; font-weight: 750; line-height: 1.35; }
+    .mini-track { height: 5px; margin-top: 10px; overflow: hidden; border-radius: 99px; background: #edf0f6; }
+    .mini-fill { height: 100%; width: 0; border-radius: inherit; background: var(--brand); transition: width .25s ease; }
+    .side-note { display: flex; gap: 10px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .side-note svg { flex: 0 0 auto; color: var(--brand); }
+
+    .quiz-main { min-width: 0; }
+    .progress-panel { padding: 18px 22px; margin-bottom: 16px; }
+    .progress-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+    .progress-label { color: var(--muted); font-size: 12px; font-weight: 750; letter-spacing: .02em; }
+    .progress-value { color: var(--ink); font-size: 12px; font-weight: 850; font-variant-numeric: tabular-nums; }
+    .progress-track { height: 8px; overflow: hidden; border-radius: 99px; background: #edf0f6; }
+    .progress-fill { height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, #3549bd, #7182ef); transition: width .3s ease; }
+    .question-card { overflow: hidden; }
+    .question-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 22px 25px 0; }
+    .question-index { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 11px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; }
+    .question-index strong { color: var(--brand); }
+    .difficulty { padding: 6px 10px; border-radius: 999px; background: var(--mint); color: var(--mint-ink); font-size: 10px; font-weight: 850; white-space: nowrap; }
+    .question-content { padding: 22px 25px 25px; }
+    .topic-label { display: inline-flex; align-items: center; gap: 7px; margin-bottom: 12px; color: var(--brand); font-size: 11px; font-weight: 850; letter-spacing: .08em; text-transform: uppercase; }
+    .topic-label::before { content: ""; width: 7px; height: 7px; border-radius: 2px; background: #7c8df1; }
+    .question-title { margin: 0 0 9px; font-size: clamp(21px, 2.4vw, 27px); line-height: 1.25; letter-spacing: -.04em; }
+    .question-instruction { margin: 0 0 20px; color: var(--muted); font-size: 14px; }
+    .english-block { margin: 0 0 18px; padding: 17px 18px; border-left: 3px solid #7888eb; border-radius: 0 12px 12px 0; background: #f7f8ff; color: #293354; font-size: 15px; line-height: 1.75; }
+    .english-block strong { color: #202d61; }
+    .sentence-list { display: grid; gap: 9px; margin: 16px 0 20px; padding: 0; list-style: none; counter-reset: item; }
+    .sentence-list li { display: grid; grid-template-columns: 28px 1fr; gap: 11px; align-items: start; padding: 12px 13px; border: 1px solid var(--line); border-radius: 11px; background: #fff; font-size: 14px; }
+    .sentence-list .sentence-letter { width: 26px; height: 26px; display: grid; place-items: center; border-radius: 8px; background: var(--brand-soft); color: var(--brand); font-size: 11px; font-weight: 850; }
+    .choice-list { display: grid; gap: 9px; margin: 17px 0 21px; }
+    .choice-option { position: relative; display: flex; align-items: flex-start; gap: 12px; min-height: 54px; padding: 13px 15px; border: 1px solid var(--line); border-radius: 12px; background: white; cursor: pointer; transition: border-color .16s ease, background .16s ease, box-shadow .16s ease; }
+    .choice-option:hover { border-color: #aeb8ed; background: #fafbff; }
+    .choice-option:has(input:checked) { border-color: var(--brand); background: #f5f6ff; box-shadow: inset 0 0 0 1px var(--brand); }
+    .choice-option input { width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--brand); flex: 0 0 auto; }
+    .choice-letter { width: 24px; height: 24px; display: grid; place-items: center; margin-top: -2px; flex: 0 0 auto; border-radius: 7px; background: #f0f2f8; color: #596480; font-size: 11px; font-weight: 850; }
+    .choice-copy { min-width: 0; color: var(--ink); font-size: 14px; line-height: 1.5; }
+    .answer-field, .reason-field { display: grid; gap: 7px; margin-top: 15px; }
+    .field-label { color: var(--ink); font-size: 12px; font-weight: 800; }
+    .field-hint { color: var(--muted); font-size: 11px; }
+    .text-input, .text-area {
+      width: 100%; min-height: 50px; padding: 13px 14px; border: 1px solid #d7deeb; border-radius: 11px;
+      background: white; color: var(--ink); font-size: 16px; line-height: 1.5; resize: vertical;
+      transition: border-color .16s ease, box-shadow .16s ease;
+    }
+    .text-area { min-height: 88px; }
+    .text-input::placeholder, .text-area::placeholder { color: #929bb0; }
+    .text-input:focus, .text-area:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px rgba(52,73,189,.12); }
+    .reason-box { margin-top: 23px; padding: 16px; border: 1px solid #e4e8f2; border-radius: 13px; background: #fafbfe; }
+    .reason-head { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .reason-head svg { color: var(--brand); }
+    .reason-box .text-area { min-height: 70px; background: white; }
+    .form-error { display: none; margin: 12px 0 0; padding: 10px 12px; border-radius: 9px; background: var(--red); color: var(--red-ink); font-size: 12px; }
+    .form-error.visible { display: block; }
+    .question-footer { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 22px; }
+    .footer-note { color: var(--muted); font-size: 11px; }
+    .submit-button { min-width: 160px; }
+
+    .feedback-card { margin-top: 16px; padding: 22px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: white; box-shadow: var(--shadow-soft); }
+    .feedback-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+    .feedback-status { display: flex; align-items: center; gap: 9px; font-size: 16px; font-weight: 850; letter-spacing: -.02em; }
+    .status-icon { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 9px; }
+    .status-icon.good { background: var(--mint); color: var(--mint-ink); }
+    .status-icon.warn { background: var(--amber); color: var(--amber-ink); }
+    .points-pill { padding: 7px 10px; border-radius: 9px; background: #f1f3f8; color: #44506d; font-size: 12px; font-weight: 850; white-space: nowrap; }
+    .feedback-intro { margin: 11px 0 15px; color: var(--muted); font-size: 13px; }
+    .feedback-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 13px; }
+    .feedback-cell { padding: 14px; border-radius: 12px; background: var(--surface-soft); }
+    .feedback-cell small { display: block; margin-bottom: 5px; color: var(--muted); font-size: 10px; font-weight: 850; letter-spacing: .08em; text-transform: uppercase; }
+    .feedback-cell p { margin: 0; font-size: 13px; line-height: 1.55; }
+    .concept-box { margin-top: 13px; padding: 15px 16px; border-left: 3px solid var(--brand); border-radius: 0 12px 12px 0; background: #f3f5ff; }
+    .concept-box h3 { margin: 0 0 5px; color: #2f40a3; font-size: 12px; }
+    .concept-box p { margin: 0; color: #354064; font-size: 13px; line-height: 1.65; }
+    .distractor-list { display: grid; gap: 6px; margin: 13px 0 0; padding: 0; list-style: none; }
+    .distractor-list li { display: flex; gap: 8px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .distractor-list strong { color: var(--ink); }
+    .feedback-actions { display: flex; justify-content: flex-end; gap: 9px; margin-top: 18px; }
+
+    .remedial-card { margin-top: 16px; padding: 22px; border: 1px solid #f0dfbd; border-radius: var(--radius-lg); background: #fffdf8; }
+    .remedial-kicker { margin: 0 0 7px; color: #94651f; font-size: 10px; font-weight: 850; letter-spacing: .12em; text-transform: uppercase; }
+    .remedial-card h3 { margin: 0; font-size: 19px; letter-spacing: -.03em; }
+    .remedial-card > p { color: #74664e; font-size: 13px; }
+    .remedial-feedback { margin-top: 13px; padding: 13px 14px; border-radius: 11px; background: #fff4df; color: #6d5226; font-size: 13px; }
+
+    .result-hero { display: grid; grid-template-columns: 1fr auto; gap: 25px; align-items: center; padding: 28px; color: white; border-radius: var(--radius-xl); background: linear-gradient(120deg, #17244d, #2f45a8); box-shadow: var(--shadow); }
+    .result-hero .eyebrow { margin-bottom: 8px; }
+    .result-hero h1 { font-size: clamp(27px, 4vw, 39px); }
+    .result-hero p { margin: 10px 0 0; color: #d8dfff; font-size: 13px; }
+    .score-orb { width: 132px; height: 132px; display: grid; place-items: center; border: 7px solid rgba(255,255,255,.23); border-top-color: #c5ceff; border-right-color: #c5ceff; border-radius: 50%; text-align: center; }
+    .score-orb strong { display: block; font-size: 34px; line-height: 1; letter-spacing: -.06em; }
+    .score-orb span { display: block; margin-top: 4px; color: #dce2ff; font-size: 10px; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
+    .result-columns { display: grid; grid-template-columns: 1.1fr .9fr; gap: 18px; margin-top: 18px; align-items: start; }
+    .result-panel { padding: 22px; }
+    .result-panel h2 { margin: 0; font-size: 16px; letter-spacing: -.025em; }
+    .result-panel > p { margin: 7px 0 17px; color: var(--muted); font-size: 12px; }
+    .result-skill { margin-top: 15px; }
+    .result-skill-top { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 6px; font-size: 12px; }
+    .result-skill-top strong { font-weight: 800; }
+    .result-skill-top span { color: var(--muted); font-variant-numeric: tabular-nums; }
+    .result-track { height: 8px; border-radius: 99px; background: #edf0f6; overflow: hidden; }
+    .result-fill { height: 100%; border-radius: inherit; background: #5267d1; }
+    .result-status { margin-top: 6px; color: var(--muted); font-size: 10px; }
+    .summary-list { display: grid; gap: 11px; margin: 15px 0 0; padding: 0; list-style: none; }
+    .summary-list li { display: flex; gap: 9px; color: #46516c; font-size: 12px; line-height: 1.55; }
+    .summary-list svg { flex: 0 0 auto; margin-top: 2px; color: var(--brand); }
+    .result-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+
+    .hidden { display: none !important; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    .footer { width: min(var(--content), calc(100% - 40px)); margin: 0 auto 26px; display: flex; justify-content: space-between; gap: 14px; color: #8790a5; font-size: 10px; }
+
+    @media (max-width: 900px) {
+      .intro-hero { grid-template-columns: 1fr; gap: 24px; }
+      .hero-stats { max-width: 430px; }
+      .quiz-layout { grid-template-columns: 1fr; }
+      .side-panel { position: static; padding: 15px; }
+      .skill-list { grid-template-columns: repeat(3, 1fr); }
+      .skill-item { padding: 10px; }
+      .side-note { display: none; }
+    }
+    @media (max-width: 650px) {
+      .topbar-inner { width: min(100% - 28px, var(--content)); min-height: 64px; }
+      main { width: min(100% - 28px, var(--content)); margin-top: 17px; }
+      .footer { width: min(100% - 28px, var(--content)); flex-direction: column; gap: 3px; }
+      .brand-mark { width: 35px; height: 35px; }
+      .brand-name { font-size: 14px; }
+      .mode-pill { padding: 7px 9px; font-size: 10px; }
+      .intro-hero { padding: 25px 21px; border-radius: 19px; min-height: 0; }
+      h1 { font-size: 34px; }
+      .hero-copy p { font-size: 14px; }
+      .hero-stats { gap: 7px; }
+      .hero-stat { min-height: 82px; padding: 12px 9px; }
+      .hero-stat strong { font-size: 23px; }
+      .hero-stat span { font-size: 10px; }
+      .intro-lower { grid-template-columns: 1fr; gap: 12px; margin-top: 13px; }
+      .overview-panel, .start-panel { padding: 19px; }
+      .indicator-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 14px; }
+      .indicator-tile { min-height: 88px; padding: 11px; }
+      .indicator-tile strong { font-size: 12px; }
+      .start-panel { gap: 8px; }
+      .quiz-layout { gap: 12px; }
+      .side-panel { padding: 13px; }
+      .skill-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+      .skill-item { padding: 9px; }
+      .skill-name { font-size: 11px; }
+      .progress-panel { padding: 15px; margin-bottom: 12px; }
+      .question-head { padding: 18px 17px 0; }
+      .question-content { padding: 18px 17px 19px; }
+      .question-title { font-size: 23px; }
+      .question-instruction { font-size: 13px; }
+      .english-block { padding: 14px; font-size: 14px; }
+      .sentence-list li { font-size: 13px; padding: 11px; }
+      .choice-option { min-height: 52px; padding: 12px; }
+      .choice-copy { font-size: 13px; }
+      .reason-box { padding: 13px; }
+      .question-footer { flex-direction: column; align-items: stretch; }
+      .footer-note { order: 2; text-align: center; }
+      .submit-button { width: 100%; }
+      .feedback-card, .remedial-card { padding: 17px; }
+      .feedback-grid { grid-template-columns: 1fr; }
+      .feedback-actions { flex-direction: column; }
+      .feedback-actions button { width: 100%; }
+      .result-hero { grid-template-columns: 1fr auto; gap: 12px; padding: 21px; }
+      .score-orb { width: 96px; height: 96px; border-width: 5px; }
+      .score-orb strong { font-size: 27px; }
+      .result-columns { grid-template-columns: 1fr; }
+      .result-panel { padding: 18px; }
+      .result-actions { flex-direction: column; }
+      .result-actions button { width: 100%; }
+    }
+    @media (max-width: 370px) {
+      .mode-pill { display: none; }
+      .hero-stats { grid-template-columns: 1fr 1fr 1fr; }
+      .hero-stat strong { font-size: 20px; }
+      h1 { font-size: 30px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#" aria-label="English Lab, beranda" id="brand-home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M5 5.5C5 4.67 5.67 4 6.5 4H19v15H6.5A1.5 1.5 0 0 1 5 17.5v-12Z" stroke="currentColor" stroke-width="1.8"/><path d="M5 17.5C5 16.67 5.67 16 6.5 16H19M9 8h6M9 11h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </span>
+        <span><span class="brand-name">ENGLISH LAB</span><span class="brand-sub">Adaptive exam trainer</span></span>
+      </a>
+      <div class="top-actions">
+        <span class="mode-pill"><span class="mode-dot" aria-hidden="true"></span> Latihan level C3</span>
+        <button class="icon-button" id="reset-button" type="button" aria-label="Atur ulang latihan" title="Atur ulang latihan">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.64-6.36L3 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 3v5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section id="intro-screen" aria-labelledby="intro-title">
+      <div class="intro-hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> SMA · English proficiency practice</div>
+          <h1 id="intro-title">Latih penerapan grammar. Bukan sekadar hafalan.</h1>
+          <p>Kerjakan soal berbasis konteks, jelaskan alasanmu, lalu dapatkan evaluasi konsep dan remedial yang menargetkan kesalahanmu.</p>
+        </div>
+        <div class="hero-stats" aria-label="Ringkasan latihan">
+          <div class="hero-stat"><strong>24</strong><span>Soal utama</span></div>
+          <div class="hero-stat"><strong>06</strong><span>Indikator</span></div>
+          <div class="hero-stat"><strong>C3</strong><span>Applying</span></div>
+        </div>
+      </div>
+      <div class="intro-lower">
+        <section class="panel overview-panel" aria-labelledby="scope-title">
+          <p class="section-kicker">Peta kompetensi</p>
+          <h2 class="panel-title" id="scope-title">Enam indikator yang akan diuji</h2>
+          <div class="indicator-grid" id="intro-indicators">
+            <div class="indicator-tile"><span class="indicator-no">INDIKATOR 40</span><strong>Sentence arrangement</strong><small>Paragraf padu · 4 soal</small></div>
+            <div class="indicator-tile"><span class="indicator-no">INDIKATOR 41</span><strong>Present to past</strong><small>Perubahan tense · 4 soal</small></div>
+            <div class="indicator-tile"><span class="indicator-no">INDIKATOR 42</span><strong>Adverbs</strong><small>Jenis dan posisi · 4 soal</small></div>
+            <div class="indicator-tile"><span class="indicator-no">INDIKATOR 43</span><strong>Sentence transformation</strong><small>Struktur kalimat · 4 soal</small></div>
+            <div class="indicator-tile"><span class="indicator-no">INDIKATOR 44</span><strong>Suggestions</strong><small>Dialog dan fungsi · 4 soal</small></div>
+            <div class="indicator-tile"><span class="indicator-no">INDIKATOR 45</span><strong>Imperatives</strong><small>Instruksi dan larangan · 4 soal</small></div>
+          </div>
+        </section>
+        <section class="panel start-panel" aria-labelledby="start-title">
+          <div>
+            <p class="section-kicker">Sistem latihan</p>
+            <h2 class="panel-title" id="start-title">Satu soal dalam satu waktu</h2>
+            <p>Setiap soal meminta jawaban dan alasan singkat. Nilai konsep dipisahkan dari ketepatan jawaban agar tebakan tidak dianggap sebagai penguasaan. Remedial tidak menambah nilai utama.</p>
+          </div>
+          <div>
+            <button class="primary-button" id="start-button" type="button">Mulai latihan <span aria-hidden="true">→</span></button>
+            <div class="fine-print"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 4 6v5c0 5 3.4 8.7 8 10 4.6-1.3 8-5 8-10V6l-8-3Z" stroke="currentColor" stroke-width="1.7"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg> Progres tersimpan di browser perangkat ini.</div>
+            <div class="fine-print">Catatan: jawaban teks dinilai berdasarkan variasi jawaban yang disediakan.</div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section id="quiz-screen" class="hidden" aria-label="Area latihan">
+      <div class="quiz-layout">
+        <aside class="panel side-panel" aria-labelledby="skill-map-title">
+          <div class="side-heading"><h2 id="skill-map-title">Peta kompetensi</h2><span class="side-count" id="side-count">0 / 24</span></div>
+          <div class="skill-list" id="skill-list"></div>
+          <div class="side-note"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3a7 7 0 0 0-4 12.75c.7.48 1 1.05 1 1.75h6c0-.7.3-1.27 1-1.75A7 7 0 0 0 12 3Z" stroke="currentColor" stroke-width="1.7"/><path d="M9.5 21h5M9 18h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Perhatikan hubungan makna, bukan hanya bentuk kata. Sertakan alasan agar pemahaman konsep bisa dinilai.</span></div>
+        </aside>
+
+        <div class="quiz-main">
+          <section class="panel progress-panel" aria-label="Progres latihan">
+            <div class="progress-meta"><span class="progress-label" id="progress-label">SOAL 01 DARI 24</span><span class="progress-value" id="progress-value">0% selesai</span></div>
+            <div class="progress-track" role="progressbar" aria-label="Progres soal utama" aria-valuemin="0" aria-valuemax="24" aria-valuenow="0" id="main-progress"><div class="progress-fill" id="progress-fill"></div></div>
+          </section>
+
+          <article class="panel question-card" id="question-card">
+            <div class="question-head">
+              <div class="question-index"><strong id="question-number">SOAL 01</strong><span id="question-indicator">INDIKATOR 40</span></div>
+              <span class="difficulty" id="difficulty-pill">C3 · Menengah</span>
+            </div>
+            <div class="question-content">
+              <div class="topic-label" id="topic-label">Sentence arrangement</div>
+              <h2 class="question-title" id="question-title">Susun kalimat menjadi paragraf yang padu.</h2>
+              <p class="question-instruction" id="question-instruction"></p>
+              <div id="question-body"></div>
+              <form id="answer-form" novalidate>
+                <div id="answer-control"></div>
+                <div class="reason-box">
+                  <div class="reason-head"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z" stroke="currentColor" stroke-width="1.7"/><path d="M9.8 9a2.3 2.3 0 1 1 3.9 1.65c-.9.8-1.7 1.15-1.7 2.35M12 16.5v.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><label class="field-label" for="reason-input">Alasan / aturan yang kamu gunakan</label></div>
+                  <div class="field-hint">Tuliskan alasan singkat dalam Bahasa Indonesia atau Inggris. Sistem mencocokkan kata kunci konsep, bukan menilai uraian bebas seperti pemeriksa AI.</div>
+                  <textarea class="text-area" id="reason-input" name="reason" placeholder="Saya memilih jawaban ini karena..." required></textarea>
+                </div>
+                <p class="form-error" id="form-error" role="alert"></p>
+                <div class="question-footer">
+                  <span class="footer-note">Jawab berdasarkan konsep, bukan tebakan.</span>
+                  <button class="primary-button submit-button" type="submit">Periksa jawaban <span aria-hidden="true">→</span></button>
+                </div>
+              </form>
+            </div>
+          </article>
+
+          <section id="feedback-area" aria-live="polite" aria-atomic="true"></section>
+          <section id="remedial-area" aria-live="polite" aria-atomic="true"></section>
+        </div>
+      </div>
+    </section>
+
+    <section id="result-screen" class="hidden" aria-labelledby="result-title">
+      <div class="result-hero">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-line"></span> Laporan hasil latihan</div>
+          <h1 id="result-title">Latihan selesai.</h1>
+          <p id="result-subtitle">Berikut ringkasan ketepatan jawaban dan pemahaman konsep.</p>
+        </div>
+        <div class="score-orb" aria-label="Nilai akhir"><div><strong id="overall-score">0</strong><span>Nilai / 100</span></div></div>
+      </div>
+      <div class="result-columns">
+        <section class="panel result-panel" aria-labelledby="indicator-result-title">
+          <h2 id="indicator-result-title">Skor per indikator</h2>
+          <p>Setiap soal bernilai 4 poin: 2 poin ketepatan jawaban dan 2 poin alasan konsep.</p>
+          <div id="result-indicators"></div>
+        </section>
+        <section class="panel result-panel" aria-labelledby="analysis-title">
+          <h2 id="analysis-title">Analisis pemahaman</h2>
+          <p>Prioritas belajar ditentukan dari hasil enam indikator.</p>
+          <ul class="summary-list" id="result-analysis"></ul>
+        </section>
+      </div>
+      <div class="result-actions">
+        <button class="secondary-button" id="review-button" type="button">Tinjau ringkasan</button>
+        <button class="primary-button" id="restart-button" type="button">Ulangi latihan <span aria-hidden="true">↻</span></button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><span>ENGLISH LAB · C3 APPLICATION PRACTICE</span><span>Latihan berjalan secara lokal di browser.</span></footer>
+  <div id="announcer" class="sr-only" role="status" aria-live="polite"></div>
+
+  <script>
+    "use strict";
+
+    const STORAGE_KEY = "english-lab-c3-session-v1";
+    const INDICATORS = [
+      { id: 40, name: "Sentence arrangement", short: "Paragraf padu", focus: "Kalimat pembuka, hubungan antarkalimat, conjunction, dan kata rujukan." },
+      { id: 41, name: "Present to past tense", short: "Present → past", focus: "Simple past, regular/irregular verbs, did/did not, serta was/were." },
+      { id: 42, name: "Adverbs", short: "Adverb", focus: "Jenis adverb, fungsi makna, dan posisi adverb dalam kalimat." },
+      { id: 43, name: "Sentence transformation", short: "Transformasi kalimat", focus: "Auxiliary verbs, urutan subjek-kata kerja, serta bentuk negatif dan interogatif." },
+      { id: 44, name: "Suggestions", short: "Suggestion", focus: "Ungkapan saran, fungsi komunikatif, dan pola grammar setelah suggestion." },
+      { id: 45, name: "Imperatives", short: "Imperative", focus: "Base verb, larangan dengan don't, serta permintaan yang sopan." }
+    ];
+
+    const QUESTIONS = [
+      // INDICATOR 40 — SENTENCE ARRANGEMENT
+      {
+        indicator: 40, type: "order", title: "Susun kalimat menjadi paragraf yang padu.", instruction: "Baca keempat kalimat berikut. Tentukan urutan yang membentuk paragraf paling logis.",
+        context: "Ketik urutan huruf, contoh: B-C-A-D.",
+        sentences: [
+          ["A", "As a result, more students began using it after school."],
+          ["B", "The new community library had been almost empty during its first few weeks."],
+          ["C", "The librarian then introduced a weekly reading club and invited nearby schools to join."],
+          ["D", "This simple change made the place feel more welcoming to young visitors."]
+        ],
+        accepted: ["bcda"], answerLabel: "B → C → D → A",
+        reasonGroups: [["it", "this", "kata rujukan", "pronoun", "kata ganti", "rujukan"], ["urutan", "alur", "hubungan antarkalimat", "logis", "sebab akibat", "akibat"]],
+        reasonPrompt: "Perhatikan rujukan kata it dan this serta hubungan sebab-akibat.",
+        explanation: "Kalimat B memperkenalkan topik, yaitu perpustakaan yang sepi. Kalimat C menjelaskan tindakan pustakawan. Frasa “This simple change” pada D merujuk pada kegiatan klub baca di C. Kalimat A menjadi hasilnya; kata “it” merujuk kembali pada community library.",
+        optionAnalysis: [],
+        remedial: { type: "choice", prompt: "Pilih urutan paling padu untuk tiga kalimat berikut: (1) Therefore, the school moved the activity indoors. (2) Heavy rain started shortly before the ceremony. (3) The outdoor stage became too wet to use.", options: ["2-3-1", "1-2-3", "3-1-2", "2-1-3"], answer: "2-3-1", explanation: "Kejadian hujan (2) menyebabkan panggung basah (3), sehingga kegiatan dipindahkan (1). Therefore menandai akibat atau kesimpulan." }
+      },
+      {
+        indicator: 40, type: "choice", title: "Pilih susunan paragraf yang tepat.", instruction: "Pilih urutan yang menjaga hubungan sebab-akibat dan rujukan gagasan antarkalimat.",
+        sentences: [
+          ["A", "For this reason, the school decided to provide reusable bottles at a lower price."],
+          ["B", "The school had already encouraged students to bring reusable bottles from home."],
+          ["C", "The idea was not to punish students but to make the greener option easier to choose."],
+          ["D", "However, the number of plastic bottles on campus remained high."]
+        ],
+        options: [
+          ["A", "B-D-A-C"], ["B", "D-B-C-A"], ["C", "B-A-D-C"], ["D", "A-C-B-D"]
+        ], answer: "A", answerLabel: "B → D → A → C",
+        reasonGroups: [["however", "kontras", "tetapi", "namun"], ["for this reason", "sebab", "alasan", "akibat", "rujukan", "idea"]],
+        reasonPrompt: "Jelaskan fungsi however dan frasa for this reason.",
+        explanation: "B memperkenalkan kebiasaan siswa. D menunjukkan kontras: meskipun siswa membeli minuman kemasan, jumlah botol plastik tetap tinggi. Karena itulah (For this reason), sekolah menyediakan botol guna ulang dengan harga lebih rendah. C menutup dengan menjelaskan tujuan dari ide tersebut.",
+        optionAnalysis: ["B-D-A-C tepat: masalah diperkenalkan, dikontraskan, lalu diikuti solusi dan penjelasan tujuan.", "D-B-C-A kurang tepat karena However tidak memiliki pernyataan sebelumnya sebagai pembanding.", "B-A-D-C menempatkan solusi sebelum kalimat yang menjelaskan alasan langsungnya.", "A-C-B-D membuka paragraf dengan For this reason tanpa sebab yang sudah disebutkan."],
+        remedial: { type: "choice", prompt: "Kalimat mana yang paling tepat diletakkan setelah: “The town's river became polluted after several factories expanded their operations.”", options: ["As a result, local residents began organizing regular river clean-ups.", "However, the river is an important source of water.", "For example, the factories were built twenty years ago.", "In contrast, local residents enjoy walking near the river."], answer: "As a result, local residents began organizing regular river clean-ups.", explanation: "As a result menghubungkan masalah yang disebut sebelumnya dengan tindakan sebagai akibat atau respons terhadap masalah tersebut." }
+      },
+      {
+        indicator: 40, type: "order", title: "Bangun paragraf berdasarkan hubungan gagasan.", instruction: "Susun kalimat berikut. Perhatikan hubungan antara proses, hasil, dan kata rujukan.",
+        sentences: [
+          ["A", "She grouped her mistakes into grammar, vocabulary, and reading-comprehension problems."],
+          ["B", "Consequently, she could identify which topics needed more practice."],
+          ["C", "Maya started reviewing her test results instead of immediately memorizing new material."],
+          ["D", "This made her study sessions more focused." ]
+        ],
+        accepted: ["cabd"], answerLabel: "C → A → B → D",
+        reasonGroups: [["this", "consequently", "kata rujukan", "pronoun", "rujukan"], ["proses", "hasil", "akibat", "sebab", "urutan logis", "hubungan gagasan"]],
+        reasonPrompt: "Jelaskan apa yang dirujuk oleh this dan bagaimana consequently menghubungkan ide.",
+        explanation: "C menjadi pembuka karena memperkenalkan tindakan Maya. A menjelaskan cara ia mengelompokkan kesalahan. B menyatakan hasilnya, ditandai Consequently. D menyimpulkan bahwa proses tersebut membuat sesi belajar lebih terarah; “This” merujuk pada proses yang baru dijelaskan.",
+        optionAnalysis: [],
+        remedial: { type: "text", prompt: "Susun urutan tiga kalimat ini dalam bentuk angka: (1) This helped the team avoid repeating the same mistakes. (2) The coach reviewed the match recording with the players. (3) They discussed the moments when their defense became disorganized.", accepted: ["2-3-1", "231"], answer: "2 → 3 → 1", explanation: "Pelatih meninjau rekaman (2), lalu tim membahas momen tertentu (3). This pada kalimat 1 merujuk pada proses peninjauan dan diskusi tersebut." }
+      },
+      {
+        indicator: 40, type: "order", title: "Susun paragraf dengan pola masalah–tindakan–hasil.", instruction: "Tentukan susunan yang koheren. Jangan hanya mengandalkan penanda waktu; perhatikan rujukan dan hubungan maknanya.",
+        sentences: [
+          ["A", "These small changes reduced the amount of water the garden needed."],
+          ["B", "At first, volunteers watered every plant at the same time, even when the soil was still wet."],
+          ["C", "They later checked the soil before watering and collected rainwater in large containers."],
+          ["D", "Although the new routine required more attention, it prevented unnecessary water use."]
+        ],
+        accepted: ["bcad"], answerLabel: "B → C → A → D",
+        reasonGroups: [["these", "it", "kata rujukan", "pronoun", "rujukan"], ["although", "kontras", "hasil", "dampak", "hubungan gagasan", "urutan"]],
+        reasonPrompt: "Perhatikan rujukan these dan it, serta fungsi although.",
+        explanation: "B memperkenalkan kebiasaan lama yang boros. C memperkenalkan dua perubahan. A menyatakan dampak langsung dari perubahan tersebut. D menjadi penutup yang memberi penilaian: rutinitas baru memang memerlukan perhatian, tetapi mencegah pemborosan air.",
+        optionAnalysis: [],
+        remedial: { type: "choice", prompt: "Kalimat penutup yang paling logis setelah “The students created a shared online document to collect their research findings.” adalah …", options: ["As a result, every group member could review and update the same information.", "Nevertheless, research can involve different academic subjects.", "Before that, the students had lunch in the cafeteria.", "For instance, the classroom has twenty desks."], answer: "As a result, every group member could review and update the same information.", explanation: "Kalimat penutup yang baik menunjukkan hasil dari tindakan yang sudah diperkenalkan. As a result menandai konsekuensi logis." }
+      },
+
+      // INDICATOR 41 — PRESENT TO PAST
+      {
+        indicator: 41, type: "text", title: "Ubah kalimat present tense menjadi past tense.", instruction: "Ubah kalimat berikut menjadi Simple Past untuk satu kejadian yang berlangsung kemarin. Pertahankan makna utamanya.",
+        prompt: "The school library opens at 7 a.m. on weekdays.", placeholder: "Tulis kalimat dalam Simple Past...",
+        accepted: ["the school library opened at 7 am yesterday", "yesterday the school library opened at 7 am", "the school library opened yesterday at 7 am"], answerLabel: "The school library opened at 7 a.m. yesterday.",
+        reasonGroups: [["simple past", "past", "lampau", "verb 2", "bentuk kedua", "v2"], ["regular", "-ed", "ed", "opened", "kata kerja beraturan"]],
+        reasonPrompt: "Jelaskan perubahan open menjadi bentuk lampau dan fungsi yesterday.",
+        explanation: "Untuk satu kejadian yang sudah selesai di masa lalu, gunakan Simple Past. Open adalah regular verb, sehingga bentuk lampau menjadi opened. Penanda yesterday memperjelas waktu lampau.",
+        optionAnalysis: [],
+        remedial: { type: "text", prompt: "Ubah kalimat ini ke Simple Past dengan penanda last night: “The museum closes at 5 p.m.”", accepted: ["the museum closed at 5 pm last night", "last night the museum closed at 5 pm", "the museum closed last night at 5 pm"], answer: "The museum closed at 5 p.m. last night.", explanation: "Close adalah regular verb: close → closed. Untuk kejadian yang sudah selesai last night, gunakan bentuk lampau closed." }
+      },
+      {
+        indicator: 41, type: "choice", title: "Pilih bentuk negatif Simple Past yang benar.", instruction: "Pilih perubahan paling tepat. Perhatikan penggunaan auxiliary dan bentuk kata kerja utama.",
+        prompt: "Present: “Rina doesn't bring her laptop to class.”\nTime reference: “last Monday”",
+        options: [
+          ["A", "Rina didn't brought her laptop to class last Monday."],
+          ["B", "Rina doesn't bring her laptop to class last Monday."],
+          ["C", "Rina didn't bring her laptop to class last Monday."],
+          ["D", "Rina wasn't bring her laptop to class last Monday."]
+        ], answer: "C", answerLabel: "Rina didn't bring her laptop to class last Monday.",
+        reasonGroups: [["did not", "didn't", "did", "auxiliary", "kata bantu"], ["base form", "verb 1", "bentuk dasar", "bring", "tidak pakai verb 2"]],
+        reasonPrompt: "Jelaskan mengapa setelah didn't kata kerja kembali ke bentuk dasar.",
+        explanation: "Bentuk negatif Simple Past memakai did not/didn't + base verb. Karena penanda waktu adalah last Monday, gunakan didn't. Setelah did, kata kerja utama tetap bentuk dasar: bring, bukan brought.",
+        optionAnalysis: ["A salah: didn't sudah menandai past, sehingga kata kerja tidak boleh menjadi brought.", "B salah: doesn't adalah auxiliary untuk Simple Present, bukan Simple Past.", "C benar: didn't + bring (base form).", "D salah: was not tidak digunakan dengan kata kerja utama bring dalam pola ini."],
+        remedial: { type: "choice", prompt: "Pilih bentuk negatif yang benar: “They ___ (not / see) the announcement yesterday.”", options: ["They didn't saw the announcement yesterday.", "They didn't see the announcement yesterday.", "They don't see the announcement yesterday.", "They weren't see the announcement yesterday."], answer: "They didn't see the announcement yesterday.", explanation: "Gunakan didn't + base verb. See tetap see setelah didn't, bukan saw." }
+      },
+      {
+        indicator: 41, type: "text", title: "Ubah pertanyaan menjadi Simple Past.", instruction: "Tulis ulang pertanyaan berikut agar menanyakan kejadian pada pelajaran kemarin. Pertahankan bentuk interogatif.",
+        prompt: "Do the students understand the instructions?",
+        placeholder: "Tulis pertanyaan dalam Simple Past...",
+        accepted: ["did the students understand the instructions during yesterdays lesson", "did the students understand the instructions in yesterdays lesson", "did the students understand the instructions yesterday"], answerLabel: "Did the students understand the instructions during yesterday's lesson?",
+        reasonGroups: [["did", "auxiliary", "kata bantu"], ["base form", "verb 1", "bentuk dasar", "understand", "tidak berubah", "bentuk pertama"]],
+        reasonPrompt: "Jelaskan posisi did dan bentuk kata kerja setelahnya.",
+        explanation: "Pertanyaan Simple Past memakai pola Did + subject + base verb + ...? Setelah auxiliary did, kata kerja utama kembali ke bentuk dasar. Karena itu, bukan “Did the students understood ...?”.",
+        optionAnalysis: [],
+        remedial: { type: "text", prompt: "Ubah pertanyaan ini ke Simple Past: “Does Amir take the bus to school?” Gunakan penanda yesterday.", accepted: ["did amir take the bus to school yesterday", "did amir take the bus to school"], answer: "Did Amir take the bus to school yesterday?", explanation: "Does berubah menjadi Did, lalu takes/take kembali ke base verb take." }
+      },
+      {
+        indicator: 41, type: "text", title: "Terapkan was/were dan irregular verb dalam Simple Past.", instruction: "Ubah kedua klausa menjadi Simple Past dengan penanda waktu yesterday. Perhatikan subjek jamak dan kata kerja tidak beraturan.",
+        prompt: "The volunteers are ready for the event, and they take the bus to the venue.", placeholder: "Tulis kedua klausa dalam Simple Past...",
+        accepted: ["the volunteers were ready for the event and they took the bus to the venue yesterday", "yesterday the volunteers were ready for the event and they took the bus to the venue"], answerLabel: "The volunteers were ready for the event, and they took the bus to the venue yesterday.",
+        reasonGroups: [["were", "was", "to be", "be verb"], ["plural", "jamak", "volunteers", "they", "subjek jamak"], ["irregular", "tidak beraturan", "take became took", "take took", "verb 2", "took"]],
+        reasonPrompt: "Jelaskan mengapa digunakan were dan bagaimana take berubah menjadi took.",
+        explanation: "Volunteers adalah subjek jamak, sehingga are berubah menjadi were. Take merupakan irregular verb; bentuk past-nya adalah took, bukan taked. Penanda yesterday menunjukkan kedua kejadian terjadi di masa lalu.",
+        optionAnalysis: [],
+        remedial: { type: "choice", prompt: "Lengkapi kalimat: “The two classrooms ___ clean after the students finished their work.”", options: ["was", "were", "is", "are"], answer: "were", explanation: "The two classrooms adalah subjek jamak. Dalam Simple Past, subjek jamak memakai were." }
+      },
+
+      // INDICATOR 42 — ADVERBS
+      {
+        indicator: 42, type: "choice", title: "Pilih adverb yang sesuai dengan konteks.", instruction: "Lengkapi kalimat dengan kata yang menjelaskan bagaimana pembicara menyampaikan aturan.",
+        prompt: "The speaker explained the safety rules ___ so every participant could follow them.",
+        options: [["A", "clear"], ["B", "clearly"], ["C", "clarity"], ["D", "clearness"]], answer: "B", answerLabel: "clearly",
+        reasonGroups: [["adverb", "kata keterangan"], ["manner", "cara", "how", "bagaimana", "verb", "explained"]],
+        reasonPrompt: "Jelaskan kata apa yang diterangkan clearly dan mengapa bentuknya adverb.",
+        explanation: "Clearly adalah adverb of manner. Kata ini menjelaskan bagaimana pembicara melakukan tindakan explained. Clear merupakan adjective, sedangkan clarity dan clearness adalah noun.",
+        optionAnalysis: ["A clear adalah adjective, bukan bentuk yang tepat untuk menerangkan explained.", "B clearly adalah adverb yang menjelaskan cara menjelaskan.", "C clarity adalah noun yang berarti kejelasan.", "D clearness adalah noun, bukan adverb of manner."],
+        remedial: { type: "choice", prompt: "Pilih kata yang tepat: “The athlete completed the final lap ___.”", options: ["quick", "quickly", "quickness", "quicker"], answer: "quickly", explanation: "Quickly menjelaskan bagaimana atlet menyelesaikan putaran. Kata yang menerangkan verb completed adalah adverb." }
+      },
+      {
+        indicator: 42, type: "text", title: "Tempatkan adverb of frequency dengan tepat.", instruction: "Lengkapi bagian kosong dengan adverb yang menunjukkan kegiatan itu dilakukan setiap pagi. Gunakan satu kata.",
+        prompt: "My brother ___ checks the bus schedule before leaving home; he does it every single morning.",
+        placeholder: "Tulis satu adverb...", accepted: ["always"], answerLabel: "always",
+        reasonGroups: [["frequency", "frekuensi", "seberapa sering", "every day", "setiap hari", "every morning"], ["before main verb", "sebelum verb", "sebelum kata kerja", "posisi", "checks"]],
+        reasonPrompt: "Jelaskan makna adverb tersebut dan posisinya terhadap kata kerja utama.",
+        explanation: "Always berarti selalu dan termasuk adverb of frequency. Untuk kata kerja utama seperti checks, adverb of frequency umumnya ditempatkan sebelum verb: subject + always + verb.",
+        optionAnalysis: [],
+        remedial: { type: "choice", prompt: "Pilih posisi yang benar untuk usually: “Nadia ___ walks to school.”", options: ["Nadia walks usually to school.", "Nadia usually walks to school.", "Usually Nadia walks to school every usually.", "Nadia walks to usually school."], answer: "Nadia usually walks to school.", explanation: "Adverb of frequency biasanya diletakkan sebelum main verb: Nadia usually walks." }
+      },
+      {
+        indicator: 42, type: "choice", title: "Gunakan adverb of degree sesuai makna kalimat.", instruction: "Pilih adverb yang menunjukkan tingkat panas berlebihan sehingga sup belum aman untuk dimakan.",
+        prompt: "The soup was ___ hot for the children to eat safely.",
+        options: [["A", "too"], ["B", "enough"], ["C", "many"], ["D", "such"]], answer: "A", answerLabel: "too",
+        reasonGroups: [["degree", "tingkat", "adverb of degree", "kata keterangan tingkat"], ["berlebihan", "terlalu", "excessive", "too ... to", "too hot"]],
+        reasonPrompt: "Jelaskan bagaimana too memengaruhi makna adjective hot.",
+        explanation: "Too adalah adverb of degree yang berarti terlalu. Pola too + adjective + for someone + to-infinitive menunjukkan tingkat yang berlebihan untuk dilakukan: too hot for the children to eat.",
+        optionAnalysis: ["A too tepat untuk menunjukkan tingkat yang berlebihan.", "B enough biasanya muncul setelah adjective (hot enough) atau sebelum noun.", "C many digunakan dengan countable plural nouns, bukan adjective hot.", "D such biasanya diikuti noun phrase, misalnya such a hot soup, bukan such hot."],
+        remedial: { type: "choice", prompt: "Pilih adverb yang tepat: “The box is ___ heavy for one person to lift.”", options: ["too", "many", "such as", "enough of"], answer: "too", explanation: "Too + adjective + for someone + to verb menyatakan bahwa sesuatu terlalu berat untuk dilakukan seseorang." }
+      },
+      {
+        indicator: 42, type: "choice", title: "Bedakan adverb of place dan adverb of time.", instruction: "Perhatikan kata outside dan yesterday dalam kalimat. Pilih klasifikasi yang tepat untuk kedua kata tersebut secara berurutan.",
+        prompt: "The receptionist asked visitors to wait outside yesterday while their names were being checked.",
+        options: [["A", "outside = adverb of place; yesterday = adverb of time"], ["B", "outside = adverb of manner; yesterday = adverb of place"], ["C", "outside = adverb of time; yesterday = adverb of degree"], ["D", "outside = adverb of degree; yesterday = adverb of frequency"]], answer: "A", answerLabel: "outside = adverb of place; yesterday = adverb of time",
+        reasonGroups: [["place", "tempat", "lokasi", "where", "di mana"], ["time", "waktu", "when", "kapan"]],
+        reasonPrompt: "Jelaskan pertanyaan yang dijawab outside dan yesterday.",
+        explanation: "Outside menjawab where (di mana) dan termasuk adverb of place. Yesterday menjawab when (kapan) dan termasuk adverb of time. Jenis adverb dikenali dari informasi yang diberikan dalam kalimat, bukan hanya dari akhiran katanya.",
+        optionAnalysis: ["A benar: outside menyatakan lokasi, sedangkan yesterday menyatakan waktu.", "B salah: outside tidak menjelaskan cara tindakan dilakukan.", "C salah: yesterday bukan adverb of degree dan outside bukan waktu.", "D salah: outside dan yesterday tidak menyatakan tingkat atau frekuensi."],
+        remedial: { type: "choice", prompt: "Dalam kalimat “The children played nearby after lunch,” kata nearby termasuk adverb of …", options: ["manner", "frequency", "place", "degree"], answer: "place", explanation: "Nearby menunjukkan lokasi anak-anak bermain, sehingga termasuk adverb of place." }
+      },
+
+      // INDICATOR 43 — SENTENCE TRANSFORMATION
+      {
+        indicator: 43, type: "text", title: "Ubah kalimat positif menjadi negatif.", instruction: "Ubah ke bentuk negatif Simple Present. Gunakan pola does not dan pertahankan kata kerja utama dalam base form.",
+        prompt: "Dina submits her assignments online.", placeholder: "Tulis bentuk negatif...",
+        accepted: ["dina does not submit her assignments online", "dina doesnt submit her assignments online"], answerLabel: "Dina does not submit her assignments online.",
+        reasonGroups: [["does not", "doesn't", "doesnt", "does"], ["base form", "verb 1", "bentuk dasar", "submit", "tidak pakai s", "tanpa s"]],
+        reasonPrompt: "Jelaskan fungsi does not dan perubahan submits menjadi submit.",
+        explanation: "Untuk subjek orang ketiga tunggal dalam Simple Present, bentuk negatif memakai does not/doesn't + base verb. Penanda -s pada submits dihilangkan karena auxiliary does sudah membawa penanda orang ketiga tunggal.",
+        optionAnalysis: [],
+        remedial: { type: "text", prompt: "Ubah ke bentuk negatif Simple Present: “Arman watches the evening news.”", accepted: ["arman does not watch the evening news", "arman doesnt watch the evening news"], answer: "Arman does not watch the evening news.", explanation: "Arman = he, jadi gunakan does not. Setelah does not, watches kembali menjadi watch." }
+      },
+      {
+        indicator: 43, type: "text", title: "Ubah pernyataan menjadi pertanyaan Simple Past.", instruction: "Bentuk pertanyaan yes/no menggunakan auxiliary did. Pastikan urutan kata dan bentuk verb benar.",
+        prompt: "The team completed the project before Friday.", placeholder: "Tulis pertanyaan Simple Past...",
+        accepted: ["did the team complete the project before friday"], answerLabel: "Did the team complete the project before Friday?",
+        reasonGroups: [["did", "auxiliary", "kata bantu"], ["base form", "verb 1", "bentuk dasar", "complete", "completed kembali", "kata kerja bentuk pertama"]],
+        reasonPrompt: "Jelaskan perubahan completed menjadi complete ketika did digunakan.",
+        explanation: "Pola pertanyaan Simple Past adalah Did + subject + base verb + object/complement? Karena did sudah menunjukkan waktu lampau, completed berubah menjadi bentuk dasar complete.",
+        optionAnalysis: [],
+        remedial: { type: "choice", prompt: "Pilih pertanyaan yang benar dari kalimat “Mira sent the email.”", options: ["Did Mira sent the email?", "Does Mira send the email?", "Did Mira send the email?", "Was Mira send the email?"], answer: "Did Mira send the email?", explanation: "Pertanyaan Simple Past memakai Did + subject + base verb. Sent kembali menjadi send." }
+      },
+      {
+        indicator: 43, type: "choice", title: "Ubah kalimat present continuous menjadi interogatif.", instruction: "Pilih bentuk pertanyaan yes/no yang tepat. Perhatikan posisi to be dan subject.",
+        prompt: "Statement: “The students are preparing a presentation.”",
+        options: [
+          ["A", "Do the students are preparing a presentation?"],
+          ["B", "Are the students preparing a presentation?"],
+          ["C", "Are preparing the students a presentation?"],
+          ["D", "Did the students preparing a presentation?"]
+        ], answer: "B", answerLabel: "Are the students preparing a presentation?",
+        reasonGroups: [["are", "to be", "auxiliary", "kata bantu"], ["before subject", "sebelum subjek", "inversion", "dibalik", "urutan", "posisi"]],
+        reasonPrompt: "Jelaskan posisi are ketika present continuous diubah menjadi pertanyaan.",
+        explanation: "Pada present continuous, auxiliary be (am/is/are) dipindahkan ke depan subject untuk membentuk pertanyaan: Are + subject + verb-ing? Kata kerja preparing tetap berbentuk -ing.",
+        optionAnalysis: ["A salah: do tidak digunakan bersama are dalam struktur ini.", "B benar: are diletakkan sebelum subject the students.", "C salah: urutan subject dan verb menjadi tidak tepat.", "D salah: did tidak dapat diikuti langsung oleh verb-ing dalam pola tersebut."],
+        remedial: { type: "text", prompt: "Ubah menjadi pertanyaan present continuous: “Your parents are waiting outside.”", accepted: ["are your parents waiting outside"], answer: "Are your parents waiting outside?", explanation: "Pindahkan are ke depan subject your parents. Verb waiting tetap berbentuk -ing." }
+      },
+      {
+        indicator: 43, type: "text", title: "Ubah kalimat modal menjadi bentuk negatif.", instruction: "Ubah kalimat berikut menjadi negatif dengan menambahkan not setelah modal must. Jangan mengubah base verb.",
+        prompt: "Visitors must leave their bags at the front desk.", placeholder: "Tulis bentuk negatif...",
+        accepted: ["visitors must not leave their bags at the front desk", "visitors mustnt leave their bags at the front desk"], answerLabel: "Visitors must not leave their bags at the front desk.",
+        reasonGroups: [["must not", "mustn't", "modal", "modal verb"], ["base form", "verb 1", "bentuk dasar", "leave", "tidak berubah"]],
+        reasonPrompt: "Jelaskan posisi not terhadap must dan bentuk kata kerja setelahnya.",
+        explanation: "Kalimat negatif dengan modal dibentuk dengan modal + not + base verb. Must menjadi must not, sedangkan leave tetap dalam bentuk dasar. Tidak perlu menambahkan do/does/did.",
+        optionAnalysis: [],
+        remedial: { type: "choice", prompt: "Pilih bentuk negatif yang benar: “You can park here.”", options: ["You do not can park here.", "You cannot park here.", "You can to not park here.", "You not can park here."], answer: "You cannot park here.", explanation: "Modal langsung diikuti not untuk bentuk negatif: can not/cannot. Tidak perlu auxiliary do." }
+      },
+
+      // INDICATOR 44 — SUGGESTIONS
+      {
+        indicator: 44, type: "choice", title: "Lengkapi dialog dengan suggestion yang sesuai.", instruction: "Pilih respons yang memberikan saran praktis dan sesuai dengan masalah yang disampaikan.",
+        prompt: "A: “I keep forgetting new vocabulary before tests.”\nB: “___ review a few words every day instead of learning everything at once?”",
+        options: [
+          ["A", "Why don't you"], ["B", "Would you like me to"], ["C", "Could you please"], ["D", "You must to"]
+        ], answer: "A", answerLabel: "Why don't you review a few words every day ...?",
+        reasonGroups: [["suggestion", "saran", "advice", "solusi"], ["why don't", "why dont", "base verb", "verb 1", "review", "tanpa to"]],
+        reasonPrompt: "Jelaskan fungsi Why don't you dan bentuk verb setelahnya.",
+        explanation: "Why don't you + base verb adalah ungkapan untuk memberi saran. Review digunakan dalam bentuk dasar. Would you like me to biasanya menawarkan bantuan; Could you please adalah permintaan; You must to tidak gramatikal.",
+        optionAnalysis: ["A benar: Why don't you + base verb dipakai untuk memberi saran.", "B merupakan offer, yaitu menawarkan bantuan, bukan menyarankan tindakan yang dilakukan lawan bicara.", "C adalah request, yaitu meminta lawan bicara melakukan sesuatu.", "D salah secara grammar; setelah must gunakan base verb tanpa to."],
+        remedial: { type: "choice", prompt: "Temanmu ingin memperbaiki pelafalan bahasa Inggris. Pilih saran yang tepat.", options: ["Why don't you practise reading aloud for ten minutes a day?", "Would you like me to borrow your dictionary?", "Can you pronounce this word for me?", "You must to speak louder."], answer: "Why don't you practise reading aloud for ten minutes a day?", explanation: "Why don't you + base verb menyampaikan saran. Practise adalah base verb." }
+      },
+      {
+        indicator: 44, type: "text", title: "Lengkapi suggestion dengan bentuk verb yang tepat.", instruction: "Isi bagian kosong menggunakan ungkapan suggestion yang sesuai. Gunakan dua kata pertama: How about ...", 
+        prompt: "A: “I want to practise speaking English, but I feel nervous in large groups.”\nB: “___ starting with a small conversation group after class?”",
+        placeholder: "Tulis dua kata yang hilang...", accepted: ["how about"], answerLabel: "How about starting with a small conversation group after class?",
+        reasonGroups: [["how about", "what about"], ["gerund", "verb ing", "-ing", "starting", "kata kerja ing"]],
+        reasonPrompt: "Jelaskan bentuk kata kerja yang mengikuti How about.",
+        explanation: "How about + gerund (verb-ing) digunakan untuk mengajukan saran. Karena itu, bentuknya How about starting ..., bukan How about start ... atau How about to start ... .",
+        optionAnalysis: [],
+        remedial: { type: "choice", prompt: "Pilih pelengkap yang benar: “What about ___ the teacher for extra practice?”", options: ["ask", "asking", "to ask", "asked"], answer: "asking", explanation: "What about, seperti How about, diikuti gerund (verb-ing): What about asking ...?" }
+      },
+      {
+        indicator: 44, type: "choice", title: "Pilih respons yang benar-benar berupa saran.", instruction: "Perhatikan masalah pembicara dan bedakan suggestion dari offer, request, atau command.",
+        prompt: "A: “The classroom is noisy, and I can't focus on my assignment.”\nB: “___”",
+        options: [
+          ["A", "Would you like me to close the window?"],
+          ["B", "You could move to the library for an hour."],
+          ["C", "Could you stop talking, please?"],
+          ["D", "Stop complaining about the noise."]
+        ], answer: "B", answerLabel: "You could move to the library for an hour.",
+        reasonGroups: [["suggestion", "saran", "advice", "solusi"], ["could", "you could", "pilihan", "alternatif"]],
+        reasonPrompt: "Jelaskan mengapa You could termasuk saran, bukan tawaran atau permintaan.",
+        explanation: "You could + base verb menawarkan alternatif yang dapat dilakukan pembicara. Ini merupakan suggestion. Would you like me to ... adalah offer; Could you ... adalah request; Stop ... adalah command.",
+        optionAnalysis: ["A adalah offer karena penutur menawarkan diri untuk melakukan sesuatu.", "B adalah suggestion karena memberikan alternatif tindakan kepada lawan bicara.", "C adalah request karena meminta lawan bicara melakukan sesuatu.", "D adalah command dan terdengar memerintah."],
+        remedial: { type: "choice", prompt: "Temanmu tidak tahu cara mengatur waktu belajar. Pilih kalimat suggestion.", options: ["I can make a timetable for you if you want.", "You should divide your study time into shorter sessions.", "Could you lend me your planner?", "Do not waste your time."], answer: "You should divide your study time into shorter sessions.", explanation: "You should + base verb memberikan saran tentang tindakan yang sebaiknya dilakukan." }
+      },
+      {
+        indicator: 44, type: "choice", title: "Gunakan Shall we untuk mengusulkan kegiatan bersama.", instruction: "Pilih ungkapan yang secara alami mengajak pembicara dan lawan bicara melakukan kegiatan bersama.",
+        prompt: "A: “We have finished planning the school fair, but we haven't decided when to discuss the budget.”\nB: “___ meet tomorrow after class to review it?”",
+        options: [["A", "Shall we"], ["B", "Would you like me"], ["C", "Do you mind"], ["D", "You should to"]], answer: "A", answerLabel: "Shall we meet tomorrow after class to review it?",
+        reasonGroups: [["shall we", "suggestion", "saran", "ajak", "mengajak"], ["base verb", "verb 1", "meet", "bentuk dasar"]],
+        reasonPrompt: "Jelaskan fungsi Shall we dan bentuk verb setelahnya.",
+        explanation: "Shall we + base verb digunakan untuk mengajukan usulan atau ajakan bersama. Meet adalah base verb. Would you like me ... menawarkan tindakan diri sendiri; Do you mind ... meminta izin; You should to tidak gramatikal karena should diikuti base verb tanpa to.",
+        optionAnalysis: ["A benar: Shall we meet? mengusulkan kegiatan bersama.", "B membutuhkan pola Would you like me to ... dan merupakan offer.", "C membutuhkan gerund atau klausa dan biasanya digunakan untuk meminta izin.", "D salah: setelah should, gunakan base verb tanpa to."],
+        remedial: { type: "choice", prompt: "Lengkapi ajakan: “___ go over the instructions together before the activity starts?”", options: ["Shall we", "Would you like me", "Could you please", "How about we to"], answer: "Shall we", explanation: "Shall we + base verb membentuk ajakan bersama: Shall we go over ...?" }
+      },
+
+      // INDICATOR 45 — IMPERATIVES
+      {
+        indicator: 45, type: "text", title: "Terjemahkan menjadi imperative yang sopan.", instruction: "Terjemahkan instruksi bahasa Indonesia berikut ke bahasa Inggris. Gunakan please dan base verb.",
+        prompt: "“Silakan letakkan formulir yang sudah diisi di meja depan.”",
+        placeholder: "Write the imperative sentence in English...",
+        accepted: ["please put the completed form on the front desk", "please place the completed form on the front desk", "please put the filled out form on the front desk", "please place the filled out form on the front desk"], answerLabel: "Please put/place the completed form on the front desk.",
+        reasonGroups: [["please", "sopan", "polite", "permintaan"], ["base verb", "verb 1", "bentuk dasar", "put", "place", "tanpa subject"]],
+        reasonPrompt: "Jelaskan mengapa imperative menggunakan base verb dan bagaimana please mengubah nada kalimat.",
+        explanation: "Imperative biasanya dimulai langsung dengan base verb dan tidak menyebut subject you. Please ditambahkan untuk membuat instruksi atau permintaan terdengar lebih sopan. Put dan place sama-sama sesuai untuk konteks ini.",
+        optionAnalysis: [],
+        remedial: { type: "text", prompt: "Ubah ke imperative sopan: “Silakan isi nama lengkap Anda pada bagian atas formulir.”", accepted: ["please write your full name at the top of the form", "please fill in your full name at the top of the form"], answer: "Please write your full name at the top of the form.", explanation: "Gunakan please + base verb (write/fill in). Subject you tidak perlu ditulis dalam imperative." }
+      },
+      {
+        indicator: 45, type: "text", title: "Terjemahkan larangan menjadi negative imperative.", instruction: "Terjemahkan kalimat berikut sebagai larangan. Gunakan Don't atau Do not + base verb.",
+        prompt: "“Jangan menyalakan komputer sebelum guru memberi izin.”",
+        placeholder: "Write the negative imperative...",
+        accepted: ["dont turn on the computer before the teacher gives permission", "do not turn on the computer before the teacher gives permission", "dont switch on the computer before the teacher gives permission", "do not switch on the computer before the teacher gives permission"], answerLabel: "Don't turn on the computer before the teacher gives permission.",
+        reasonGroups: [["dont", "do not", "negative imperative", "larangan", "prohibition"], ["base verb", "verb 1", "bentuk dasar", "turn", "switch"]],
+        reasonPrompt: "Jelaskan pola larangan dan bentuk kata kerja setelah Don't.",
+        explanation: "Larangan menggunakan Don't/Do not + base verb. Setelah Don't, gunakan turn atau switch, bukan turned/turning. Klausa before the teacher gives permission menjelaskan batas waktu larangan.",
+        optionAnalysis: [],
+        remedial: { type: "choice", prompt: "Pilih negative imperative yang benar untuk larangan menyentuh alat laboratorium.", options: ["Not touch the laboratory equipment.", "Don't touch the laboratory equipment.", "Doesn't touch the laboratory equipment.", "Didn't touched the laboratory equipment."], answer: "Don't touch the laboratory equipment.", explanation: "Negative imperative memakai Don't + base verb: Don't touch." }
+      },
+      {
+        indicator: 45, type: "text", title: "Ubah instruksi menjadi imperative yang jelas.", instruction: "Terjemahkan ke dalam bahasa Inggris sebagai instruksi langsung. Pertahankan urutan tindakan dan gunakan adverb yang sesuai.",
+        prompt: "“Bacalah petunjuk dengan saksama sebelum mengisi formulir.”",
+        placeholder: "Write the imperative instruction...",
+        accepted: ["read the instructions carefully before filling in the form", "read the directions carefully before filling in the form", "read the instructions carefully before filling out the form", "read the directions carefully before filling out the form"], answerLabel: "Read the instructions carefully before filling in/out the form.",
+        reasonGroups: [["read", "base verb", "verb 1", "bentuk dasar", "imperative"], ["carefully", "adverb", "kata keterangan", "manner", "cara"]],
+        reasonPrompt: "Jelaskan base verb pada imperative dan fungsi carefully.",
+        explanation: "Read adalah base verb untuk imperative. Carefully merupakan adverb of manner yang menjelaskan bagaimana petunjuk harus dibaca. Filling in dan filling out sama-sama dapat digunakan untuk mengisi formulir.",
+        optionAnalysis: [],
+        remedial: { type: "text", prompt: "Terjemahkan sebagai imperative: “Periksa jawaban Anda dengan teliti sebelum mengumpulkan lembar ujian.”", accepted: ["check your answers carefully before submitting the exam paper", "check your answers carefully before handing in the exam paper", "check your answers carefully before submitting the test paper"], answer: "Check your answers carefully before submitting the exam paper.", explanation: "Check menjadi base verb di awal imperative. Carefully adalah adverb of manner. Subject you tidak perlu ditulis sebagai subjek terpisah." }
+      },
+      {
+        indicator: 45, type: "text", title: "Terjemahkan permintaan larangan secara sopan.", instruction: "Terjemahkan dengan imperative yang tetap sopan. Gunakan please dan bentuk negatif yang benar.",
+        prompt: "“Tolong jangan tinggalkan sampah di ruang kelas.”",
+        placeholder: "Write a polite negative imperative...",
+        accepted: ["please do not leave litter in the classroom", "please dont leave litter in the classroom", "please do not leave rubbish in the classroom", "please dont leave rubbish in the classroom", "dont leave any litter in the classroom please", "do not leave any rubbish in the classroom please"], answerLabel: "Please do not leave litter/rubbish in the classroom.",
+        reasonGroups: [["please", "sopan", "polite", "permintaan"], ["do not", "dont", "negative imperative", "larangan"], ["base verb", "verb 1", "bentuk dasar", "leave"]],
+        reasonPrompt: "Jelaskan bagaimana please dan do not membentuk permintaan larangan yang sopan.",
+        explanation: "Please membuat permintaan terdengar sopan. Do not/don't membentuk larangan dan harus diikuti base verb leave. Subject you tidak perlu dituliskan. Litter dan rubbish dapat digunakan untuk menyebut sampah.",
+        optionAnalysis: [],
+        remedial: { type: "choice", prompt: "Pilih kalimat imperative yang sopan untuk meminta seseorang tidak berbicara selama presentasi.", options: ["Please don't talk during the presentation.", "Please doesn't talk during the presentation.", "You not talk during the presentation.", "Please didn't talked during the presentation."], answer: "Please don't talk during the presentation.", explanation: "Please + don't + base verb menyampaikan larangan secara lebih sopan. Talk tetap dalam bentuk dasar." }
+      }
+    ];
+
+    const $ = (id) => document.getElementById(id);
+    const totalQuestions = QUESTIONS.length;
+    const MAX_POINTS = totalQuestions * 4;
+
+    function freshState() {
+      return { version: 1, stage: "intro", index: 0, records: [], pendingReview: null, remedialResult: null };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return freshState();
+        const parsed = JSON.parse(raw);
+        if (parsed.version !== 1 || !Array.isArray(parsed.records) || parsed.records.length > totalQuestions) return freshState();
+        const allowedStages = ["intro", "question", "feedback", "remedial", "remedialFeedback", "results"];
+        if (!allowedStages.includes(parsed.stage)) return freshState();
+        return { ...freshState(), ...parsed };
+      } catch (error) {
+        return freshState();
+      }
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+      catch (error) { /* Private browsing or storage limits do not block the session. */ }
+    }
+
+    function escapeHTML(value) {
+      return String(value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
+    }
+
+    function normalize(value) {
+      return String(value || "")
+        .toLowerCase()
+        .replace(/&/g, " and ")
+        .replace(/[’‘`]/g, "'")
+        .replace(/[^a-z0-9]+/g, " ")
+        .trim()
+        .replace(/\s+/g, " ");
+    }
+
+    function answerIsCorrect(question, rawAnswer) {
+      const submitted = normalize(rawAnswer);
+      if (!submitted) return false;
+      if (question.type === "choice") return String(rawAnswer) === String(question.answer);
+      if (question.type === "order") {
+        const compact = String(rawAnswer).toLowerCase().replace(/[^a-z]/g, "");
+        return (question.accepted || []).some((accepted) => String(accepted).toLowerCase().replace(/[^a-z]/g, "") === compact);
+      }
+      return (question.accepted || []).some((accepted) => normalize(accepted) === submitted);
+    }
+
+    function reasonIsSound(question, rawReason) {
+      const reason = normalize(rawReason);
+      if (!reason) return false;
+      const groups = question.reasonGroups || [];
+      if (!groups.length) return true;
+      return groups.every((group) => group.some((phrase) => reason.includes(normalize(phrase))));
+    }
+
+    function announce(message) {
+      $("announcer").textContent = "";
+      window.setTimeout(() => { $("announcer").textContent = message; }, 30);
+    }
+
+    function showScreen(name) {
+      $("intro-screen").classList.toggle("hidden", name !== "intro");
+      $("quiz-screen").classList.toggle("hidden", name !== "quiz");
+      $("result-screen").classList.toggle("hidden", name !== "results");
+    }
+
+    function renderSkillMap() {
+      const completed = state.records.length;
+      $("side-count").textContent = `${completed} / ${totalQuestions}`;
+      $("skill-list").innerHTML = INDICATORS.map((indicator) => {
+        const records = state.records.filter((record) => record.indicator === indicator.id);
+        const points = records.reduce((sum, record) => sum + record.points, 0);
+        const percent = Math.round((points / 16) * 100);
+        const count = records.length;
+        const status = count === 4 ? (percent >= 80 ? "Tercapai" : "Selesai") : `${count}/4 soal`;
+        return `<div class="skill-item"><div class="skill-top"><span class="skill-number">${indicator.id}</span><span class="skill-state">${status}</span></div><span class="skill-name">${indicator.short}</span><div class="mini-track" aria-hidden="true"><div class="mini-fill" style="width:${percent}%"></div></div></div>`;
+      }).join("");
+    }
+
+    function renderProgress() {
+      const completed = state.records.length;
+      const current = Math.min(state.index + 1, totalQuestions);
+      const percent = Math.round((completed / totalQuestions) * 100);
+      $("progress-label").textContent = `SOAL ${String(current).padStart(2, "0")} DARI ${totalQuestions}`;
+      $("progress-value").textContent = `${percent}% selesai`;
+      $("progress-fill").style.width = `${percent}%`;
+      $("main-progress").setAttribute("aria-valuenow", String(completed));
+      renderSkillMap();
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[state.index];
+      if (!q) { renderResults(); return; }
+      showScreen("quiz");
+      $("question-number").textContent = `SOAL ${String(state.index + 1).padStart(2, "0")}`;
+      $("question-indicator").textContent = `INDIKATOR ${q.indicator}`;
+      $("difficulty-pill").textContent = state.index % 4 === 3 ? "C3 · Menantang" : (state.index % 4 === 2 ? "C3 · Menengah+" : "C3 · Menengah");
+      $("topic-label").textContent = INDICATORS.find((item) => item.id === q.indicator).name;
+      $("question-title").textContent = q.title;
+      $("question-instruction").textContent = q.instruction;
+      let body = "";
+      if (q.prompt) body += `<div class="english-block">${escapeHTML(q.prompt).replace(/\n/g, "<br>")}</div>`;
+      if (q.sentences) {
+        body += `<ol class="sentence-list">${q.sentences.map(([letter, sentence]) => `<li><span class="sentence-letter">${escapeHTML(letter)}</span><span>${escapeHTML(sentence)}</span></li>`).join("")}</ol>`;
+      }
+      if (q.context) body += `<p class="field-hint">${escapeHTML(q.context)}</p>`;
+      $("question-body").innerHTML = body;
+
+      let control = "";
+      if (q.type === "choice") {
+        control = `<fieldset style="border:0;padding:0;margin:0"><legend class="field-label">Pilih satu jawaban yang paling tepat</legend><div class="choice-list">${q.options.map(([letter, text]) => `<label class="choice-option"><input type="radio" name="answer" value="${escapeHTML(letter)}" required><span class="choice-letter">${escapeHTML(letter)}</span><span class="choice-copy">${escapeHTML(text)}</span></label>`).join("")}</div></fieldset>`;
+      } else {
+        const label = q.type === "order" ? "Urutan kalimat" : "Jawaban kamu";
+        const placeholder = q.placeholder || "Tulis jawaban di sini...";
+        const isLong = q.type === "text" && (q.indicator === 45 || q.indicator === 43 || q.indicator === 41);
+        control = `<div class="answer-field"><label class="field-label" for="answer-input">${label}</label>${isLong ? `<textarea class="text-area" id="answer-input" name="answer" placeholder="${escapeHTML(placeholder)}" required></textarea>` : `<input class="text-input" id="answer-input" name="answer" type="text" autocomplete="off" placeholder="${escapeHTML(placeholder)}" required>`}</div>`;
+      }
+      $("answer-control").innerHTML = control;
+      $("answer-form").style.display = "block";
+      $("reason-input").value = "";
+      $("form-error").textContent = "";
+      $("form-error").classList.remove("visible");
+      $("feedback-area").innerHTML = "";
+      $("remedial-area").innerHTML = "";
+      renderProgress();
+      saveState();
+      const focusTarget = q.type === "choice" ? document.querySelector('input[name="answer"]') : $("answer-input");
+      if (focusTarget) focusTarget.focus({ preventScroll: true });
+      announce(`Soal ${state.index + 1} dari ${totalQuestions}. Indikator ${q.indicator}.`);
+    }
+
+    function renderFeedback() {
+      const review = state.pendingReview;
+      if (!review) { state.stage = "question"; renderQuestion(); return; }
+      $("answer-form").style.display = "none";
+      const q = QUESTIONS[review.index];
+      const allGood = review.correct && review.reasonGood;
+      const statusTitle = allGood ? "Jawaban dan alasan tepat" : (review.correct ? "Jawaban tepat, konsep belum terverifikasi" : "Jawaban belum tepat");
+      const icon = allGood ? "✓" : "!";
+      const scoreText = `+${review.points} / 4 poin`;
+      const answerText = q.answerLabel || (q.type === "choice" ? (q.options.find((option) => option[0] === q.answer)?.[1] || q.answer) : "");
+      const responseText = q.type === "choice" ? (q.options.find((option) => option[0] === review.answer)?.[1] || review.answer) : (review.answer || "(kosong)");
+      const reasonText = review.reason || "(tidak ada alasan)";
+      const analysis = review.correct ? "Pilihan atau bentuk jawabanmu sesuai dengan struktur yang diminta." : "Jawaban yang kamu berikan belum sesuai dengan bentuk atau aturan yang diuji.";
+      const reasonAnalysis = review.reasonGood ? "Alasanmu menyebutkan konsep kunci yang relevan." : "Alasanmu belum menunjukkan aturan inti secara jelas. Sistem tidak menganggap konsep ini sudah dikuasai hanya karena jawaban benar.";
+      let distractors = "";
+      if (q.optionAnalysis && q.optionAnalysis.length) {
+        distractors = `<ul class="distractor-list">${q.optionAnalysis.map((item) => `<li><span aria-hidden="true">•</span><span>${escapeHTML(item)}</span></li>`).join("")}</ul>`;
+      }
+      $("feedback-area").innerHTML = `
+        <div class="feedback-card">
+          <div class="feedback-top"><div class="feedback-status"><span class="status-icon ${allGood ? "good" : "warn"}" aria-hidden="true">${icon}</span>${statusTitle}</div><span class="points-pill">${scoreText}</span></div>
+          <p class="feedback-intro">${allGood ? "Kamu menerapkan aturan yang tepat dan dapat menjelaskan alasannya." : "Periksa kembali perbedaan antara hasil akhir dan pemahaman konsep."}</p>
+          <div class="feedback-grid">
+            <div class="feedback-cell"><small>Jawabanmu</small><p>${escapeHTML(responseText)}</p></div>
+            <div class="feedback-cell"><small>Jawaban paling tepat</small><p>${escapeHTML(answerText)}</p></div>
+            <div class="feedback-cell"><small>Analisis jawaban</small><p>${escapeHTML(analysis)}</p></div>
+            <div class="feedback-cell"><small>Analisis alasan</small><p>${escapeHTML(reasonAnalysis)}<br><br><strong>Alasanmu:</strong> ${escapeHTML(reasonText)}</p></div>
+          </div>
+          <div class="concept-box"><h3>Konsep dasar</h3><p>${escapeHTML(q.explanation)}</p></div>
+          ${distractors}
+          <div class="feedback-actions">${review.needsRemedial ? `<button class="secondary-button" id="remedial-button" type="button">Kerjakan remedial <span aria-hidden="true">→</span></button>` : `<button class="primary-button" id="next-button" type="button">Soal berikutnya <span aria-hidden="true">→</span></button>`}</div>
+        </div>`;
+      if (review.needsRemedial) $("remedial-button").addEventListener("click", startRemedial);
+      else $("next-button").addEventListener("click", advanceQuestion);
+      $("remedial-area").innerHTML = "";
+      saveState();
+      announce(statusTitle + ". " + scoreText);
+    }
+
+    function startRemedial() {
+      state.stage = "remedial";
+      saveState();
+      renderRemedial();
+      $("remedial-area").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function renderRemedial() {
+      const q = QUESTIONS[state.index];
+      const r = q.remedial;
+      let control = "";
+      if (r.type === "choice") {
+        control = `<fieldset style="border:0;padding:0;margin:0"><legend class="field-label">Pilih satu jawaban</legend><div class="choice-list">${r.options.map((option, index) => `<label class="choice-option"><input type="radio" name="remedial-answer" value="${escapeHTML(option)}" required><span class="choice-letter">${String.fromCharCode(65 + index)}</span><span class="choice-copy">${escapeHTML(option)}</span></label>`).join("")}</div></fieldset>`;
+      } else {
+        control = `<div class="answer-field"><label class="field-label" for="remedial-input">Jawaban remedial</label><input class="text-input" id="remedial-input" name="remedial-answer" type="text" autocomplete="off" placeholder="Tulis jawaban di sini..." required></div>`;
+      }
+      $("remedial-area").innerHTML = `<div class="remedial-card"><p class="remedial-kicker">Remedial · Konteks berbeda</p><h3>Uji ulang konsep yang sama.</h3><p>${escapeHTML(r.prompt)}</p><form id="remedial-form">${control}<p class="form-error" id="remedial-error" role="alert"></p><div class="feedback-actions"><button class="primary-button" type="submit">Periksa remedial <span aria-hidden="true">→</span></button></div></form><div id="remedial-feedback"></div></div>`;
+      $("remedial-form").addEventListener("submit", submitRemedial);
+      const focusTarget = r.type === "choice" ? document.querySelector('input[name="remedial-answer"]') : $("remedial-input");
+      if (focusTarget) focusTarget.focus({ preventScroll: true });
+    }
+
+    function submitRemedial(event) {
+      event.preventDefault();
+      const q = QUESTIONS[state.index];
+      const r = q.remedial;
+      const formData = new FormData(event.currentTarget);
+      const answer = String(formData.get("remedial-answer") || "").trim();
+      if (!answer) {
+        $("remedial-error").textContent = "Pilih atau tulis jawaban terlebih dahulu.";
+        $("remedial-error").classList.add("visible");
+        return;
+      }
+      const correct = r.type === "choice" ? answer === r.answer : (r.accepted || []).some((item) => normalize(item) === normalize(answer));
+      state.remedialResult = { answer, correct };
+      state.stage = "remedialFeedback";
+      saveState();
+      renderRemedialFeedback();
+    }
+
+    function renderRemedialFeedback() {
+      const q = QUESTIONS[state.index];
+      const r = q.remedial;
+      const outcome = state.remedialResult;
+      const correctAnswer = r.type === "choice" ? r.answer : r.answer;
+      $("remedial-feedback").innerHTML = `<div class="remedial-feedback"><strong>${outcome.correct ? "Konsep remedial terjawab tepat." : "Konsep ini masih perlu latihan."}</strong><br>${outcome.correct ? "Penerapan pada konteks berbeda sudah sesuai." : `Jawaban yang diharapkan: ${escapeHTML(correctAnswer)}.`}<br><br>${escapeHTML(r.explanation)}</div><div class="feedback-actions"><button class="primary-button" id="continue-after-remedial" type="button">Lanjut ke soal berikutnya <span aria-hidden="true">→</span></button></div>`;
+      $("continue-after-remedial").addEventListener("click", advanceQuestion);
+      announce(outcome.correct ? "Jawaban remedial benar." : "Jawaban remedial belum tepat.");
+    }
+
+    function submitMainAnswer(event) {
+      event.preventDefault();
+      const q = QUESTIONS[state.index];
+      const data = new FormData(event.currentTarget);
+      const answer = String(data.get("answer") || "").trim();
+      const reason = String(data.get("reason") || "").trim();
+      if (!answer) {
+        $("form-error").textContent = "Pilih atau tulis jawaban terlebih dahulu.";
+        $("form-error").classList.add("visible");
+        return;
+      }
+      if (!reason) {
+        $("form-error").textContent = "Tuliskan alasan singkat agar pemahaman konsep dapat dievaluasi.";
+        $("form-error").classList.add("visible");
+        $("reason-input").focus();
+        return;
+      }
+      const correct = answerIsCorrect(q, answer);
+      const reasonGood = reasonIsSound(q, reason);
+      const points = (correct ? 2 : 0) + (reasonGood ? 2 : 0);
+      const review = { index: state.index, indicator: q.indicator, answer, reason, correct, reasonGood, points, needsRemedial: !correct || !reasonGood };
+      state.records = state.records.filter((record) => record.index !== state.index);
+      state.records.push({ index: state.index, indicator: q.indicator, correct, reasonGood, points, answer, reason });
+      state.records.sort((a, b) => a.index - b.index);
+      state.pendingReview = review;
+      state.stage = "feedback";
+      saveState();
+      renderProgress();
+      renderFeedback();
+      $("feedback-area").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function advanceQuestion() {
+      state.index += 1;
+      state.pendingReview = null;
+      state.remedialResult = null;
+      if (state.index >= totalQuestions) {
+        state.stage = "results";
+        saveState();
+        renderResults();
+      } else {
+        state.stage = "question";
+        saveState();
+        renderQuestion();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    function getIndicatorStats(indicatorId) {
+      const records = state.records.filter((record) => record.indicator === indicatorId);
+      const points = records.reduce((sum, record) => sum + record.points, 0);
+      const correctCount = records.filter((record) => record.correct).length;
+      const reasonCount = records.filter((record) => record.reasonGood).length;
+      const fullMastery = records.filter((record) => record.correct && record.reasonGood).length;
+      return { records, points, percent: Math.round((points / 16) * 100), correctCount, reasonCount, fullMastery };
+    }
+
+    function renderResults() {
+      showScreen("results");
+      const points = state.records.reduce((sum, record) => sum + record.points, 0);
+      const score = Math.round((points / MAX_POINTS) * 100);
+      const fullyMastered = state.records.filter((record) => record.correct && record.reasonGood).length;
+      $("overall-score").textContent = String(score);
+      $("result-subtitle").textContent = `${fullyMastered} dari ${totalQuestions} soal dijawab tepat dengan alasan konsep yang terdeteksi. Nilai akhir memperhitungkan jawaban dan alasan.`;
+      $("result-indicators").innerHTML = INDICATORS.map((indicator) => {
+        const stats = getIndicatorStats(indicator.id);
+        const status = stats.percent >= 80 ? "Pemahaman kuat" : (stats.percent >= 55 ? "Sedang berkembang" : "Perlu dipelajari kembali");
+        return `<div class="result-skill"><div class="result-skill-top"><strong>${indicator.id} · ${indicator.short}</strong><span>${stats.percent}/100</span></div><div class="result-track" role="progressbar" aria-label="Skor indikator ${indicator.id}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${stats.percent}"><div class="result-fill" style="width:${stats.percent}%"></div></div><div class="result-status">${status} · ${stats.correctCount}/4 jawaban tepat · ${stats.reasonCount}/4 alasan terdeteksi</div></div>`;
+      }).join("");
+
+      const sorted = [...INDICATORS].map((indicator) => ({ indicator, stats: getIndicatorStats(indicator.id) })).sort((a, b) => a.stats.percent - b.stats.percent);
+      const weakest = sorted.slice(0, 2);
+      const strongest = sorted[sorted.length - 1];
+      const analysisItems = [
+        `Jawaban dan alasan sama-sama kuat pada ${fullyMastered} dari ${totalQuestions} soal.`,
+        `Indikator terkuat: ${strongest.indicator.id} (${strongest.indicator.short}) dengan skor ${strongest.stats.percent}/100.`,
+        `Prioritas belajar: ${weakest.map((item) => `${item.indicator.id} (${item.indicator.short})`).join(" dan ")}.`,
+        `Konsep yang perlu ditinjau: ${weakest.map((item) => item.indicator.focus).join(" ")}`,
+        score >= 85 ? "Kesiapan: kuat untuk kompetensi yang diuji; pertahankan latihan pada variasi konteks baru." : (score >= 65 ? "Kesiapan: cukup berkembang, tetapi masih ada konsep yang belum konsisten diterapkan." : "Kesiapan: perlu penguatan konsep dasar sebelum mengandalkan latihan ujian penuh.")
+      ];
+      $("result-analysis").innerHTML = analysisItems.map((item) => `<li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${escapeHTML(item)}</span></li>`).join("");
+      saveState();
+      announce(`Latihan selesai. Nilai akhir ${score} dari 100.`);
+    }
+
+    function startTraining() {
+      if (state.records.length >= totalQuestions) state = freshState();
+      state.stage = "question";
+      saveState();
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function resetTraining() {
+      const hasProgress = state.records.length > 0 || state.stage !== "intro";
+      if (hasProgress && !window.confirm("Atur ulang latihan? Semua jawaban dan progres yang tersimpan di browser ini akan dihapus.")) return;
+      state = freshState();
+      saveState();
+      $("start-button").textContent = "Mulai latihan →";
+      $("start-button").onclick = startTraining;
+      $("feedback-area").innerHTML = "";
+      $("remedial-area").innerHTML = "";
+      showScreen("intro");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function boot() {
+      $("answer-form").addEventListener("submit", submitMainAnswer);
+      $("start-button").onclick = startTraining;
+      $("reset-button").addEventListener("click", resetTraining);
+      $("restart-button").addEventListener("click", () => {
+        state = freshState(); saveState(); startTraining();
+      });
+      $("review-button").addEventListener("click", () => {
+        const panel = $("result-indicators");
+        panel.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+      $("brand-home").addEventListener("click", (event) => {
+        event.preventDefault();
+        if (state.records.length && state.stage !== "results") {
+          if (!window.confirm("Kembali ke halaman awal? Progres tetap tersimpan.")) return;
+        }
+        showScreen("intro");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      if (state.stage === "results" || (state.records.length === totalQuestions)) {
+        renderResults();
+        $("start-button").textContent = "Lihat hasil latihan";
+        $("start-button").onclick = () => renderResults();
+      } else if (state.stage === "question" && state.records.length > 0) {
+        $("start-button").textContent = "Lanjutkan latihan →";
+        showScreen("intro");
+        $("start-button").onclick = startTraining;
+      } else if (state.stage === "feedback" && state.pendingReview) {
+        showScreen("quiz");
+        renderQuestionShellForResume();
+        renderFeedback();
+      } else if (state.stage === "remedial" || state.stage === "remedialFeedback") {
+        showScreen("quiz");
+        renderQuestionShellForResume();
+        renderFeedback();
+        if (state.stage === "remedial") renderRemedial();
+        else {
+          renderRemedial();
+          renderRemedialFeedback();
+        }
+      } else {
+        showScreen("intro");
+      }
+    }
+
+    function renderQuestionShellForResume() {
+      const q = QUESTIONS[state.index];
+      $("question-number").textContent = `SOAL ${String(state.index + 1).padStart(2, "0")}`;
+      $("question-indicator").textContent = `INDIKATOR ${q.indicator}`;
+      $("difficulty-pill").textContent = "C3 · Evaluasi";
+      $("topic-label").textContent = INDICATORS.find((item) => item.id === q.indicator).name;
+      $("question-title").textContent = q.title;
+      $("question-instruction").textContent = q.instruction;
+      $("question-body").innerHTML = q.prompt ? `<div class="english-block">${escapeHTML(q.prompt).replace(/\n/g, "<br>")}</div>` : "";
+      if (q.sentences) $("question-body").innerHTML += `<ol class="sentence-list">${q.sentences.map(([letter, sentence]) => `<li><span class="sentence-letter">${escapeHTML(letter)}</span><span>${escapeHTML(sentence)}</span></li>`).join("")}</ol>`;
+      $("answer-control").innerHTML = "";
+      $("answer-form").style.display = "none";
+      $("reason-input").value = "";
+      renderProgress();
+    }
+
+    // The quiz contains exactly four scored items for each of the six indicators.
+    console.assert(QUESTIONS.length === 24, "The main question bank must contain exactly 24 items.");
+    console.assert(INDICATORS.every((indicator) => QUESTIONS.filter((question) => question.indicator === indicator.id).length === 4), "Each indicator must contain exactly four main questions.");
+    boot();
+  </script>
+</body>
+</html>
