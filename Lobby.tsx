@@ -1,0 +1,13 @@
+import { useState } from "react";
+import { useAppState } from "../state";
+export function Lobby({onCreate,onJoin,busy,error}:{onCreate:()=>void;onJoin:(code:string)=>void;busy:boolean;error:string}){
+ const state=useAppState();const [code,setCode]=useState("");const [settings,setSettings]=useState(false);
+ function saveName(v:string){state.set({displayName:v});localStorage.setItem("pixel-name",v)}
+ function saveAvatar(v:string){state.set({avatar:v});localStorage.setItem("pixel-avatar",v)}
+ return <section className="lobby-screen"><div className="lobby-top"><span className="brand-mark">PO</span><span>PIXEL OFFICE <small>VIRTUAL WORKSPACE</small></span><button className="settings-button" onClick={()=>setSettings(!settings)}>⚙ SETTINGS</button></div>
+ <div className="lobby-content"><div className="pixel-window"><div className="window-bar"><span>WELCOME.EXE</span><span>▢ ×</span></div><div className="hero-art"><div className="sun"/><div className="building b1"/><div className="building b2"/><div className="building b3"/><div className="plant-art">♣</div><div className="desk-art"/><div className="avatar-art">▣</div></div><h1>YOUR OFFICE,<br/><em>YOUR WORLD.</em></h1><p>Masuk ke ruang kerja virtual. Temui tim, ngobrol, dan mulai meeting bersama.</p>
+ <div className="profile-row"><label>NAMA PEMAIN<input value={state.displayName} maxLength={20} onChange={e=>saveName(e.target.value)} placeholder="Nama pemain"/></label><label>AVATAR<select value={state.avatar} onChange={e=>saveAvatar(e.target.value)}><option value="sage">Sage</option><option value="coral">Coral</option><option value="sky">Sky</option><option value="violet">Violet</option><option value="amber">Amber</option></select></label></div>
+ <div className="action-grid"><button className="primary-action" disabled={busy} onClick={onCreate}><b>＋</b><span>CREATE WORLD<small>BUAT RUANG BARU</small></span><i>↗</i></button><form className="join-form" onSubmit={e=>{e.preventDefault();onJoin(code.trim().toUpperCase())}}><input aria-label="Kode world" value={code} maxLength={6} onChange={e=>setCode(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,""))} placeholder="KODE WORLD"/><button disabled={busy||code.length!==6}>JOIN →</button></form></div>
+ {busy&&<p className="notice">Menghubungkan ke server…</p>}{error&&<p className="error-notice">{error}</p>}{settings&&<p className="notice">Nama dan avatar tersimpan otomatis. Kontrol mikrofon tersedia di dalam world; kontrol volume output belum termasuk MVP ini.</p>}
+ </div><div className="lobby-footer"><span>● MULTIPLAYER ONLINE</span><span>BUILD 0.1.0 · EARLY ACCESS</span></div></div></section>;
+}
